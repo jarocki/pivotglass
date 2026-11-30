@@ -287,6 +287,15 @@ def build_detection_pointers(context: ReportContext) -> ElementResult:
 _ACTIVITY_FIELDS = ("first_seen", "last_seen", "x_first_seen", "x_last_seen", "firstseen", "lastseen", "date_added", "first_submission_date")
 
 
+def campaign_event_text(event: dict[str, Any], output: OutputFormat) -> str:
+    """The event as people read it: the indicator it names defanged for human formats (raw in the content)."""
+
+    indicator = event.get("indicator")
+    if not indicator:
+        return str(event["event"])
+    return str(event["event"]).replace(str(indicator), render_indicator(str(indicator), event.get("indicator_type"), output), 1)
+
+
 def _campaign_md(result: ElementResult, output: OutputFormat) -> str:
     c = result.content
     lines = ["## Campaign Timeline", ""]
@@ -296,7 +305,7 @@ def _campaign_md(result: ElementResult, output: OutputFormat) -> str:
         lines.append("_No source reports when this activity happened._")
     lines += ["", "| Date | Event | Source |", "|---|---|---|"] if c.get("events") else []
     for event in c.get("events", []):
-        lines.append(f"| {event['date']} | {md(event['event'])} | {event['source']} |")
+        lines.append(f"| {event['date']} | {md(campaign_event_text(event, output))} | {event['source']} |")
     if c.get("collection_window"):
         lines += ["", f"_Pivotglass collected between {c['collection_window'][0]} and {c['collection_window'][1]} UTC; that is when it looked, not when the activity happened._"]
     return "\n".join(lines)
@@ -320,7 +329,10 @@ def build_campaign_timeline(context: ReportContext) -> ElementResult:
             value = str(blob.get(key) or "")[:10]
             if len(value) == 10 and value[4] == "-":  # noqa: PLR2004
                 label = "first seen" if "first" in key or key == "date_added" else "last seen"
-                events.append({"date": value, "event": f"{obs.get('entity_value')} {label} ({key})", "source": obs.get("source_module")})
+                events.append({
+                    "date": value, "event": f"{obs.get('entity_value')} {label} ({key})", "source": obs.get("source_module"),
+                    "indicator": obs.get("entity_value"), "indicator_type": obs.get("entity_type"),
+                })
     for row in claims(context.analysis, context.subject, "campaign") if context.subject else []:
         events.append({"date": str(row.get("object_value")), "event": row["statement"], "source": f"claim:{row['id']}"})
     events.sort(key=lambda e: e["date"])

@@ -274,6 +274,18 @@ _Values are defanged for reading. The JSON and STIX renderings carry them unchan
 - `2026-11-20 12:00` — **cti/threatfox** on `drop[.]example[.]org` -> 1 object(s)
 - `2026-11-20 12:00` — **osint/shodan_internetdb** on `198[.]51[.]100[.]5` -> 1 object(s)
 
+```mermaid
+timeline
+  title Collection timeline
+  section 2026-11-20
+    12∶00 : osint/whois_lookup → c2[.]example[.]net (6 objects)
+    : osint/passive_dns → 192[.]0[.]2[.]44 (2 objects)
+    : cti/threatfox → drop[.]example[.]org (1 objects)
+    : osint/shodan_internetdb → 198[.]51[.]100[.]5 (1 objects)
+```
+
+_Figure: When Pivotglass collected, not when the actor acted._
+
 <sub>Provenance: Evidence</sub>
 
 ## Statistics
@@ -287,6 +299,19 @@ _Values are defanged for reading. The JSON and STIX renderings carry them unchan
   - ipv6-addr: 1
   - url: 1
 - Total score: 300
+
+```mermaid
+pie showData
+  title Indicators by type
+  "domain-name" : 4
+  "ipv4-addr" : 2
+  "email-addr" : 1
+  "file" : 1
+  "ipv6-addr" : 1
+  "url" : 1
+```
+
+_Figure: Indicators collected, by STIX type._
 
 <sub>Provenance: Method</sub>
 

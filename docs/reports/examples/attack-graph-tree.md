@@ -62,6 +62,25 @@ AND gates (every incoming step is required): ERP database
 
 _Download the diagram with `report attack-graph-tree mermaid`. Assumed steps come from the environment model, not observation._
 
+```mermaid
+flowchart LR
+  a0(["VPN appliance"])
+  a1(["Phished contractor account"])
+  a2["Jump host"]
+  a3["Domain controller"]
+  a4[["ERP database [AND]"]]
+  a0 -->|"T1190 unpatched gateway"| a2
+  a1 -.->|"T1078 no MFA on contractor accounts"| a2
+  a2 -.->|"T1558.003 kerberoastable service account"| a3
+  a3 -.->|"T1078.002 domain admin"| a4
+  a2 -.->|"T1021.001 RDP allowed to database tier"| a4
+  classDef choke stroke:#d6532f,stroke-width:3px
+  class a2 choke
+  class a3 choke
+```
+
+_Figure: Attack graph. Stadium shapes are entry points, double-bordered boxes objectives; solid edges are observed, dashed assumed. Heavy red borders mark choke points._
+
 <sub>Provenance: Organisation input + Method · partial</sub>
 
 ## Choke Points

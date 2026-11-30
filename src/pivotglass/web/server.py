@@ -118,6 +118,7 @@ from pivotglass.reports.org import execute_org_command
 from pivotglass.reports.pir import catalogue as pir_catalogue
 from pivotglass.reports.pir import pir_state
 from pivotglass.reports.registry import report_type_summaries
+from pivotglass.reports.render import markdown_to_html
 from pivotglass.web.advisor_voice import synthesize_advisor_voice
 
 _LOG = logging.getLogger(__name__)
@@ -1468,6 +1469,8 @@ class WebCockpitService:
                 "workspace": self.ctx.workspace_mgr.active,
                 "version": __version__,
                 "text": result["text"],
+                # Rendered for display and Print / save PDF; the Markdown stays the saved form.
+                "html": markdown_to_html(result["text"]),
                 "filename": result["filename"],
                 "printable": True,
                 "report": {

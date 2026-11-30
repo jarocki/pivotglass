@@ -300,7 +300,17 @@ footer button{border:0;background:transparent;color:var(--heading);cursor:pointe
 .geo-map{margin:0 10px 10px;border:1px solid color-mix(in srgb,var(--line) 35%,transparent);background:#020508;padding:8px}.geo-map header{display:flex;justify-content:space-between;color:var(--heading);font-size:var(--fs-xs)}.geo-map small{color:var(--dim)}.geo-map svg{display:block;width:100%;max-height:180px;margin-top:6px;background:radial-gradient(circle at center,color-mix(in srgb,var(--line) 11%,transparent),transparent)}.geo-map path{fill:color-mix(in srgb,var(--line) 9%,#071015);stroke:color-mix(in srgb,var(--line) 35%,transparent);stroke-width:1}.geo-map circle{fill:#ffbf3f;stroke:#fff;stroke-width:1;filter:drop-shadow(0 0 3px #ffbf3f)}
 .annotation-editor{display:grid;gap:6px}.annotation-editor textarea{min-height:90px;resize:vertical;border:1px solid var(--line);background:#020508;color:var(--ink);padding:9px;font:var(--fs-xs)/1.4 inherit}
 .command-result{position:relative;width:min(940px,94vw);max-height:calc(100dvh - 32px);overflow:auto;border:1px solid var(--line);background:#03090dfb;padding:26px;box-shadow:0 0 90px #000}.command-result h2{color:var(--heading);letter-spacing:.02em}.command-result>pre{max-height:65vh;font-size:var(--fs-xs)}.command-reference{display:grid;grid-template-columns:1fr 1fr;gap:6px}.command-reference button{display:grid;gap:3px;border:1px solid color-mix(in srgb,var(--line) 35%,transparent);background:#071015;color:var(--ink);padding:9px;text-align:left;cursor:pointer}.command-reference b{color:var(--heading);font-size:var(--fs-xs)}.command-reference span{color:var(--dim);font-size:var(--fs-xs)}
-@media print{body *{visibility:hidden}.command-result,.command-result *{visibility:visible}.command-result{position:absolute;inset:0;width:100%;max-height:none;overflow:visible;border:0;background:#fff;color:#000}.command-result pre{max-height:none;color:#000}.command-result .close,.command-result .print-action{display:none}}
+/* Printing an open command result (a report): only its ancestors and itself take part in layout, in normal flow,
+   so the browser paginates the whole document instead of one clipped, overlaid viewport. */
+@media print{
+:has(.command-result-backdrop)>:not(:has(.command-result-backdrop)):not(.command-result-backdrop){display:none!important}
+:has(.command-result-backdrop){display:block!important;position:static!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;background:#fff!important;transform:none!important}
+.command-result-backdrop{display:block!important;position:static!important;inset:auto!important;height:auto!important;overflow:visible!important;padding:0!important;background:#fff!important;backdrop-filter:none!important}
+.command-result{position:static!important;width:auto!important;max-height:none!important;overflow:visible!important;border:0!important;padding:0!important;background:#fff!important;color:#000!important;box-shadow:none!important}
+.command-result h2{color:#000!important}
+.command-result:has(.report-rendered)>h2{display:none!important}
+.command-result pre{max-height:none;color:#000}
+.command-result .close,.command-result .print-action{display:none}}
 @media(max-width:1000px){main{padding:10px}
 .cockpit-grid{grid-template-columns:1fr}
 .feed-panel:not(.collapsed){min-height:58vh}
@@ -1641,3 +1651,32 @@ article.model-proposal>span{color:var(--inference, var(--accent))}
 .cluster-suggestions .actions{display:flex;flex-wrap:wrap;gap:6px}.cluster-suggestions input{min-width:0;flex:1 1 140px}
 .strength{font-style:normal;padding:0 5px;border:1px solid currentColor;border-radius:3px;margin-right:4px}
 .strength-strong{color:var(--accent)}.strength-moderate{color:var(--heading)}.strength-weak{color:var(--dim);border-style:dashed}
+
+/* ---- Rendered reports (DEC-REPORT-FIGURES-001): what the analyst reads is what prints ---- */
+.report-rendered{display:grid;gap:2px;max-height:65vh;overflow:auto;padding:4px 18px 18px;border:1px solid color-mix(in srgb,var(--line) 30%,transparent);border-radius:8px;background:var(--surface);color:var(--ink);font-size:var(--fs-sm);line-height:1.55}
+.report-rendered h1{font-size:1.5em;color:var(--heading);margin:.6em 0 .2em}
+.report-rendered h2{font-size:1.2em;color:var(--heading);margin:1.2em 0 .3em;padding-top:.6em;border-top:1px solid color-mix(in srgb,var(--line) 25%,transparent)}
+.report-rendered h3{font-size:1.05em;margin:.9em 0 .2em}
+.report-rendered p,.report-rendered ul,.report-rendered ol{margin:.35em 0}
+.report-rendered ul,.report-rendered ol{padding-left:1.4em}
+.report-rendered table{border-collapse:collapse;width:100%;margin:.5em 0;font-size:.92em;display:block;overflow-x:auto}
+.report-rendered th,.report-rendered td{border:1px solid color-mix(in srgb,var(--line) 35%,transparent);padding:4px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.report-rendered th{background:var(--control)}
+.report-rendered code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;overflow-wrap:anywhere}
+.report-rendered pre{white-space:pre-wrap;padding:8px;border-radius:6px;background:var(--control)}
+.report-rendered .provenance{color:var(--dim);margin-top:.2em}
+.report-figure{margin:.6em 0 .2em;padding:12px;border-radius:8px;background:#fff;overflow-x:auto;text-align:center}
+.report-figure svg{max-width:100%;height:auto}
+.report-figure + p em{color:var(--dim)}
+.report-figure-error-note{color:#ff8a8a;font-size:var(--fs-xs)}
+@media print{
+.command-result .report-rendered{max-height:none;overflow:visible;border:0;padding:0;background:#fff;color:#000;font-size:10.5pt}
+.command-result .report-rendered h1,.command-result .report-rendered h2,.command-result .report-rendered h3{color:#000;break-after:avoid}
+.command-result .report-rendered table{display:table;overflow:visible}
+.command-result .report-rendered th{background:#eee}
+.command-result .report-rendered th,.command-result .report-rendered td{border-color:#999;color:#000}
+.command-result .report-rendered .provenance,.command-result .report-figure + p em{color:#444}
+.command-result .report-figure{border:1px solid #ccc;break-inside:avoid}
+.command-result .report-rendered tr,.command-result .report-rendered li{break-inside:avoid}
+.command-result>.eyebrow{display:none}
+}

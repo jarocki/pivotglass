@@ -52,6 +52,26 @@ Open knowledge gaps:
 
 _Truth: observed (a source reported it), property (a shared typed property), or an analyst judgment._
 
+```mermaid
+flowchart LR
+  subgraph c0["Cluster 1"]
+    n3["mail[.]example[.]net"]
+    n1["cdn[.]example[.]net"]
+    n6["192[.]0[.]2[.]44"]
+  end
+  n0["c2[.]example[.]net"]
+  n2["drop[.]example[.]org"]
+  n4["operator[@]mail[.]example"]
+  n5["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+  n7["198[.]51[.]100[.]5"]
+  n8["2001:db8::44"]
+  n9["hxxps[:]//login[.]example[.]com/c2"]
+  n1 -.->|"references"| n6
+  n3 -.->|"references"| n6
+```
+
+_Figure: Relationship graph (directed). Solid arrows are observed relationships, dashed are inferred; boxes group clusters._
+
 <sub>Provenance: Evidence + Method</sub>
 
 ## Pivot Points

@@ -1,4 +1,4 @@
-"""Report renderers: Markdown, JSON and STIX 2.1 (#50).
+"""Report renderers: Markdown (with Mermaid figures), HTML, JSON and STIX 2.1 (#50).
 
 Renderers read a built :class:`~pivotglass.reports.engine.Report` and nothing
 else. Markdown is for people and defangs indicators; JSON and STIX are for
@@ -8,12 +8,14 @@ machines and never do (DEC-REPORT-CONTRACT-001).
 from __future__ import annotations
 
 import json
+import re
 import uuid
 from typing import Any
 
 from pivotglass.reports.contract import PROVENANCE_LABELS, OutputFormat, ProvenanceClass, Tlp
 from pivotglass.reports.elements import ELEMENTS, ElementStatus, load_builtin_elements
 from pivotglass.reports.engine import Report
+from pivotglass.reports.figures import FIGURES, figure_markdown
 from pivotglass.reports.registry import get_report_type
 
 # FIRST TLP 2.0 marking definitions, as published by OASIS in
@@ -70,22 +72,17 @@ _RULE_ELEMENTS = {OutputFormat.SIGMA: "sigma_rules", OutputFormat.SURICATA: "sur
 
 
 def render_mermaid(report: Report) -> str:
-    """Mermaid for the graph-shaped types: the infrastructure graph, or Diamond events and threads."""
+    """Mermaid alone, for the graph-shaped types: the attack tree, the infrastructure graph, or Diamond events and threads.
 
-    from pivotglass.reports.elements.analytical import mermaid_diamond, mermaid_infra_graph
+    The same figure the Markdown embeds (DEC-REPORT-FIGURES-001), without the fence.
+    """
 
-    tree = report.element("attack_tree")
-    if tree is not None:
-        from pivotglass.reports.elements.behavioral import mermaid_attack_tree
-
-        return mermaid_attack_tree(tree.content)
-    graph = report.element("infra_graph")
-    if graph is not None:
-        return mermaid_infra_graph(graph.content)
-    events = report.element("diamond_events")
-    if events is not None:
-        threads = report.element("activity_threads")
-        return mermaid_diamond(events.content.get("events", []), threads.content.get("links", []) if threads else [])
+    results = {r.element_id: r for r in report.elements}
+    for element_id in ("attack_tree", "infra_graph", "activity_threads", "diamond_events"):
+        result = results.get(element_id)
+        drawn = FIGURES[element_id](result, results) if result is not None else None
+        if drawn is not None:
+            return drawn[0]
     raise ValueError(f"{report.type_id} has no graph to draw")
 
 
@@ -100,6 +97,7 @@ def render_markdown(report: Report, *, withhold_org_input: bool = False) -> str:
 
     load_builtin_elements()
     blocks: list[str] = []
+    results = {r.element_id: r for r in report.elements}
     org_elements = {r.element_id for r in report.elements if ProvenanceClass.ORG_INPUT in r.provenance}
     for result in report.elements:
         if withhold_org_input and result.element_id in org_elements:
@@ -110,6 +108,9 @@ def render_markdown(report: Report, *, withhold_org_input: bool = False) -> str:
             rows = [g for g in result.content.get("report_gaps", []) if g.get("element") not in org_elements]
             result = result.model_copy(update={"content": {**result.content, "report_gaps": rows}})
         blocks.append(ELEMENTS[result.element_id].markdown(result, OutputFormat.MARKDOWN))
+        figure = figure_markdown(result, results)
+        if figure:
+            blocks[-1] = f"{blocks[-1].rstrip()}\n\n{figure}"
         if result.element_id == "header":
             blocks.append(_completeness(report))
         else:
@@ -202,3 +203,24 @@ def _sco(row: dict[str, Any]) -> dict[str, Any] | None:
         return None
     sco["id"] = stix_id if isinstance(stix_id, str) and stix_id.startswith(f"{kind}--") else f"{kind}--{uuid.uuid5(_NAMESPACE, value)}"
     return sco
+
+
+_SUB_ESCAPED = re.compile(r"&lt;(/?)sub&gt;")
+_PROVENANCE_LINE = re.compile(r"<p><sub>(Provenance: [^<]*)</sub></p>")
+
+
+def markdown_to_html(text: str) -> str:
+    """Report Markdown as an HTML fragment for display and printing.
+
+    Raw HTML in the Markdown is escaped, never passed through (section text is
+    analyst- and source-supplied). The one tag the renderers themselves emit,
+    attribute-less ``<sub>`` for citations and provenance, is restored from its
+    escaped form; nothing else is. Mermaid fences stay
+    ``<pre><code class="language-mermaid">`` for the page to draw.
+    """
+
+    from markdown_it import MarkdownIt
+
+    parser = MarkdownIt("commonmark", {"html": False, "linkify": False, "typographer": False}).enable(["table", "strikethrough"])
+    rendered = _SUB_ESCAPED.sub(r"<\1sub>", parser.render(text))
+    return _PROVENANCE_LINE.sub(r'<p class="provenance"><sub>\1</sub></p>', rendered)

@@ -69,6 +69,36 @@ Meta-features recorded: timestamp: 2026-11-20 12:00, phase: Command and Control.
 
 _No two events share a vertex value, so no thread links them._
 
+```mermaid
+flowchart TB
+  subgraph E1["Event E1"]
+    E1_adversary["Adversary: unknown"]
+    E1_capability["Capability: unknown"]
+    E1_infrastructure["Infrastructure: 192[.]0[.]2[.]44"]
+    E1_victim["Victim: hospital-group"]
+    E1_adversary --- E1_capability
+    E1_capability --- E1_victim
+    E1_victim --- E1_infrastructure
+    E1_infrastructure --- E1_adversary
+  end
+  style E1_adversary stroke-dasharray: 4 4
+  style E1_capability stroke-dasharray: 4 4
+  subgraph E2["Event E2"]
+    E2_adversary["Adversary: Example Spider"]
+    E2_capability["Capability: unknown"]
+    E2_infrastructure["Infrastructure: c2[.]example[.]net"]
+    E2_victim["Victim: unknown"]
+    E2_adversary --- E2_capability
+    E2_capability --- E2_victim
+    E2_victim --- E2_infrastructure
+    E2_infrastructure --- E2_adversary
+  end
+  style E2_capability stroke-dasharray: 4 4
+  style E2_victim stroke-dasharray: 4 4
+```
+
+_Figure: Diamond events: one box per event, unknown vertices dashed, thick arrows link events that share a vertex._
+
 <sub>Provenance: Evidence + Method · partial</sub>
 
 ## Gaps and Limitations

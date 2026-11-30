@@ -1102,7 +1102,9 @@ __all__ = ["ach_matrix", "diamond_events", "infra_graph"]
 
 
 def _mermaid_label(text: str) -> str:
-    return '"' + str(text).replace('"', "'").replace("\n", " ")[:80] + '"'
+    from pivotglass.reports.figures import label
+
+    return label(text)
 
 
 def mermaid_infra_graph(content: dict[str, Any]) -> str:

@@ -60,10 +60,21 @@ _Likelihood is how probable the judgment is; confidence is how good the evidence
 | Date | Event | Source |
 |---|---|---|
 | 2026-03 | First observed loader campaign. | claim:assertion-00000000-0000-0000-0000-000000000000 |
-| 2026-10-01 | drop.example.org first seen (first_seen) | cti/threatfox |
-| 2026-11-15 | drop.example.org last seen (last_seen) | cti/threatfox |
+| 2026-10-01 | drop[.]example[.]org first seen (first_seen) | cti/threatfox |
+| 2026-11-15 | drop[.]example[.]org last seen (last_seen) | cti/threatfox |
 
 _Pivotglass collected between 2026-11-20 12:00 and 2026-11-20 12:00 UTC; that is when it looked, not when the activity happened._
+
+```mermaid
+timeline
+  title Campaign timeline
+  section 2026
+    2026-03 : First observed loader campaign.
+    2026-10-01 : drop[.]example[.]org first seen (first_seen)
+    2026-11-15 : drop[.]example[.]org last seen (last_seen)
+```
+
+_Figure: Dated campaign events, oldest first, grouped by year._
 
 <sub>Provenance: Evidence + Method</sub>
 
@@ -105,6 +116,22 @@ _Method: each phase lists accepted Kill Chain mappings and ATT&CK techniques map
 | drop[.]example[.]org | domain-name | — | Example Hosting | — | 1 |
 | 198[.]51[.]100[.]5 | ipv4-addr | — | — | — | 1 |
 
+```mermaid
+flowchart LR
+  i0["hxxps[:]//login[.]example[.]com/c2 (delivery)"]
+  i1["192[.]0[.]2[.]44"]
+  i2["c2[.]example[.]net (c2)"]
+  i3["2001:db8::44"]
+  i4["cdn[.]example[.]net"]
+  i5["mail[.]example[.]net"]
+  i6["drop[.]example[.]org"]
+  i7["198[.]51[.]100[.]5"]
+  i1 --- i4
+  i1 --- i5
+```
+
+_Figure: Infrastructure connections recorded in the table above; roles shown in parentheses._
+
 <sub>Provenance: Evidence</sub>
 
 ## Arsenal and Tooling
@@ -127,6 +154,17 @@ _ATT&CK Enterprise 19.2; accepted mappings only._
 | Tactic | Technique | Procedure | Confidence | Evidence |
 |---|---|---|---|---|
 | — | T1071.001 Web Protocols | HTTPS beacon to the C2 URL. | moderate | 1 observation(s) |
+
+```mermaid
+block-beta
+  columns 1
+  h0["Tactic Not Resolved"]
+  t0_0["T1071.001 Web Protocols · 1"]
+  style h0 fill:#343a40,color:#ffffff
+  style t0_0 fill:#a8361b,color:#ffffff,stroke:#8a939c
+```
+
+_Figure: ATT&CK heatmap: techniques under their tactics, shaded by the number of supporting observations (shown after ·). Install the pinned ATT&CK content to place every technique under its tactic._
 
 <sub>Provenance: Evidence · partial</sub>
 

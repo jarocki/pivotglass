@@ -75,6 +75,15 @@ _Likelihood is how probable the judgment is; confidence is how good the evidence
 
 _Collection in this workspace ran 2026-11-20 12:00 to 2026-11-20 12:00 UTC; that is when Pivotglass looked, not when the actor acted._
 
+```mermaid
+timeline
+  title Historical timeline
+  section 2026
+    2026-03 : First observed loader campaign.
+```
+
+_Figure: Dated claims, oldest first, grouped by year._
+
 <sub>Provenance: Evidence</sub>
 
 ## Arsenal and Tooling
@@ -108,6 +117,17 @@ _ATT&CK Enterprise 19.2; accepted mappings only._
 | Tactic | Technique | Procedure | Confidence | Evidence |
 |---|---|---|---|---|
 | — | T1071.001 Web Protocols | HTTPS beacon to the C2 URL. | moderate | 1 observation(s) |
+
+```mermaid
+block-beta
+  columns 1
+  h0["Tactic Not Resolved"]
+  t0_0["T1071.001 Web Protocols · 1"]
+  style h0 fill:#343a40,color:#ffffff
+  style t0_0 fill:#a8361b,color:#ffffff,stroke:#8a939c
+```
+
+_Figure: ATT&CK heatmap: techniques under their tactics, shaded by the number of supporting observations (shown after ·). Install the pinned ATT&CK content to place every technique under its tactic._
 
 <sub>Provenance: Evidence · partial</sub>
 

@@ -57,6 +57,17 @@ _ATT&CK Enterprise 19.2; accepted mappings only._
 |---|---|---|---|---|
 | — | T1071.001 Web Protocols | HTTPS beacon to the C2 URL. | moderate | 1 observation(s) |
 
+```mermaid
+block-beta
+  columns 1
+  h0["Tactic Not Resolved"]
+  t0_0["T1071.001 Web Protocols · 1"]
+  style h0 fill:#343a40,color:#ffffff
+  style t0_0 fill:#a8361b,color:#ffffff,stroke:#8a939c
+```
+
+_Figure: ATT&CK heatmap: techniques under their tactics, shaded by the number of supporting observations (shown after ·). Install the pinned ATT&CK content to place every technique under its tactic._
+
 <sub>Provenance: Evidence · partial</sub>
 
 ## Gaps and Limitations

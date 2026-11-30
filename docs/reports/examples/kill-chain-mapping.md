@@ -51,6 +51,32 @@ Open knowledge gaps:
 
 **Control status terms:** *not observed*: No telemetry shows whether the activity occurred or whether a control saw it.; *logged*: The activity was recorded in logs, but nothing alerted on it.; *detected*: A control raised an alert, but the activity still ran.; *blocked*: A control stopped this instance after it started (for example a killed process or dropped connection).; *prevented*: A control stopped the activity before it could run (for example application control or a patched flaw).; *missed*: The activity occurred and the control that should have seen it did not.; *not applicable*: The step does not apply to this environment.
 
+```mermaid
+flowchart LR
+  k0["Reconnaissance"]
+  style k0 stroke-dasharray: 4 4
+  k1["Weaponization"]
+  k0 --> k1
+  style k1 stroke-dasharray: 4 4
+  k2["Delivery · detected · 1 action(s)"]
+  k1 --> k2
+  style k2 fill:#1c7ed6,color:#ffffff
+  k3["Exploitation"]
+  k2 --> k3
+  style k3 stroke-dasharray: 4 4
+  k4["Installation"]
+  k3 --> k4
+  style k4 stroke-dasharray: 4 4
+  k5["Command and Control · blocked · 1 action(s)"]
+  k4 --> k5
+  style k5 fill:#2f9e44,color:#ffffff
+  k6["Actions on Objectives"]
+  k5 --> k6
+  style k6 stroke-dasharray: 4 4
+```
+
+_Figure: Kill chain by control status: green blocked or prevented, blue detected, light blue logged, red missed; dashed phases have nothing recorded._
+
 <sub>Provenance: Evidence + Analyst + Organisation input</sub>
 
 ## Recommendations

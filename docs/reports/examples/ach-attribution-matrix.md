@@ -58,6 +58,33 @@ _Check: the set should include an unattributed or new actor and a deception (fal
 
 _C consistent, I inconsistent, C/I both recorded, — not assessed. Diagnosticity comes from the spread of scores across hypotheses: high when the row has both C and I, low when every hypothesis scores alike, medium otherwise. Inconsistencies weigh 2 (high), 1 (medium) or 0 (low). Ratings are F6 until sources are rated._
 
+```mermaid
+block-beta
+  columns 4
+  corner["Evidence"]
+  h0["H1"]
+  h1["H2"]
+  h2["H3"]
+  e0["E1 · low"] s0_0["C"] s0_1["C"] s0_2["C"]
+  e1["E2 · high"] s1_0["C"] s1_1["I"] s1_2["—"]
+  e2["E3 · medium"] s2_0["—"] s2_1["—"] s2_2["I"]
+  style corner fill:#343a40,color:#ffffff
+  style h0 fill:#343a40,color:#ffffff
+  style h1 fill:#343a40,color:#ffffff
+  style h2 fill:#343a40,color:#ffffff
+  style s0_0 fill:#2f9e44,color:#ffffff
+  style s0_1 fill:#2f9e44,color:#ffffff
+  style s0_2 fill:#2f9e44,color:#ffffff
+  style s1_0 fill:#2f9e44,color:#ffffff
+  style s1_1 fill:#e03131,color:#ffffff
+  style s1_2 fill:#f1f3f5,color:#1b1f24
+  style s2_0 fill:#f1f3f5,color:#1b1f24
+  style s2_1 fill:#f1f3f5,color:#1b1f24
+  style s2_2 fill:#e03131,color:#ffffff
+```
+
+_Figure: ACH heatmap: green consistent, red inconsistent, amber both, grey not assessed. Rows are the evidence IDs in the table, with diagnosticity._
+
 <sub>Provenance: Analyst + Method · partial</sub>
 
 ## ACH Judgment

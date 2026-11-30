@@ -95,6 +95,16 @@ _capability-rubric-1.0. Score each axis with `analysis claim judgment actor:<nam
 
 _The JSON rendering carries these scores for the radar chart._
 
+```mermaid
+radar-beta
+  axis access["Initial access and exploit de…"], malware["Malware engineering"], evasion["Defence evasion and OPSEC"]
+  curve actor["Example-Spider"]{3, 4, 3}
+  max 5
+  min 0
+```
+
+_Figure: Capability scores on the rubric's 0–5 scale. Not drawn (unscored, not zero): Lateral movement and persistence, Infrastructure resilience._
+
 <sub>Provenance: Analyst · partial</sub>
 
 ## Defence Benchmark

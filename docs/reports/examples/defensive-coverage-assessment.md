@@ -53,6 +53,29 @@ Open knowledge gaps:
 
 _Scores 0-2 per dimension (organisation input). Gap rule: Critical when visibility is 0, or when both alerting and prevention are 0. Moderate when the best of alerting and prevention is 1. Minor when alerting or prevention is 2 but visibility is below 2. None when alerting or prevention is 2 and visibility is 2. Not assessed when any score is missing._
 
+```mermaid
+block-beta
+  columns 4
+  corner["Technique · control"]
+  d0["Visibility"]
+  d1["Alerting"]
+  d2["Prevention"]
+  c0["T1071.001 · Web proxy"] v0_0["2"] v0_1["1"] v0_2["0"]
+  c1["T1190 · WAF"] v1_0["1"] v1_1["0"] v1_2["0"]
+  style corner fill:#343a40,color:#ffffff
+  style d0 fill:#343a40,color:#ffffff
+  style d1 fill:#343a40,color:#ffffff
+  style d2 fill:#343a40,color:#ffffff
+  style v0_0 fill:#2f9e44,color:#ffffff
+  style v0_1 fill:#f08c00,color:#1b1f24
+  style v0_2 fill:#e03131,color:#ffffff
+  style v1_0 fill:#f08c00,color:#1b1f24
+  style v1_1 fill:#e03131,color:#ffffff
+  style v1_2 fill:#e03131,color:#ffffff
+```
+
+_Figure: Control coverage heatmap (0–2): red 0, amber 1, green 2._
+
 <sub>Provenance: Organisation input · partial</sub>
 
 ## Coverage Gaps

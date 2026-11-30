@@ -295,18 +295,27 @@ def build_choke_points(context: ReportContext) -> ElementResult:
     return spec.result(ElementStatus.COMPLETE, {"choke_points": rows})
 
 
-def mermaid_attack_tree(content: dict[str, Any]) -> str:
-    from pivotglass.reports.elements.analytical import _mermaid_label
+def mermaid_attack_tree(content: dict[str, Any], highlight: set[str] | frozenset[str] = frozenset()) -> str:
+    """The attack tree as a flowchart. Analyst node ids are mapped to safe ones; ``highlight`` nodes get class ``choke``."""
 
+    from pivotglass.reports.figures import label
+
+    ids = {n["id"]: f"a{i}" for i, n in enumerate(content.get("nodes", []))}
     lines = ["flowchart LR"]
     for n in content.get("nodes", []):
-        label = _mermaid_label(f"{n['label']}{' [AND]' if n['gate'] == 'AND' else ''}")
-        shape = {"entry": f"([{label}])", "objective": f"[[{label}]]"}.get(n["kind"], f"[{label}]")
-        lines.append(f"  {n['id']}{shape}")
+        text = label(f"{n['label']}{' [AND]' if n['gate'] == 'AND' else ''}")
+        shape = {"entry": f"([{text}])", "objective": f"[[{text}]]"}.get(n["kind"], f"[{text}]")
+        lines.append(f"  {ids[n['id']]}{shape}")
     for e in content.get("edges", []):
+        if e["source"] not in ids or e["target"] not in ids:
+            continue
         arrow = "-->" if e["status"] == "observed" else "-.->"
         text = " ".join(x for x in (e["technique"], e["precondition"]) if x)
-        lines.append(f"  {e['source']} {arrow}|{_mermaid_label(text or e['status'])}| {e['target']}")
+        lines.append(f"  {ids[e['source']]} {arrow}|{label(text or e['status'])}| {ids[e['target']]}")
+    marked = sorted(ids[n] for n in highlight if n in ids)
+    if marked:
+        lines.append("  classDef choke stroke:#d6532f,stroke-width:3px")
+        lines += [f"  class {n} choke" for n in marked]
     return "\n".join(lines) + "\n"
 
 

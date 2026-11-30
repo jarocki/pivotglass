@@ -47,6 +47,21 @@ Open knowledge gaps:
 | `2026-11-20 12:00` (±minute) | edr-console.corp.example | EDR | — | Alert raised on ws-fin-04 for credential dumping | edr-55 |
 | `2026-11-20 12:00` (±minute) | edr-console.corp.example | EDR | — | Host ws-fin-04 isolated | edr-56 |
 
+```mermaid
+timeline
+  title Intrusion timeline
+  section 2026-11-20
+    08∶14 UTC : [first malicious] ws-fin-04.corp.example — User received Invoice_882.zip from billing@mail.example (T1566.001)
+    08∶16 UTC : ws-fin-04.corp.example — explorer.exe started mshta.exe http∶//192.0.2.10/payload.hta (T1204.002)
+    : ws-fin-04.corp.example — Outbound TLS to c2.example.net (T1071.001)
+    09∶15 UTC : srv-file-02.corp.example — Network logon with svc_backup (T1021.002)
+  section 2026-11-21
+    09∶00 UTC : [detection] edr-console.corp.example — Alert raised on ws-fin-04 for credential dumping
+    11∶30 UTC : [containment] edr-console.corp.example — Host ws-fin-04 isolated
+```
+
+_Figure: Events by day and time (UTC, colons shown as ∶); markers flag first malicious, detection and containment._
+
 <sub>Provenance: Organisation input + Method</sub>
 
 ## Dwell and Response Times

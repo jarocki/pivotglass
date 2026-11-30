@@ -26,6 +26,9 @@ def _normalise(text: str) -> str:
 
     text = re.sub(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", "00000000-0000-0000-0000-000000000000", text)
     text = re.sub(r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|\+00:00)?", "2026-11-20 12:00", text)
+    # The collection timeline figure shows run times of day alone ("HH∶MM :", ratio colon) under a date section;
+    # forensic timeline periods are fixture times and end in " UTC", so they are left as written.
+    text = re.sub(r"(?m)^(\s+)\d{2}∶\d{2} : ", r"\g<1>12∶00 : ", text)
     today = datetime.now(timezone.utc).date().isoformat()
     return text.replace(today, "2026-11-20")
 

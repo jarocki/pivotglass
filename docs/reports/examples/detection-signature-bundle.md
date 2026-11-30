@@ -48,6 +48,25 @@ Open knowledge gaps:
 | IP addresses | Easy | 192[.]0[.]2[.]44, 2001:db8::44, 198[.]51[.]100[.]5 | Block at the edge for a short period. |
 | Hash values | Trivial | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | Block in EDR; any change to the file defeats it. |
 
+```mermaid
+block-beta
+  columns 11
+  space:5 p0["TTPs · 1 · Tough"]:1 space:5
+  space:4 p1["Tools · 2 · Challenging"]:3 space:4
+  space:3 p2["Network and host artefacts · 1 · Annoying"]:5 space:3
+  space:2 p3["Domain names · 4 · Simple"]:7 space:2
+  space:1 p4["IP addresses · 3 · Easy"]:9 space:1
+  p5["Hash values · 1 · Trivial"]:11
+  style p0 fill:#a8361b,color:#ffffff,stroke:#8a939c
+  style p1 fill:#d6532f,color:#ffffff,stroke:#8a939c
+  style p2 fill:#ef8a62,color:#1b1f24,stroke:#8a939c
+  style p3 fill:#ef8a62,color:#1b1f24,stroke:#8a939c
+  style p4 fill:#f9b99a,color:#1b1f24,stroke:#8a939c
+  style p5 fill:#fde2d4,color:#1b1f24,stroke:#8a939c
+```
+
+_Figure: Pyramid of Pain: indicator counts per level, hardest for the adversary to change at the top; empty levels are grey._
+
 <sub>Provenance: Method</sub>
 
 ## Sigma Rules
