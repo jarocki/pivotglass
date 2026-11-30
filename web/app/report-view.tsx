@@ -54,6 +54,13 @@ function mermaidFrame(): Promise<MermaidApi> {
         radar: { width: 460, height: 460, marginLeft: 170, marginRight: 170, marginTop: 40, marginBottom: 40 },
         // The neutral theme draws pie slices in near-identical greys; give categories distinct hues.
         themeVariables: Object.fromEntries(PIE_COLOURS.map((colour, index) => [`pie${index + 1}`, colour])),
+        // Keys an in-diagram %%{init}%% directive may not override: Mermaid's own defaults plus styling and
+        // layout, so source-supplied text cannot inject CSS (themeCSS) or restyle a figure. The server also
+        // breaks "%%" inside labels.
+        secure: [
+          "secure", "securityLevel", "startOnLoad", "maxTextSize", "suppressErrorRendering", "maxEdges",
+          "theme", "themeCSS", "themeVariables", "fontFamily", "flowchart", "radar", "block", "timeline", "pie", "htmlLabels",
+        ],
       });
       resolve(api);
     }, { once: true });

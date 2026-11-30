@@ -40,10 +40,16 @@ _ENTERPRISE_TACTICS = (
 )
 
 
-def label(text: Any, limit: int = 80) -> str:
-    """A quoted Mermaid label: quotes and backticks neutralised, one line, bounded length."""
+def _inert(text: Any) -> str:
+    """Break ``%%``, which Mermaid reads as a comment or an ``%%{init: ...}%%`` directive anywhere in a diagram."""
 
-    clean = " ".join(str(text).replace('"', "'").replace("`", "'").split())
+    return str(text).replace("%%", "%\u200b%")
+
+
+def label(text: Any, limit: int = 80) -> str:
+    """A quoted Mermaid label: quotes, backticks and directive markers neutralised, one line, bounded length."""
+
+    clean = " ".join(_inert(text).replace('"', "'").replace("`", "'").split())
     if len(clean) > limit:
         clean = clean[: limit - 1] + "…"
     return f'"{clean}"'
@@ -52,7 +58,7 @@ def label(text: Any, limit: int = 80) -> str:
 def _bare(text: Any, limit: int = 120) -> str:
     """Text for diagrams without quoting (timeline): no colons, which Mermaid reads as separators."""
 
-    clean = " ".join(str(text).replace(":", "∶").replace("#", "№").replace(";", ",").split())
+    clean = " ".join(_inert(text).replace(":", "∶").replace("#", "№").replace(";", ",").replace("`", "'").split())
     return clean[: limit - 1] + "…" if len(clean) > limit else clean
 
 

@@ -215,12 +215,17 @@ def markdown_to_html(text: str) -> str:
     Raw HTML in the Markdown is escaped, never passed through (section text is
     analyst- and source-supplied). The one tag the renderers themselves emit,
     attribute-less ``<sub>`` for citations and provenance, is restored from its
-    escaped form; nothing else is. Mermaid fences stay
+    escaped form; nothing else is. Image syntax stays text. Mermaid fences stay
     ``<pre><code class="language-mermaid">`` for the page to draw.
     """
 
     from markdown_it import MarkdownIt
 
-    parser = MarkdownIt("commonmark", {"html": False, "linkify": False, "typographer": False}).enable(["table", "strikethrough"])
+    # Images are off: reports carry none, and a source-supplied ![](https://...) must not become a fetch.
+    parser = (
+        MarkdownIt("commonmark", {"html": False, "linkify": False, "typographer": False})
+        .enable(["table", "strikethrough"])
+        .disable("image")
+    )
     rendered = _SUB_ESCAPED.sub(r"<\1sub>", parser.render(text))
     return _PROVENANCE_LINE.sub(r'<p class="provenance"><sub>\1</sub></p>', rendered)

@@ -110,6 +110,14 @@ def test_standalone_mermaid_output_is_the_embedded_figure(analytical):
 def test_labels_cannot_break_out_of_their_quotes_or_the_fence():
     assert label('a "quoted" `tick` value\nnext') == "\"a 'quoted' 'tick' value next\""
     assert len(label("x" * 500)) <= 82  # noqa: PLR2004
+    assert "%%" not in label('x %%{init: {"themeCSS": "*{}"}}%% y')
+
+
+def test_timeline_text_cannot_carry_a_mermaid_directive():
+    from pivotglass.reports.figures import _timeline
+
+    source = _timeline("T", [("2026", "2026-01", '%%{init: {"theme": "dark"}}%% event')])
+    assert "%%" not in source
 
 
 def test_markdown_to_html_escapes_raw_html_and_keeps_figures_for_the_page():
@@ -123,6 +131,7 @@ def test_markdown_to_html_escapes_raw_html_and_keeps_figures_for_the_page():
     assert '<p class="provenance"><sub>Provenance: Evidence</sub></p>' in html
     assert '<code class="language-mermaid">flowchart LR\n  a --&gt; b\n</code>' in html
     assert "<table>" in html
+    assert "<img" not in markdown_to_html("![beacon](https://tracker.example/p.gif)")
 
 
 def test_withheld_organisation_sections_carry_no_figure(behavioral):
