@@ -43,7 +43,7 @@ type ViewMode = "rendered" | "text";
 const EMPTY_CONTEXT: IndicatorContext = { entity: null, relationships: [], observed_by: [], documents: [], tags: [], investigated_at: null, known: [] };
 
 export function IndicatorFocus({
-  source, workspace, admittedKeys, busy, status, onClose, onAdmit, onStore, onInvestigate, onQueue,
+  source, workspace, admittedKeys, busy, status, onClose, onAdmit, onStore, onInvestigate,
 }: {
   source: FocusSource;
   workspace: string;
@@ -53,9 +53,8 @@ export function IndicatorFocus({
   onClose: () => void;
   onAdmit: (selectionKeys: string[]) => Promise<void>;
   onStore?: () => Promise<void>;
-  onInvestigate?: (value: string) => void;
-  /** Queue indicators for investigation (#29: pivot every new indicator). */
-  onQueue?: (values: string[]) => void;
+  /** Investigate indicators through the enabled services: the selection, else every listed one (Shift+I). */
+  onInvestigate?: (values: string[]) => void;
 }) {
   const indicators = useMemo(() => groupMentions(source.candidates), [source.candidates]);
   const [dimensions, setDimensions] = useState<TagDimension[]>([]);
@@ -83,7 +82,6 @@ export function IndicatorFocus({
   const isKnown = useCallback((key: string) => Boolean(context[key]?.entity), [context]);
   const visible = useMemo(() => sortIndicators(filterIndicators(indicators, filter, tags, isKnown), sort, context),
     [indicators, filter, tags, isKnown, sort, context]);
-  const newVisible = useMemo(() => visible.filter((item) => !isKnown(item.key)), [visible, isKnown]);
   const groups = useMemo(() => groupIndicators(visible, grouping, tags, dimensions), [visible, grouping, tags, dimensions]);
   // Navigation order is display order; an indicator in several groups is visited once.
   const order = useMemo(() => [...new Map(groups.flatMap((group) => group.items).map((item) => [item.key, item])).values()], [groups]);
@@ -156,6 +154,17 @@ export function IndicatorFocus({
     return { key, dimension: "role", value: "benign", action: "add" as const, note: match ? `Set aside: ${match.label} (${match.source})` : undefined };
   })), [applyTags, context]);
 
+  /** Shift+I / Investigate: the selection, or every indicator the filter shows when nothing is selected. */
+  const investigateKeys = selected.size ? [...selected] : order.map((item) => item.key);
+  const investigate = useCallback(() => {
+    if (!onInvestigate) return;
+    const values = [...new Set(investigateKeys.map((key) => byKey.get(key)?.value).filter((value): value is string => Boolean(value)))];
+    if (!values.length) return;
+    if (values.length > 10 && !window.confirm(`Investigate ${values.length} indicators? Each one is sent to the enabled intelligence services.`)) return;
+    onInvestigate(values);
+    setCopyNotice(`Investigating ${values.length} ${values.length === 1 ? "indicator" : "indicators"}; progress is in Activity and the queue.`);
+  }, [onInvestigate, investigateKeys, byKey]);
+
   const admit = useCallback(async () => {
     const keys = targets().flatMap((key) => byKey.get(key)?.mentions.map((item) => item.selection_key) ?? []);
     if (keys.length) { await onAdmit(keys); setSelected(new Set()); }
@@ -227,7 +236,7 @@ export function IndicatorFocus({
       else if (key === "/") filterRef.current?.focus();
       else if (key === "g") setGrouping((current) => { const options = ["source", "type", ...dimensions.map((item) => item.name)]; return options[(options.indexOf(current) + 1) % options.length]; });
       else if (key === "v" && source.rendering.kind !== "text") setView((current) => current === "text" ? "rendered" : "text");
-      else if (key === "Enter" && focused && onInvestigate) onInvestigate(focused.value);
+      else if (key === "I") investigate();
       else return false;
       return true;
     })();
@@ -274,8 +283,8 @@ export function IndicatorFocus({
       <button className="primary" disabled={busy || (!selectionCount && !focusKey)} onClick={() => void admit()}>
         {busy ? "Saving…" : selectionCount ? `Admit ${selectionCount}` : "Admit current"}
       </button>
-      {onQueue && newVisible.length > 0 && <button title="Add every listed indicator that is not yet in the workspace to the investigation queue"
-        onClick={() => { onQueue(newVisible.map((item) => item.value)); setCopyNotice(`Queued ${newVisible.length} new indicators for investigation`); }}>Pivot {newVisible.length} new</button>}
+      {onInvestigate && <button disabled={!investigateKeys.length} title={`Investigate ${selected.size ? "the selected indicators" : "every indicator the filter shows"} through the enabled intelligence services (Shift+I). Tip: filter with is:new to skip ones already in the case.`}
+        onClick={investigate}>Investigate {investigateKeys.length}</button>}
       <span className="focus-export">
         <button aria-expanded={exportOpen} aria-haspopup="menu" disabled={!order.length} title="Export the filtered list (e)" onClick={() => setExportOpen((current) => !current)}>Export {order.length}</button>
         {exportOpen && <span className="focus-export-menu" role="menu" aria-label={`Export ${order.length} filtered indicators`}>
@@ -306,7 +315,7 @@ export function IndicatorFocus({
           </li>)}
           {!order.length && <li className="focus-empty">{indicators.length ? "No indicators match this filter." : "No indicators were found in this source."}</li>}
         </ol>
-        <p className="focus-keys" aria-label="Keyboard shortcuts"><span><kbd>j</kbd><kbd>k</kbd> move</span><span><kbd>n</kbd><kbd>p</kbd> mention</span><span><kbd>space</kbd> select</span><span><kbd>a</kbd> admit</span><span><kbd>c</kbd> copy</span><span><kbd>y</kbd> copy list</span><span><kbd>e</kbd> export</span><span><kbd>t</kbd> tag</span><span><kbd>i</kbd> details</span><span><kbd>g</kbd> group</span><span><kbd>/</kbd> filter</span><span><kbd>↵</kbd> investigate</span><span><kbd>esc</kbd> close</span></p>
+        <p className="focus-keys" aria-label="Keyboard shortcuts"><span><kbd>j</kbd><kbd>k</kbd> move</span><span><kbd>n</kbd><kbd>p</kbd> mention</span><span><kbd>space</kbd> select</span><span><kbd>a</kbd> admit</span><span><kbd>c</kbd> copy</span><span><kbd>y</kbd> copy list</span><span><kbd>e</kbd> export</span><span><kbd>t</kbd> tag</span><span><kbd>i</kbd> details</span><span><kbd>g</kbd> group</span><span><kbd>/</kbd> filter</span><span><kbd>⇧</kbd><kbd>I</kbd> investigate</span><span><kbd>esc</kbd> close</span></p>
       </section>
       <section className="focus-source" aria-label={`Source: ${source.filename}`}>
         {focused && <div className="focus-source-head">
@@ -325,7 +334,7 @@ export function IndicatorFocus({
     </div>
     {hover && byKey.get(hover.key) && <HoverCard hover={hover} item={byKey.get(hover.key)!} context={context[hover.key]} relations={source.relations[hover.key]}
       byKey={byKey} dimensions={dimensions} onFocus={(key) => { setFocusKey(key); setMention(0); setHover(null); }}
-      onInvestigate={onInvestigate} onClose={() => setHover(null)} />}
+      onInvestigate={onInvestigate ? (value) => onInvestigate([value]) : undefined} onClose={() => setHover(null)} />}
   </div>, host);
 }
 

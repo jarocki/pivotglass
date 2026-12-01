@@ -742,15 +742,21 @@ Focus mode is keyboard-first:
 | `g` | Cycle grouping: source order, type, then each tag dimension |
 | `/` | Filter by value, type, `dimension:value` such as `role:c2`, or `is:new` / `is:known` (already a workspace entity) |
 | `v` | Switch between the rendered source and exact parser text |
-| `Enter` | Close focus mode and put the indicator in the command field |
+| `Shift`+`I` | Investigate the selection, or every indicator the list shows when nothing is selected (same as **Investigate N**) |
 | `Esc` | Close the card, the palette, or focus mode |
 
 Each row shows when the indicator was first observed in this workspace (`seen`),
 which source observed it (`via`), its tags, and any list match. The **Sort**
 menu offers source order, new first, first seen (oldest), and value, so triage
-need not start from the first indicator the report happens to name. **Pivot N
-new** adds every listed indicator that is not yet in the workspace to the
-investigation queue.
+need not start from the first indicator the report happens to name.
+
+**Investigate N** (`Shift`+`I`) investigates the selected indicators, or every
+indicator the filter shows when nothing is selected, one after another through
+the enabled intelligence services. Each gets its own entry in the investigation
+queue, so progress and refusals (for example a reserved value) show per
+indicator; more than ten asks for confirmation first. Filter with `is:new` to
+investigate only what the case does not hold yet. Unlike admitting, this sends
+the values to external services.
 
 **Admitting** stores the source and adds the selected indicators to the case
 in one step, with provenance. **Store source** keeps the source without

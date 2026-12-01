@@ -98,7 +98,7 @@ export function DocumentIntake({
   onChanged,
   onWorkflowEvent,
   onUseIndicator,
-  onQueueIndicators,
+  onInvestigateIndicators,
   controls,
 }: {
   workspace: string;
@@ -107,7 +107,8 @@ export function DocumentIntake({
   onChanged?: () => Promise<void> | void;
   onWorkflowEvent?: (event: IntakeWorkflowEvent) => void;
   onUseIndicator?: (value: string) => void;
-  onQueueIndicators?: (values: string[]) => void;
+  /** Investigate indicators now through the enabled services (focus-mode Investigate, Shift+I). */
+  onInvestigateIndicators?: (values: string[]) => void;
 }) {
   const [library, setLibrary] = useState<DocumentLibraryRecord[]>([]);
   const [libraryLoading, setLibraryLoading] = useState(true);
@@ -350,8 +351,7 @@ export function DocumentIntake({
         onClose={() => { setFocus(null); setError(""); }}
         onAdmit={admit}
         onStore={focus.stored ? undefined : store}
-        onInvestigate={onUseIndicator ? (value) => { setFocus(null); onUseIndicator(value); } : undefined}
-        onQueue={onQueueIndicators}
+        onInvestigate={onInvestigateIndicators}
       />}
     </section>
   );

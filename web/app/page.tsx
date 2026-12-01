@@ -1002,6 +1002,20 @@ export default function Cockpit() {
       : [...current, { target: value, workspace: state.workspace, status: "pending", addedAt: new Date().toISOString() }]);
   }
 
+  /** Queue indicators and run them one after another (focus-mode Investigate). Each gets its own queue
+   *  entry, so progress, failures and refusals (e.g. reserved values) are visible per indicator. */
+  async function investigateIndicators(values: string[]) {
+    if (!state?.workspace) return;
+    const workspace = state.workspace, base = Date.now();
+    const waiting = new Set(investigationQueue.filter((item) => ["pending", "running"].includes(item.status)).map((item) => item.target));
+    const items: QueueItem[] = values.filter((value) => !waiting.has(value))
+      .map((target, index) => ({ target, workspace, status: "pending", addedAt: new Date(base + index).toISOString() }));
+    if (!items.length) return;
+    setInvestigationQueue((current) => [...current, ...items]);
+    if (active) return; // another investigation is running; these wait in the queue
+    for (const item of items) await runQueuedItem(item);
+  }
+
   async function runQueuedItem(queueItem: QueueItem) {
     if (!state?.workspace || queueItem.workspace !== state.workspace) {
       setError(`Queue item belongs to workspace ${queueItem.workspace}; switch back before running it.`);
@@ -1340,7 +1354,7 @@ export default function Cockpit() {
     <section id="sources" data-focus-context="intake" data-pane="sources" className={`investigate-intake pane ${maximized === "sources" ? "pane-maximized" : ""}`} hidden={!solo && (activePane === "dossier" || activePane === "artifact-field") && maximized !== "sources"} onFocusCapture={() => { if (!solo) setActivePane("sources"); }}>
       {state?.workspace && <DocumentIntake key={state.workspace} workspace={state.workspace} controls={<PaneControls id="sources" chrome={chrome}/>}
         onChanged={refresh} onWorkflowEvent={handleIntakeWorkflow}
-        onQueueIndicators={(values) => values.forEach((value) => queueIndicator(value))}
+        onInvestigateIndicators={(values) => void investigateIndicators(values)}
         onUseIndicator={(value) => { setTarget(value); setWorkflowHelpVisible(false); requestAnimationFrame(() => commandInputRef.current?.focus()); }}/> }
     </section>
 
