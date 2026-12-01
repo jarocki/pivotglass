@@ -6,20 +6,10 @@ browser interface is the default; the terminal interface and direct
 module-control console share the same underlying workspaces and evidence.
 
 Start with the [Quick Start](QUICKSTART.md) if this is your first session.
-
-
-[v0.9.9 narrated tour](media/pivotglass-guided-demo-v1.0.0.mp4) ·
-[Captions](media/pivotglass-guided-demo-v1.0.0.vtt) ·
-[Transcript and chapters](media/pivotglass-guided-demo-transcript-v1.0.0.md) ·
-[Caption-enabled player instructions](QUICKSTART.md#watch-with-captions)
-
-The tour uses edited actual UI captures from a synthetic workspace. The guide
-below gives the reproducible actions, checkpoints, correction paths, and handoff
-work beyond what a short tour can demonstrate.
-
-## Four ways through the looking glass
-
-Start with the [flashy Overview](media/series-v1.0.0/pivotglass-overview-v1.0.0.mp4), then choose the [Analyst Walkthrough](media/series-v1.0.0/pivotglass-analyst-v1.0.0.mp4), [PIVOT Glass](media/series-v1.0.0/pivotglass-pivot-v1.0.0.mp4), or [Visualization and Reporting](media/series-v1.0.0/pivotglass-visualization-v1.0.0.mp4). Each has real Descript narration, original generative music, captions and a transcript in the [series guide](media/series-v1.0.0/README.md).
+Watch: [narrated tour](media/pivotglass-guided-demo-v1.0.0.mp4) and
+[video series](media/series-v1.0.0/README.md), with
+[captions and players](QUICKSTART.md#watch-with-captions). The videos predate
+v1.5; this guide is current.
 
 ## How to use this guide
 
@@ -46,6 +36,22 @@ You may pause, keep uncertainty open, or choose a different explanation. An
 unanswered question can be a useful outcome when it identifies the next
 collection that would change a decision. A completed enrichment job, badge,
 or filled coverage cell does not establish maliciousness or analytical skill.
+
+### What the workspace provides and what stays your decision
+
+| Analyst need | What the workspace provides | What remains an analyst decision |
+| --- | --- | --- |
+| Find a starting point | Next step pane with the question, open work, and a proposed next action | Purpose, scope, and priority |
+| Reduce repeated handling | Persistent cases across interfaces, deterministic normalization, reviewable document library, enrichment queue | Which data to admit and send to providers |
+| Inspect a connection | Full indicator values, edge bases, provenance history, and exact-data exports | Whether the connection supports an explanation |
+| Challenge an early theory | Hypotheses, predictions, assumptions, contradictions, and versioned structured techniques | Evidence stance, confidence, and judgment |
+| Learn while working | Novice Q&A, unknown answers, reflection, and adjustable guidance | Readiness and feedback from a mentor |
+| Hand off the case | Reports and structured exports from the active workspace | Handling, disclosure, and the recommended action |
+
+These are design mechanisms intended to reduce repeated navigation and make
+reasoning reviewable. They are not measured productivity gains or proof of
+analyst competence. Badges, coverage percentages, and finished enrichment jobs
+are not threat verdicts or qualifications.
 
 ## Choose an interface
 
@@ -78,6 +84,27 @@ local assets; no hosted UI is required.
    relevance.
 8. Add analyst notes, answer Dossier gaps, and generate a report or export.
 
+The analytical loop behind those steps:
+
+```mermaid
+flowchart LR
+    Q["Question and decision"] --> H["Competing explanations"]
+    H --> P["Discriminating predictions"]
+    P --> C["Authorized collection"]
+    C --> E["Sources and observations"]
+    E --> T["Test explanations"]
+    T --> J["Judgment and uncertainty"]
+    J --> R["Report and handoff"]
+    T -->|"Gap or conflict"| Q
+```
+
+This describes the analytical process, not an automatic execution pipeline.
+Collection, review, hypothesis disposition, confidence, and reporting are
+distinct actions. Pivotglass supplies named, versioned Structured Analytic
+Technique protocols and preserves authored inputs, results, and dispositions.
+It does not compute the correctness of an argument or silently accept a
+finding.
+
 ### State the requirement: PIR category and tier
 
 A hunt ends well when it answers a stated question for a named audience. In
@@ -93,7 +120,7 @@ two choices for the active investigation:
 | Threat actor and campaign tracking | strong | Infrastructure pivots and CTI feeds tie indicators to campaigns; naming the actor remains your judgment |
 | Tactics, techniques, and procedures | strong | ATT&CK mappings with evidence and your disposition; procedure detail only as far as collection reveals |
 | Brand, VIP, and digital-footprint protection | good | Lookalike domains, certificates, phishing pages, breached accounts; not underground markets or dark-web forums |
-| Vulnerability and exploitation intelligence | partial | CVEs on exposed hosts; exploitation status, EPSS and CVSS sources are not yet collected |
+| Vulnerability and exploitation intelligence | partial | CVEs on exposed hosts, and for each CVE its CISA KEV listing, FIRST EPSS score and NVD CVSS; not whether your own systems are affected unless you import organisation input |
 | Third-party and supply-chain risk | partial | A vendor's exposure, breach records and malicious infrastructure; not compromise inside its network |
 | Geopolitical and regulatory risk | weak | Technical activity linked to an event; the geopolitical assessment needs your own sources |
 | Strategic and M&A risk | weak | A target's external exposure and breach records; not undisclosed breaches or internal persistence |
@@ -372,6 +399,14 @@ rejected remains a `failed` source fault that needs attention. `succeeded`
 means the source returned successfully. `empty` means it returned no usable result. Neither
 state proves that an indicator is safe or malicious.
 
+The **Indicator enrichment activity** view (Visualize) shows recent indicators
+as rows and enrichment sources as columns, newest first. Each cell is a
+three-channel LED whose colour follows the job state: green `[0,255,0]`
+succeeded, black `[0,0,0]` empty, red `[255,0,0]` failed, blue `[0,128,255]`
+running, amber `[192,128,0]` queued, dark red `[128,0,0]` canceled, and
+near-black grey for planned or skipped.
+Text and symbols repeat every state; colour is never the only cue.
+
 Most integrations query intelligence already held by a provider. Pivotglass
 does not issue direct DNS queries from the operator host. URLScan can submit a
 URL or domain for an external browser scan. Review each provider's terms,
@@ -621,22 +656,40 @@ of the window. Pivotglass currently provides:
 - one-Dossier completeness, compiled through Flint as a radar chart on an
   explicit 0–100 display scale;
 - investigation activity by UTC calendar day;
-- the Investigation Constellation;
+- the Investigation Constellation (**Coverage**);
+- provenance history and analyst groups (**Provenance**);
 - indicator-by-enrichment lifecycle activity;
-- the force-directed relationship graph;
-- the admitted connection-count distribution; and
+- the force-directed relationship graph (**Graph**);
+- the admitted connection-count distribution;
 - a PCA scatter view of similarity among indicator evidence-coverage profiles;
 - an Analysis of Competing Hypotheses matrix over recorded evidence stances;
 - a collapsible scientific-investigation hierarchy with exact path and depth;
-  and
-- a likelihood-interval view with separate analytic confidence context.
+- a likelihood-interval view with separate analytic confidence context; and
+- attack path lanes: tagged indicators in the 14 ATT&CK tactic lanes.
 
 Every selected view states its source scope and missing-data policy, names the
 visualization type, and provides two short notes: **Why this fits** explains the
 deterministic selection, while **How to read it** explains the intended visual
 comparison and its most important limit. **View exact data and caveats** opens
-the accessible table behind the visual. **Export exact data** downloads the
+the accessible table behind the visual. **Export** downloads the
 same plotted rows as CSV, or the complete relationship nodes and edges as JSON.
+
+Each view answers a narrower question than it may appear to:
+
+| View | Useful analyst question | Interpretation boundary |
+| --- | --- | --- |
+| Next step (Pursuit Brief) | What needs attention next? | Recommendation is navigation guidance |
+| Investigation Constellation | Which evidence dimensions are present or missing? | Coverage is neither confidence nor maliciousness |
+| Relationship graph | What supported or explicitly authored connections exist? | Proximity, shared property, or analyst grouping does not prove common control |
+| Provenance history | How did this source, promotion, or pivot enter the case? | Workflow history does not establish an adversary relationship |
+| Competing hypotheses matrix | Which records support or challenge each explanation? | Unassessed is a gap; there is no automatic winning hypothesis |
+| Likelihood and confidence | How probable is the claim, and how strong is its basis? | Probability and confidence are separate judgments |
+| Attack path lanes | Where do tagged indicators sit in the ATT&CK tactic sequence? | Placement comes from analyst tags; an empty lane means nothing is tagged there |
+
+Graph filters and saved layouts change presentation; they never remove
+underlying evidence. Work through the
+[visual reading exercises](analysis/VISUALIZATIONS.md) before treating a chart
+as a conclusion.
 
 See the [Visualization guide](VISUALIZATION_GUIDE.md) for the complete
 question-to-view policy and the analytical guardrails for every chart family.
@@ -981,18 +1034,38 @@ Admiralty rating). Pivotglass does not rate sources yet, so they show as F6,
 `example[.]com`). JSON and STIX 2.1 are for tools and carry values unchanged.
 The STIX bundle contains the report object, the producer identity, the official
 TLP 2.0 marking definition, and the reported indicators; PAP, which STIX has no
-marking for, travels as `x_pivotglass_pap`. In the cockpit, the report dialog
-has a picker for the type, format and marking, plus **Preview**, **Issue
-draft**, **Issue final** and **Issued reports**. Markdown opens in the dialog;
-JSON and STIX download as files. **SAVE MARKDOWN** and **PRINT / SAVE PDF**
-remain for the Markdown shown.
+marking for, travels as `x_pivotglass_pap`.
+
+**In the cockpit.** **Menu → Printable report** (or `report`) opens the report
+dialog. Its picker chooses the type, format, TLP and PAP, with **Preview**,
+**Issue draft**, **Issue final** and **Issued reports**. Markdown is shown
+rendered: headings, tables, and figures. JSON, STIX and rule files download as
+files. **Print / save PDF** prints the rendered report as a normal multi-page
+document, figures included; **Save markdown** downloads the Markdown source.
+Like every pane, the dialog maximizes with `z` and pops out into its own
+window with `Shift`+`Z`; a popped-out report is handed over as shown, not
+generated or issued again.
+
+**Figures.** Graph-shaped sections are followed by a Mermaid figure built only
+from that section's content: the attack graph (entry points, objectives,
+observed and assumed steps, choke points), the relationship graph, Diamond
+events, the kill chain by control status, historical, campaign, intrusion and
+collection timelines, heatmaps (ATT&CK techniques by tactic, the Navigator
+layer, the ACH matrix, control coverage), the capability radar, indicators by
+type as a pie, and the Pyramid of Pain. Indicators are defanged as in the text.
+A value a figure cannot show truthfully, such as an unscored capability axis,
+is named in the caption rather than drawn as zero; a figure that cannot be
+drawn keeps its source visible with the reason. Figures travel inside the
+Markdown, so any Mermaid-aware viewer draws them. Image syntax in section
+text stays text; the rendered report fetches no images.
 
 `report types` lists every type. The **Investigation Report** is the complete
 record of a workspace's investigation and replaces the former dossier report
 with the same content. Eighteen CTI report types, from the Executive Threat
 Briefing to the Defensive Coverage Assessment, are defined in the
-[report reference](reports/README.md); a type whose sections are not built yet
-is listed but will not render, and the picker shows which issue builds it.
+[report reference](reports/README.md), with a worked example of each in
+[`reports/examples/`](reports/examples/). All 19 types render; a type whose
+required sections have no content yet says **Incomplete** and names them.
 
 **Writing report sections.** Some sections are yours to write. Each entry is
 recorded in the analytic ledger with you as its author:
@@ -1136,9 +1209,26 @@ content; follow [operations and maintenance](operations/OPERATIONS.md).
 ## Configuration and models
 
 Configuration is stored under `~/.pivotglass/config.toml` with restrictive permissions.
-The Pivotglass **CONFIGURATION** dialog can inspect masked state, save and test
-credentials, enable or disable intelligence sources, enable or disable model
-synthesis, list account-visible models, and select a model.
+The **Configuration** dialog (**Menu → Models and API keys**) can inspect
+masked state, save and test credentials, enable or disable intelligence
+sources, enable or disable model synthesis, list account-visible models, and
+select a model.
+
+For an intelligence service, enter its credential under **Intelligence APIs**
+and choose **Save, then test**. The key is saved even if the one-time test
+times out or the provider rejects it; read the test result before relying on
+the service. Saving a key does not enable a disabled service. Each credential
+field shows **SAVED IN PIVOTGLASS**, **SET IN ENVIRONMENT**, or **No value
+saved**; the dots confirm presence without exposing the key or its length.
+**Test** checks a stored key without re-entering it. Censys takes a Personal
+Access Token and, optionally, an organization ID (sent as
+`X-Organization-ID`) to use your organization's entitlements.
+
+For optional model synthesis, choose a provider, enter a credential if it
+needs one, choose **Save + test**, then **View available models**, review the
+recorded strengths and limitations, and **Select** a model. A successful check
+proves the provider accepted the credential and listed the model; it does not
+prove quota, latency, answer quality, or suitability for a case.
 
 A secret typed into Configuration exists transiently in the password field and
 explicit local save/test request. Stored secrets are not returned by routine

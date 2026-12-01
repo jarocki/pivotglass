@@ -149,13 +149,14 @@ CATEGORIES: dict[RequirementCategory, CategoryDefinition] = {
         "by initial access brokers?",
         collection_fit=CollectionFit.PARTIAL,
         fit_note="Shodan and InternetDB report CVEs on exposed hosts, and CTI feeds can tie "
-        "exploitation infrastructure to a CVE. Exploitation status, EPSS and CVSS sources are "
-        "not yet collected (#58).",
+        "exploitation infrastructure to a CVE. CISA KEV records known exploitation, FIRST EPSS "
+        "the predicted likelihood, and NVD the description, CVSS and affected versions. Exposure "
+        "of your own assets is not collected; record it as organisation input or unknown.",
         default_level=IntelligenceLevel.OPERATIONAL,
         dossier_slots=("capability", "ttps", "infrastructure", "timing"),
         preferred_sources=(
-            "osint/shodan_ip", "osint/shodan_internetdb", "osint/censys_host", "cti/threatfox",
-            "osint/greynoise",
+            "cti/cisa_kev", "cti/first_epss", "cti/nvd_cve", "osint/shodan_ip",
+            "osint/shodan_internetdb", "osint/censys_host", "cti/threatfox", "osint/greynoise",
         ),
         stop_conditions=(
             "The vulnerability is identified by CVE, with the affected products and versions.",

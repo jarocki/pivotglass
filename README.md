@@ -4,219 +4,102 @@
 
 **Start with a question. Preserve the evidence. Make the reasoning inspectable.**
 
-Pivotglass is a local investigation workspace for security and threat
-intelligence analysts. It brings source intake, indicator enrichment,
-provenance, relationship graphs, and a scientific analysis notebook into one
-case. A report, alert, or suspicious domain is a starting point; the analyst
-owns the question, the collection decision, and the final judgment.
+<a id="why-it-exists"></a>Pivotglass is a local workspace for investigating threat infrastructure. You
+bring a question and a starting point (a report, an alert, a suspicious
+domain); Pivotglass helps you admit sources with provenance, enrich and pivot
+across intelligence providers, test competing explanations, and issue a marked
+report. Every result keeps its source and time, and the analyst owns the
+question, each collection decision, and the judgment.
 
-Current release: **v1.5.0**.
-The final assurance review approved the bounded local, single-analyst scope.
-External integration previews and deferred intake remain outside that scope.
+Current release: **v1.5.0** · [Changelog](CHANGELOG.md) ·
+Watch: [narrated tour](docs/media/pivotglass-guided-demo-v1.0.0.mp4) and the
+[video series](docs/media/series-v1.0.0/README.md) (being remade for v1.5)
 
-## Why it exists
+## Who it is for
 
-An investigation can accumulate many indicators while answering very little.
-Reports repeat upstream reporting, a shared address can suggest common control,
-and a persuasive account can hide a missing time window. Reconstructing which
-source supported which conclusion takes time, especially during a handoff.
+- **CTI analysts** who turn reporting into tracked infrastructure, actor claims, and marked reports.
+- **Threat hunters** who pivot from one indicator to related infrastructure within a stated budget.
+- **SOC and incident responders** who need a quick, sourced answer about an indicator and a handoff the next shift can check.
+- **Learners and mentors** practising question framing and structured analysis on an offline synthetic case.
 
-Pivotglass keeps the evidence and reasoning together while preserving their
-different meanings. It helps the analyst ask a useful question, admit source
-material deliberately, trace relationships, test competing explanations, and
-communicate what remains unknown.
+It is **not** a multiuser server, a SIEM or log pipeline, or an automatic
+verdict engine. It runs on one analyst's machine, listens on `127.0.0.1` by
+default, and has no login. See [capacity](docs/CAPACITY.md) and [data safety](docs/DATA_SAFETY.md).
 
-| Analyst need | What the workspace provides | What remains an analyst decision |
-| --- | --- | --- |
-| Find a starting point | Next step pane with the question, open work, and a proposed next action | Purpose, scope, and priority |
-| Reduce repeated handling | Persistent cases across interfaces, deterministic normalization, reviewable document library, enrichment queue | Which data to admit and send to providers |
-| Inspect a connection | Full indicator values, edge bases, provenance history, and exact-data exports | Whether the connection supports an explanation |
-| Challenge an early theory | Hypotheses, predictions, assumptions, contradictions, and versioned structured techniques | Evidence stance, confidence, and judgment |
-| Learn while working | Novice Q&A, unknown answers, reflection, and adjustable guidance | Readiness and feedback from a mentor |
-| Hand off the case | Reports and structured exports from the active workspace | Handling, disclosure, and the recommended action |
+## What you can do with it
 
-These features target less repeated navigation and more reviewable reasoning.
-They are design mechanisms, not measured productivity gains or proof of analyst
-competence. Badges, coverage percentages, and finished enrichment jobs are not
-threat verdicts or qualifications.
+- **Frame the question.** A Q&A coach drafts bounded questions; a Priority Intelligence Requirement (`analysis pir`) sets category, audience tier, and stop conditions, and reports a verdict computed from your records: Answered, Partially answered, or Not answered by available collection.
+- **Read sources in indicator focus mode.** Open or paste a report (text, Markdown, HTML, CSV, JSON, email, PDF; up to 10 MiB). It renders sandboxed beside a list of every indicator it mentions. Tag by role, ATT&CK tactic, or cluster from the keyboard, then admit what matters with source hash and exact span. Admitting never runs enrichment.
+- **Enrich across 24 sources.** With a key: Shodan, Censys, GreyNoise, AbuseIPDB, VirusTotal, AlienVault OTX, URLScan, Have I Been Pwned, and ThreatFox, URLhaus, and MalwareBazaar (one free abuse.ch Auth-Key). Without a key: WHOIS, crt.sh, Mnemonic passive DNS, Shodan InternetDB, SANS ISC, RDAP, DNS over HTTPS, Wayback Machine, CIRCL hashlookup, CISA KEV, FIRST EPSS, NVD, and IP-to-ASN from a local database.
+- **Pivot in bounded rings.** `pivot <indicator> depth:1 budget:20` follows what enrichment returns, refuses private and reserved values and skips very popular ones it discovers, records every decision with its reason, and stays steerable (`pivot status|stop|skip|focus|add`).
+- **See the case.** A relationship graph that draws only stored or explicitly labelled connections, plus coverage, provenance, activity, ATT&CK attack-path lanes, coverage similarity, a competing-hypotheses matrix, and likelihood-versus-confidence views. Each view shows its scope and exact data.
+- **Test explanations.** Record hypotheses, assumptions, predictions, and contradictions; link evidence with a written rationale; run versioned structured analytic techniques. Pivotglass records your disposition; it does not pick a winner.
+- **Issue reports.** 19 report types, from an Executive Threat Briefing to a Detection Signature Bundle. The report dialog shows the rendered report with Mermaid figures (attack graphs, relationship graphs, timelines, heatmaps, radar, pie, Pyramid of Pain) and prints it with **Print / save PDF**. Reports carry TLP 2.0 and PAP markings, state Complete or Incomplete, and can be issued as hashed, versioned DRAFT or FINAL records with a history. Output as Markdown, JSON, or STIX 2.1.
+- **Export.** JSON, CSV, STIX 2.1, and GEXF for Gephi, with optional defanging.
+- **Use AI only if you want it.** A configured model (Anthropic, OpenAI, Gemini, OpenRouter, Azure, or a local Ollama or OpenAI-compatible server) can answer natural-language questions and propose competing hypotheses that cite your observations. Its output is labelled as inference; a proposal changes the case only when you **Retain** it. A model cannot write evidence, own the collection lifecycle, create relationships, or issue a report. Everything above works without a model.
 
+## Install
 
-## Four ways through the looking glass
-
-Start with the [flashy Overview](docs/media/series-v1.0.0/pivotglass-overview-v1.0.0.mp4), then choose the [Analyst Walkthrough](docs/media/series-v1.0.0/pivotglass-analyst-v1.0.0.mp4), [PIVOT Glass](docs/media/series-v1.0.0/pivotglass-pivot-v1.0.0.mp4), or [Visualization and Reporting](docs/media/series-v1.0.0/pivotglass-visualization-v1.0.0.mp4). Each has real Descript narration, original generative music, captions and a transcript in the [series guide](docs/media/series-v1.0.0/README.md).
-
-## Earlier five-minute guided edit
-
-[![Pivotglass v1.0.0 guided tour poster from the synthetic release-tour workspace](docs/media/pivotglass-guided-demo-poster-v1.0.0.png)](docs/media/pivotglass-guided-demo-v1.0.0.mp4)
-
-[Watch or download the v1.0.0 narrated tour](docs/media/pivotglass-guided-demo-v1.0.0.mp4) ·
-[Captions](docs/media/pivotglass-guided-demo-v1.0.0.vtt) ·
-[Transcript and chapter times](docs/media/pivotglass-guided-demo-transcript-v1.0.0.md) ·
-[Caption-enabled player instructions](docs/QUICKSTART.md#watch-with-captions)
-
-This edited tour uses actual current browser states in an isolated synthetic
-case, with Descript’s Jesse neural voice synchronized to the chapter screens.
-It demonstrates Q&A review and saving,
-source admission, provenance branches, analyst grouping, evidence linking, and
-optional configuration and presentation. It is not a continuous screen
-recording or a live threat assessment. Follow the written guides for the full
-analytical and report handoff exercises.
-
-## Choose your first path
-
-### New to Pivotglass or analytical practice
-
-1. [Install and launch](docs/QUICKSTART.md).
-2. Create an [offline learning case](docs/LEARNING_WORKSPACE.md), using a new
-   workspace name. It requires no API key, model, account, or provider request.
-3. Follow the [Novice question-framing exercise](docs/USER_GUIDE.md#walkthrough-from-reported-context-to-a-question).
-   Use “I don't know yet” to preserve an information gap.
-4. Work through the [synthetic analytical case](docs/analysis/WORKED_EXAMPLE.md)
-   and practice challenging the explanation that first seems plausible.
-5. [Reflect with a mentor](docs/analysis/LEARNING.md). Choose lighter interface
-   guidance when ready; Pivotglass never certifies expertise from a click count.
-
-### Experienced analyst
-
-1. [Define the decision and question](docs/USER_GUIDE.md#experienced-path-a-bounded-investigation).
-2. [Review sources in indicator focus mode](docs/USER_GUIDE.md#review-a-source-in-indicator-focus-mode),
-   preserving source hashes and exact extraction spans.
-3. Review an admitted indicator, then explicitly choose whether to investigate
-   it through enabled services. Intake alone never runs enrichment.
-4. [Compare explanations and test predictions](docs/analysis/README.md).
-5. [Read the visualizations](docs/analysis/VISUALIZATIONS.md), inspect their
-   exact data, and trace any consequential claim back to its source.
-6. [Correct judgments and prepare a handoff](docs/USER_GUIDE.md#review-correct-and-hand-off-a-case).
-
-### Team lead or operator
-
-Start with the [documentation index](docs/README.md),
-[architecture](docs/architecture/README.md), [data safety](docs/DATA_SAFETY.md),
-and [capacity and limits](docs/CAPACITY.md). A local case can support an analyst
-handoff; the default browser server is not an authenticated multiuser service.
-The operational guides explain implementation choices and upkeep.
-
-## Install and run
-
-Python 3.12 or newer, Git, and [uv](https://docs.astral.sh/uv/) are required.
-The release-tagged source and committed dependency lock are the supported
-reproducible installation for v1.5.0.
+You need Python 3.12 or newer, Git, and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 git clone --branch v1.5.0 --depth 1 https://github.com/jarocki/pivotglass.git
 cd pivotglass
 uv sync --extra agent --frozen
-uv run pivotglass --version
-uv run pivotglass
+uv run pivotglass --version   # pivotglass 1.5.0
 ```
 
-Expected version: `pivotglass 1.5.0`. The local browser opens at
-`http://127.0.0.1:8765`. The release includes the built browser assets; Node.js
-is needed only to rebuild them. Follow the [Quick Start](docs/QUICKSTART.md)
-for update, uninstall, data migration, configuration, and recovery.
+The release includes the built web interface; Node.js is needed only to
+rebuild it. Data lives in `~/.pivotglass/` and survives uninstalling. Update,
+uninstall, migration, and troubleshooting are in the [Quick Start](docs/QUICKSTART.md).
 
-The command, Python distribution, and import package are `pivotglass`.
-Default user-owned data is under `~/.pivotglass/`. Application removal does
-not erase case data. Copying an older data directory is an explicit migration
-operation, separate from workspace schema migration.
+## Get started in 10 minutes
 
-| Interface | Command | Use |
-| --- | --- | --- |
-| Browser cockpit | `pivotglass` or `pivotglass web` | Default investigation, notebook, graphs, reports, and configuration |
-| Full-screen terminal | `pivotglass tui` or `pivotglass chat` | Keyboard-oriented investigation over the same local case authorities |
-| Direct module console | `pivotglass basic` or `pivotglass repl` | Explicit `use → set → run` module operation |
+No API key, model, or account is needed: the learning case is synthetic and offline.
 
-![Novice Q&A asks for data and provenance before drafting investigative questions](docs/media/pivotglass-question-coach-v1.0.0.png)
+1. **Launch:** `uv run pivotglass`. The cockpit opens at `http://127.0.0.1:8765`.
+2. **Create the learning case:** type `workspace learn quickstart` in the command field and press Enter. The receipt reports zero network and model requests.
+3. **Inspect one indicator:** in the **Indicators** table under **Investigate**, select `beacon-check.example`. Its evidence drawer shows the source, retrieval time, response SHA-256, and three stored relationships.
+4. **See the graph:** choose **Visualize → Graph**. Four indicators, three stored relationships. Try **Coverage** and **Provenance**, and open **View exact data and caveats**.
+5. **Read the open question:** enter `analysis contradictions`. Two explanations fit the same graph; the case asks for ownership evidence instead of guessing.
+6. **Preview a report:** **Menu → Printable report**. Press `z` to maximize the dialog, read the figures, and choose **Print / save PDF**.
 
-## The investigation loop
+The [Quick Start](docs/QUICKSTART.md) walks through each step with what you should see.
 
-```mermaid
-flowchart LR
-    Q["Question and decision"] --> H["Competing explanations"]
-    H --> P["Discriminating predictions"]
-    P --> C["Authorized collection"]
-    C --> E["Sources and observations"]
-    E --> T["Test explanations"]
-    T --> J["Judgment and uncertainty"]
-    J --> R["Report and handoff"]
-    T -->|"Gap or conflict"| Q
-```
+## Get the most out of it
 
-This diagram describes the analytical process, not an automatic execution
-pipeline. Collection, review, hypothesis disposition, confidence, and reporting
-are distinct actions. Pivotglass supplies named, versioned Structured Analytic
-Technique protocols; it preserves authored inputs, results, and dispositions.
-It does not compute the correctness of an argument or silently accept a finding.
+- <a id="the-investigation-loop"></a>**Follow the loop.** Question → competing explanations → predictions → authorized collection → test → judgment → report, and back to the question when a gap or conflict appears ([diagram](docs/USER_GUIDE.md#the-investigation-workflow)).
+- **Write the question before you collect.** Set a PIR so the case knows when it is answered ([how](docs/USER_GUIDE.md#state-the-requirement-pir-category-and-tier)).
+- **Bring reports in through focus mode** and tag as you read; tags drive attack-path lanes and cluster grouping ([how](docs/USER_GUIDE.md#review-a-source-in-indicator-focus-mode)).
+- **Add the free keys first.** One abuse.ch Auth-Key enables three sources; the local geolocation and ASN database is a one-time download ([how](docs/USER_GUIDE.md#configuration-and-models)).
+- **Pivot shallow, then widen.** Start at `depth:1` with a small budget and read `pivot status` before going deeper ([how](docs/USER_GUIDE.md#multi-hop-pivoting)).
+- **Record the alternative early.** Two hypotheses and a linked rationale make the competing-hypotheses matrix useful ([method](docs/analysis/README.md)).
+- **Read blanks as gaps.** An empty cell or "not assessed" is missing evidence, not a safe result ([reading the views](docs/analysis/VISUALIZATIONS.md)).
+- **Issue, don't screenshot.** `report issue <type> draft` gives the report an ID, version, marking, and hash you can cite later ([reports](docs/USER_GUIDE.md#reports-and-exports), [all 19 types](docs/reports/README.md)).
+- **Fit the cockpit to you.** `\` cycles width, `+`/`−` sets text size, `z` maximizes and `Shift`+`Z` pops out any pane, `⌘K` finds any command ([view](docs/USER_GUIDE.md#view-reading-and-attention)).
+- **Back up the stopped data directory.** A workspace export is a handoff, not a full backup ([operations](docs/operations/OPERATIONS.md)).
 
-The [user guide](docs/USER_GUIDE.md) connects the process to interface actions.
-The [method walkthroughs](docs/analysis/README.md) explain how to reason about
-the resulting records.
+## Where to go next
 
-## What each view helps you do
+- [Quick Start](docs/QUICKSTART.md): install, first case, configuration, troubleshooting.
+- [User Guide](docs/USER_GUIDE.md): every pane, command, and workflow.
+- [Offline learning case](docs/LEARNING_WORKSPACE.md) and [worked example](docs/analysis/WORKED_EXAMPLE.md).
+- [Report types](docs/reports/README.md): purpose, audience, sections, and markings.
+- [Documentation index](docs/README.md): operations, architecture, integrations, and release records.
+- [Support](SUPPORT.md) · [Philosophy](PHILOSOPHY.md) · [Contributing governance](AGENTS.md)
 
-| View | Useful analyst question | Interpretation boundary |
-| --- | --- | --- |
-| Next step (Pursuit Brief) | What needs attention next? | Recommendation is navigation guidance |
-| Investigation Constellation | Which evidence dimensions are present or missing? | Coverage is neither confidence nor maliciousness |
-| Relationship Graph | What supported or explicitly authored connections exist? | Proximity, shared property, or analyst grouping does not prove common control |
-| Provenance History | How did this source, promotion, or pivot enter the case? | Workflow history does not establish an adversary relationship |
-| Competing hypotheses matrix | Which records support or challenge each explanation? | Unassessed is a gap; no automatic winning hypothesis |
-| Likelihood and confidence | How probable is the claim, and how strong is its basis? | Probability and confidence are separate judgments |
-
-Use the [visual examples and reading exercises](docs/analysis/VISUALIZATIONS.md)
-before treating a chart as a conclusion. Each view provides source scope,
-caveats, and export of the exact displayed data. Graph filters and saved layouts
-change presentation; they never remove underlying evidence.
-
-## Collection, automation, and authority
-
-Pivotglass ships intelligence modules for Shodan, Censys, GreyNoise,
-AbuseIPDB, VirusTotal, AlienVault OTX, ThreatFox, URLhaus, MalwareBazaar,
-WHOIS, crt.sh, URLScan, Have I Been Pwned, Mnemonic passive DNS, Shodan
-InternetDB, SANS ISC, RDAP, the Wayback Machine, CIRCL hashlookup, CISA KEV, FIRST EPSS, and NVD.
-Availability depends on provider access, configuration, and terms. WHOIS,
-crt.sh, and the last nine need no API key; ThreatFox, URLhaus, and
-MalwareBazaar share one free abuse.ch Auth-Key.
-
-Most modules query provider-held data. URLScan can submit a URL or domain to an
-external browser-scanning service. Review enabled providers and data handling
-before submitting sensitive indicators. No model is required to collect and
-organize evidence or to use the offline case.
-
-Optional AI can explain or propose. It cannot take ownership of evidence,
-collection lifecycle, relationships, or successful-action claims. External
-Synapse, SCOT4, go-roast, and Nucleotide workflows have separate authority and
-approval boundaries; see the [integration guide](docs/EXTERNAL_INTEGRATIONS.md)
-and [maturity matrix](docs/COMPATIBILITY.md) rather than assuming production
-cutover is complete.
-
-Characters, Day/Night palettes, quiet mode, larger text, reduced motion, and
-local original music support different working preferences. Music is optional
-and presentation-only. Advisor voice is separately opt-in; configured OpenAI
-speech synthesis receives narrated text, with device speech as a fallback.
-See [accessibility and sound](docs/USER_GUIDE.md#characters-accessibility-and-sound)
-and [data safety](docs/DATA_SAFETY.md).
-
-## Documentation and development
-
-- [User Guide](docs/USER_GUIDE.md): task instructions, corrections, and command reference.
-- [Documentation index](docs/README.md): user, analysis, operational, architecture, and historical reading paths.
-- [Architecture](docs/architecture/README.md): state authorities, data flows, and boundaries.
-- [Failure and recovery](docs/FAILURE_RECOVERY.md): honest failure states and safe next steps.
-- [Support](SUPPORT.md): supported versions and safe reporting.
-- [Changelog](CHANGELOG.md): release changes.
-- [Project philosophy](PHILOSOPHY.md): evidence, judgment, and collaboration.
+## Development
 
 ```bash
 uv sync --extra agent --frozen
 uv run pytest -q
 uv run ruff check src tests
-npm --prefix web ci
-npm --prefix web test
-npm --prefix web run lint
-npm --prefix web run build
+npm --prefix web ci && npm --prefix web test && npm --prefix web run lint && npm --prefix web run build
 ```
 
-Pivotglass is pre-v1.0 software. Review [compatibility](docs/COMPATIBILITY.md),
-[release trust](docs/RELEASE_TRUST.md), and handling requirements before
-consequential use. Licensed under the [MIT License](LICENSE).
+See the [repository map](docs/development/REPOSITORY_MAP.md) and
+[release discipline](docs/RELEASING.md).
+
+## License
+
+[MIT](LICENSE).
