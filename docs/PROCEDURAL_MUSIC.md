@@ -61,9 +61,15 @@ layers. Electronic voices use saw/square oscillators, filter envelopes, and
 pitched kick synthesis; Deep Orbit deliberately omits a regular drum pulse.
 Additive harmonic profiles, expressive attacks and releases, gentle
 vibrato, stereo placement, and an algorithmic room response make those roles
-read as an ensemble rather than isolated beeps. Variation happens at both the
-phrase and whole-form level, so subsequent movements develop the material
-instead of replaying one short loop.
+read as an ensemble rather than isolated beeps.
+
+> Correction (2026-11-30): this note previously said that variation happened
+> at the whole-form level so later movements developed the material. In the
+> web engine that was not true: each theme replayed one 15–36 second cycle with
+> the same progression and key, varied only by random neighbour tones. The
+> long-form design that now provides that development is described in
+> "Long-form arrangement in the web cockpit" below. The TUI renderer
+> (`core/music.py`) is unchanged.
 
 This is still a small, deterministic local synthesizer—not a recording of a
 studio orchestra or a multi-gigabyte sampled instrument library. That
@@ -129,3 +135,85 @@ Ironclad combines stop-time calls, a 1990s electronic dance foundation, breathy
 flute replies, and accented low drum strikes. The film references define broad
 dramatic and timbral functions; no film melody or recognizable cue is used.
 Analyst, Nightgrid, and Rascal retain their approved score and event plans.
+
+## Long-form arrangement in the web cockpit — 2026-11-30
+
+The web planner (`web/app/flow-music.ts`) is the authority for arrangement.
+`planArrangement(character, seed, cycle, phase, ctx)` is a pure function that
+returns the structural plan for one cycle; `planMusic` performs exactly that
+plan, and the tests measure the same plan. Theme identity fields (root, tempo,
+meter, phrase length, scale, motif) are unchanged and remain parity-tested
+against `core/music.py`; the long-form material lives in a web-only
+`arrangement` block per theme (Deep Orbit uses a separate drone table).
+
+**Sections and arcs.** Each cycle is one section (Rascal: two cycles, about
+30 seconds). A section has a kind with an energy level: rest 0, breakdown 1,
+coda 1, statement 2, bridge 2, variation 2.5, build 3, arrival 3, peak 4. The
+kind chooses which roles play in each phrase (thin → full → thin), the
+development operator per phrase (statement, answer, sequence, inversion,
+augmentation, fragmentation, a contrasting second motif, or rest with the
+theme handed to the counter-line), and the harmony pool. Eight sections make
+an arc of about four minutes. Arc templates rotate by seed and arc index, so
+the same template never plays twice in a row; an arc has at most one peak,
+peaks never follow each other, and no more than four consecutive sections run
+at energy 3 or above. Sixteenth-note hats occur only at the end of a build and
+in the last phrase of a peak.
+
+**Harmony and melody.** Chords are pitch-class sets over an explicit bass
+(inversions, pedal points, secondary dominants, borrowed chords, Sleuth's
+dominant and Neapolitan, deceptive cadences). Pad voices move to the nearest
+chord tone and tie across the bar line instead of re-attacking. Lead notes on
+strong beats are snapped to chord tones; the cadence is placed once with a
+held final note; each cycle's highest lead note falls in its third phrase. The
+counter-line moves against the lead's direction on strong beats instead of
+shadowing it in parallel thirds. Key areas change only at arc boundaries
+(for example Analyst A → D → G), prepared by a pivot chord and the theme's
+approach chord; Deep Orbit instead moves its drone between the two
+whole-tone collections, with silence as the pivot.
+
+**Phases.** The engine counts cycles since the last phase change and passes
+that, the previous phase, and the current key area to the planner.
+
+- *Idle*: energy at most 2, a rest or coda in every three sections, a
+  half-time kick at most, no hats or snare.
+- *Investigating*: forward drive through the arc templates; when arriving
+  from idle the drums enter through a build.
+- *Caution*: only breakdown, bridge, variation and rest sections; a tonic pedal
+  under moving chords; the lead an octave lower; no hats or snare; the key
+  holds.
+- *Complete*: an arrival that resolves lead and bass to the tonic (Sleuth ends
+  on a major tonic), then a coda, a rest, and idle arcs.
+
+Badge and dossier acknowledgements are transposed into the key area that is
+sounding.
+
+**Rendering.** The melodic mix uses a gentle compressor (ratio 3) and drums
+bypass it, so the kick no longer pumps the whole score. The reverb tail is
+darkened as it decays and its level is set per theme. Vibrato is a real
+~5 Hz modulation that fades in after 250 ms. Filter sweeps on synth stabs are
+capped at 5 kHz. Note velocity follows metric position and also brightens the
+filter. Small timing variations (±6 ms) apply only to pads, air, and Sleuth's
+and Rascal's leads; grooves stay exactly on the sixteenth-note grid. Bass sits
+at E1 (MIDI 28) or above, and pads at MIDI 48 or above.
+
+**Budgets enforced by `web/scripts/test-flow-music.test.ts`** (ten-minute
+simulations, three seeds): at most 80 hats per minute; at most 300 lead and
+counter notes per minute; at most 10% of lead and counter notes at or above
+E5 (Deep Orbit's pings: 25%); a drumless run of at least four bars in every
+180 seconds while investigating and every 90 seconds while idle; every
+pitched role resting for at least a phrase every 180 seconds; no pitched role
+repeating one bar more than four times; the lead using at least eight
+distinct onset patterns and never more than four identical bars in a row; at
+least five section kinds, two tonal centres and twelve distinct four-bar
+harmony windows per ten minutes (Deep Orbit: six); a density contour of at
+least 1.8× within every complete arc; at least 85% of strong-beat lead notes
+on chord tones; the climax in the third phrase in at least 80% of cycles;
+peak concurrency of at most 32 sounding events; and no exact structural
+repeat for at least twenty minutes.
+
+These tests establish structure, pacing and safety. They do not establish
+that the music is pleasant; listening remains the authority for that.
+`web/scripts/render_music_review.py` renders review WAVs through the real
+engine via an `OfflineAudioContext`:
+`uv run --with playwright python web/scripts/render_music_review.py`
+writes to `tmp/music-review/`.
