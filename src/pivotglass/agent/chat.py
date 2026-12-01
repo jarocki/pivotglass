@@ -304,8 +304,9 @@ def run_chat() -> None:
             # No model configured — run the interactive setup wizard.
             try:
                 resolved_model = run_provider_wizard(config_mgr)
-            except SystemExit:
-                # Wizard aborted (bad key, no models, user cancelled).
+            except (SystemExit, KeyboardInterrupt, EOFError):
+                # Wizard aborted (bad key, no models, Ctrl+C or Ctrl+D at a prompt).
+                console.print("[dim]Setup cancelled. Run `pivotglass tui` again to configure a model.[/dim]")
                 return
 
         runner = AgentRunner(model=resolved_model, config_mgr=config_mgr)

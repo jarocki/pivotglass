@@ -25,10 +25,11 @@ from pivotglass.reports.engine import build_report, issue_report, list_issues, l
 from pivotglass.reports.registry import DEFAULT_TYPE, get_report_type, report_type_summaries
 from pivotglass.reports.render import render
 
+_FORMAT_WORDS = "|".join(item.value for item in OutputFormat)  # one source: the formats render() accepts
 REPORT_USAGE = (
-    "Usage: report [types | <type> [actor:<name>] [markdown|json|stix] [tlp:<marking>] [pap:<marking>] | "
+    f"Usage: report [types | <type> [actor:<name>] [{_FORMAT_WORDS}] [tlp:<marking>] [pap:<marking>] | "
     "issue <type> [actor:<name>] [draft|final] [tlp:<marking>] [pap:<marking>] [| <change summary>] | "
-    "history [<type>] | open <report-id> [<version>] [markdown|json|stix] | "
+    f"history [<type>] | open <report-id> [<version>] [{_FORMAT_WORDS}] | "
     "write <section> | <text> | severity <level> | <reason> | "
     "recommend <1-9> | <action> | <owner> | <due> | <outcome> | outcome <result> | <findings> | "
     "yara <sha256> | <reference> | <strings> | validate <rule-id> <passed|failed|not-tested> | <test> | "

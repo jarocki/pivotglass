@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Choosing a report format with nothing to export (YARA with no rules, Navigator with no techniques, Mermaid with no graph) failed silently: the error appeared behind the report dialog. It now shows in the dialog. `report` usage lists every output format. Ctrl+C or Ctrl+D at the first-run model wizard of `pivotglass tui` ends with "Setup cancelled" instead of a traceback. Enter in the command palette runs the top match. The evidence drawer shows the handling marking its sources attached.
 - Print / save PDF in the report dialog printed the raw Markdown, clipped to the visible page. The dialog now shows the report rendered (headings, tables, figures) and prints it as a normal multi-page document. Raw HTML in section text is escaped on the server and sanitised again in the page.
 - The Report writer and other command results opened in a narrow fixed-width dialog. The dialog now has the same maximize (`z`) and pop-out (`Shift`+`Z`) controls as every pane; a popped-out result is handed to its window as shown, not re-run.
 - The Campaign Timeline section showed source-reported first- and last-seen events with the indicator live (`drop.example.org first seen`); it is now defanged in Markdown like every other indicator.

@@ -1594,3 +1594,37 @@ class TestGatewayKeyIsolation:
         cfg.set_endpoint_override("openai_compatible", "https://gateway.example/v1")
         cfg.set_provider_api_key("openai_compatible", "gateway-key")
         assert provider_call_kwargs(cfg)["api_key"] == "gateway-key"
+
+
+@pytest.mark.parametrize("interrupt", [KeyboardInterrupt, EOFError])
+def test_cancelling_the_first_run_wizard_exits_cleanly(interrupt, monkeypatch) -> None:
+    """Ctrl+C or Ctrl+D at the setup prompt ends `pivotglass tui` with a message, not a traceback."""
+
+    import io
+    from unittest.mock import MagicMock, patch
+
+    from rich.console import Console
+
+    from pivotglass.agent.chat import run_chat
+
+    buffer = io.StringIO()
+    # @mock-exempt: ConfigManager reads the user's home; the wizard is an interactive TTY boundary.
+    config = MagicMock()
+    config.get_agent_model.return_value = None
+    monkeypatch.delenv("PIVOTGLASS_MODEL", raising=False)
+    with (
+        patch("pivotglass.agent.chat.ConfigManager", return_value=config),
+        patch("pivotglass.agent.chat.run_provider_wizard", side_effect=interrupt),
+        patch("pivotglass.agent.chat.Console", return_value=Console(file=buffer, force_terminal=False)),
+        patch("pivotglass.agent.chat.render_boot_banner"),
+    ):
+        run_chat()
+    assert "Setup cancelled" in buffer.getvalue()
+
+
+def test_report_usage_lists_every_output_format() -> None:
+    from pivotglass.reports.commands import REPORT_USAGE
+    from pivotglass.reports.contract import OutputFormat
+
+    for item in OutputFormat:
+        assert item.value in REPORT_USAGE

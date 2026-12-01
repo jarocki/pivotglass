@@ -1686,3 +1686,7 @@ article.model-proposal>span{color:var(--inference, var(--accent))}
 .command-result .report-rendered tr,.command-result .report-rendered li{break-inside:avoid}
 .command-result>.eyebrow{display:none}
 }
+
+/* A report command that fails while the dialog is open (e.g. a format with nothing to export) says so here, not behind the dialog. */
+.report-error{margin:8px 0;padding:8px 12px;border:1px solid var(--warn,#d9a441);border-radius:6px;color:var(--ink);background:color-mix(in srgb,var(--warn,#d9a441) 14%,transparent)}
+@media print{.report-error{display:none}}
