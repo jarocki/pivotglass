@@ -26,8 +26,11 @@ export function ReportPicker({ types, meta, busy, onCommand }: {
   const [typeId, setTypeId] = useState(meta.type_id ?? types[0]?.id ?? "investigation-report");
   const chosen = types.find((item) => item.id === typeId) ?? types[0];
   const [format, setFormat] = useState("markdown");
-  const [tlp, setTlp] = useState(chosen?.default_marking.tlp ?? "AMBER");
-  const [pap, setPap] = useState(chosen?.default_marking.pap ?? "AMBER");
+  // Start from the marking of the report on screen, not the type's default: the picker remounts with every
+  // result (and a popped-out window mounts before the type list loads), and Issue sends these values.
+  const shown = { tlp: /TLP:([A-Z+]+)/.exec(meta.marking)?.[1], pap: /PAP:([A-Z]+)/.exec(meta.marking)?.[1] };
+  const [tlp, setTlp] = useState(shown.tlp && TLP.includes(shown.tlp) ? shown.tlp : chosen?.default_marking.tlp ?? "AMBER");
+  const [pap, setPap] = useState(shown.pap && PAP.includes(shown.pap) ? shown.pap : chosen?.default_marking.pap ?? "AMBER");
   const [summary, setSummary] = useState("");
   const [actor, setActor] = useState(meta.subject?.replace(/^actor:/, "") ?? "");
   if (!chosen) return null;

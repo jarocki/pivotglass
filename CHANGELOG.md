@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The report picker reset its TLP and PAP to the report type's defaults whenever a new result appeared (and in a popped-out window before the type list loaded), so **Issue** could send a different marking from the one on screen. It now starts from the marking of the report shown.
 - Indicator focus mode advertised `Enter` to investigate, but Enter only closed the source and copied the value into the command field. Focus mode now has an **Investigate N** button and `Shift`+`I`: they investigate the selection, or every indicator the filter shows, through the queue, one entry per indicator. It replaces **Pivot N new** (filter `is:new` for the same set).
 - Choosing a report format with nothing to export (YARA with no rules, Navigator with no techniques, Mermaid with no graph) failed silently: the error appeared behind the report dialog. It now shows in the dialog. `report` usage lists every output format. Ctrl+C or Ctrl+D at the first-run model wizard of `pivotglass tui` ends with "Setup cancelled" instead of a traceback. Enter in the command palette runs the top match. The evidence drawer shows the handling marking its sources attached.
 - Print / save PDF in the report dialog printed the raw Markdown, clipped to the visible page. The dialog now shows the report rendered (headings, tables, figures) and prints it as a normal multi-page document. Raw HTML in section text is escaped on the server and sanitised again in the page.
