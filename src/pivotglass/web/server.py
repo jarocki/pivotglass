@@ -1757,6 +1757,14 @@ class WebCockpitService:
             self.ctx.workspace_mgr.get_module_runs(),
         )
         detail["notes"] = indicator_notes(self.ctx.workspace_mgr, detail["stix_id"])
+        # Handling markings the sources attached to their observations of this indicator (e.g. TLP).
+        detail["handling"] = sorted(
+            {
+                str(observation["handling_marking"])
+                for observation in self.ctx.workspace_mgr.get_observations(entity_ref=detail["stix_id"])
+                if observation.get("handling_marking")
+            }
+        )
         return detail
 
     def annotate_indicator(self, payload: dict[str, Any]) -> dict[str, Any]:

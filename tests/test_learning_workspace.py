@@ -162,3 +162,13 @@ def test_learning_workspace_command_has_web_tui_basic_and_completion_parity(tmp_
     assert basic.workspace_mgr.active == "basic-learning"
 
     assert "workspace learn " in command_completions("workspace le")
+
+
+def test_evidence_detail_shows_the_handling_marking_the_source_attached(tmp_path) -> None:
+    service = WebCockpitService(ToolContext(config_dir=tmp_path / "config", workspace_dir=tmp_path / "workspaces"))
+    service.execute_command("workspace learn handling")
+    domain = next(
+        item for item in service.ctx.workspace_mgr.get_stix_objects() if item.get("value") == "beacon-check.example"
+    )
+    detail = service.evidence_detail(domain["id"])
+    assert detail["handling"] == ["TLP:CLEAR // SYNTHETIC TRAINING DATA"]
