@@ -98,8 +98,8 @@ _Method: a node severs a way to the objective when that way needs it; entry poin
 
 | # | Action | Owner | Due | Expected outcome |
 |---:|---|---|---|---|
-| 1 | Block the C2 domain and URL | SOC | 2026-12-01 | No further beacons |
-| 2 | Hunt for the loader hash | Threat hunting | 2026-12-08 | Infected hosts found or ruled out |
+| 1 | Block the C2 domain and URL | SOC | 2099-12-01 | No further beacons |
+| 2 | Hunt for the loader hash | Threat hunting | 2099-12-08 | Infected hosts found or ruled out |
 
 <sub>Provenance: Analyst</sub>
 

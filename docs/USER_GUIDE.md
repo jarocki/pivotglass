@@ -1646,7 +1646,11 @@ action on hover and to screen readers. Maximize fills the window with that
 pane; Esc or restore (inward corners) returns. A maximized Sources pane is a
 full-height paste area for long reports. Pop out opens the pane alone in its
 own browser window for a second monitor; the window title names the pane. The
-indicator evidence drawer has the same maximize and pop-out controls. Every window
+indicator evidence drawer and the result dialog (the Report writer and other
+command results) have the same maximize and pop-out controls; with the dialog
+open, `z` and `Shift`+`Z` act on it. A popped-out result is handed to its new
+window as shown, not run again, so popping out an issued report does not issue
+it twice. Every window
 reads the same local workspace, and view changes apply to all of them.
 Browser zoom remains available.
 

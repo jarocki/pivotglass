@@ -250,8 +250,9 @@ def build_operational_workspace(root: Path, name: str = "case") -> WorkspaceMana
         "write threat_summary | An operator is phishing hospital groups and beaconing over HTTPS to one C2 domain.",
         "severity high | Active against our sector; no patch needed, only blocking.",
         "write attack_narrative | Phishing delivered a link; the loader then beaconed to the C2 domain.",
-        "recommend 1 | Block the C2 domain and URL | SOC | 2026-12-01 | No further beacons",
-        "recommend 2 | Hunt for the loader hash | Threat hunting | 2026-12-08 | Infected hosts found or ruled out",
+        # A deadline far from any build date: gen_report_docs normalises the build day's date wherever it appears.
+        "recommend 1 | Block the C2 domain and URL | SOC | 2099-12-01 | No further beacons",
+        "recommend 2 | Hunt for the loader hash | Threat hunting | 2099-12-08 | Infected hosts found or ruled out",
     ):
         execute_report_command(command, wm)
     obs = {o["entity_value"]: o["id"] for o in wm.get_observations()}

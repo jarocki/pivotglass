@@ -310,7 +310,7 @@ footer button{border:0;background:transparent;color:var(--heading);cursor:pointe
 .command-result h2{color:#000!important}
 .command-result:has(.report-rendered)>h2{display:none!important}
 .command-result pre{max-height:none;color:#000}
-.command-result .close,.command-result .print-action{display:none}}
+.command-result .close,.command-result .print-action,.command-result .result-controls{display:none!important}}
 @media(max-width:1000px){main{padding:10px}
 .cockpit-grid{grid-template-columns:1fr}
 .feed-panel:not(.collapsed){min-height:58vh}
@@ -1493,6 +1493,12 @@ main.display-day .masthead .pane-switcher button[aria-current="page"]{border-bot
 /* Evidence drawer: maximize in place or pop out. */
 .drawer-controls{position:sticky;top:0;z-index:2;float:right;display:inline-flex;gap:2px;margin:-14px -12px 0 8px;padding:2px;border-radius:8px;background:var(--elevated)}
 .detail-drawer>.close{display:none}
+/* Command result (Report writer): the same controls; maximized it takes the whole window. */
+.command-result>.result-controls{margin:-18px -16px 0 8px}
+.command-result-backdrop.result-maximized{padding:0}
+.command-result-backdrop.result-maximized .result-controls{margin:-8px 0 0 8px}
+.command-result-backdrop.result-maximized .command-result{width:100vw;max-width:none;height:100dvh;max-height:none;border:0;border-radius:0;padding:24px max(24px,calc((100vw - 1400px)/2))}
+.command-result-backdrop.result-maximized .command-result>pre,.command-result-backdrop.result-maximized .report-rendered{max-height:none;overflow:visible}
 .detail-backdrop.detail-maximized{padding:0}
 .detail-backdrop.detail-maximized .detail-drawer{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0;padding:24px max(24px,calc((100vw - 1100px)/2))}
 .constellation-matrix tbody th button b{display:block;max-width:36ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;overflow-wrap:normal}

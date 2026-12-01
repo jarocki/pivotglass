@@ -199,6 +199,36 @@ function guidanceCandidates(state: State, alerts: AlertState): GuidanceCandidate
 
 type PaneChrome = { maximized: PaneId | null; solo: PaneId | null; toggle: (id: PaneId) => void; popOut: (id: PaneId) => void };
 /** Maximize and pop-out controls; identical on every pane (#26). Hidden in a popped-out window. */
+// Result pop-out handoff: the opener stores the shown result under a one-time id; the new window takes it
+// into its own sessionStorage (so a reload keeps it) and removes the shared copy. Unclaimed copies (a blocked
+// pop-up) expire after ten minutes. Browser storage is optional, so every access is guarded.
+const HANDOFF_PREFIX = "pivotglass.result-handoff.";
+const HANDOFF_TTL_MS = 10 * 60 * 1000;
+function writeResultHandoff(result: CommandResult): string | null {
+  try {
+    const now = Date.now();
+    for (let index = window.localStorage.length - 1; index >= 0; index -= 1) {
+      const key = window.localStorage.key(index);
+      if (!key?.startsWith(HANDOFF_PREFIX)) continue;
+      const stored = JSON.parse(window.localStorage.getItem(key) ?? "{}") as { at?: number };
+      if (!stored.at || now - stored.at > HANDOFF_TTL_MS) window.localStorage.removeItem(key);
+    }
+    const id = crypto.randomUUID();
+    window.localStorage.setItem(HANDOFF_PREFIX + id, JSON.stringify({ at: now, result }));
+    return id;
+  } catch { return null; }
+}
+function discardResultHandoff(id: string) { try { window.localStorage.removeItem(HANDOFF_PREFIX + id); } catch { /* optional storage */ } }
+function readResultHandoff(id: string | null): CommandResult | null {
+  if (!id || !/^[0-9a-f-]{36}$/.test(id)) return null;
+  try {
+    const shared = window.localStorage.getItem(HANDOFF_PREFIX + id);
+    if (shared) { window.sessionStorage.setItem(HANDOFF_PREFIX + id, shared); window.localStorage.removeItem(HANDOFF_PREFIX + id); }
+    const stored = JSON.parse(window.sessionStorage.getItem(HANDOFF_PREFIX + id) ?? "null") as { result?: CommandResult } | null;
+    return stored?.result ?? null;
+  } catch { return null; }
+}
+
 function PaneControls({ id, chrome }: { id: PaneId; chrome: PaneChrome }) {
   if (chrome.solo) return null;
   const label = PANE_LABELS[id];
@@ -290,6 +320,10 @@ export default function Cockpit() {
   const [alertError, setAlertError] = useState("");
   const [detailMaximized, setDetailMaximized] = useState(false);
   const [evidenceSolo, setEvidenceSolo] = useState(false);
+  // The command-result dialog (Report writer and other results) can be maximized in place or popped out
+  // (?solo=result&handoff=…), like the Evidence drawer and every pane (#26).
+  const [resultMaximized, setResultMaximized] = useState(false);
+  const [resultSolo, setResultSolo] = useState(false);
   const [noteText, setNoteText] = useState("");
   const [setAsideDone, setSetAsideDone] = useState("");
   const [investigationQueue, setInvestigationQueue] = useState<QueueItem[]>([]);
@@ -359,6 +393,12 @@ export default function Cockpit() {
       setEvidenceSolo(true); setDetailMaximized(true);
       void openDetail(evidenceRef);
     }
+    if (requested === "result") {
+      setResultSolo(true); setResultMaximized(true);
+      const handoff = readResultHandoff(new URL(window.location.href).searchParams.get("handoff"));
+      if (handoff) setCommandResult(handoff);
+      else setError("This window's result is no longer available. Generate it again from the main window.");
+    }
     if (requested && (paneIds as readonly string[]).includes(requested)) {
       const pane = requested as PaneId;
       setSolo(pane); setMaximized(pane); setActivePane(pane);
@@ -411,6 +451,7 @@ export default function Cockpit() {
   useEffect(() => { document.documentElement.dataset.text = view.text; }, [view.text]);
   // A popped-out window is titled by its pane so the OS window list is legible.
   useEffect(() => { if (solo) document.title = `${PANE_LABELS[solo]} · Pivotglass`; }, [solo, state?.workspace]);
+  useEffect(() => { if (resultSolo && commandResult) document.title = `${commandResult.title ?? "Result"} · Pivotglass`; }, [resultSolo, commandResult, state?.workspace]);
   useEffect(() => { document.documentElement.style.colorScheme = displayMode; document.documentElement.dataset.display = displayMode; }, [displayMode]);
   useEffect(() => {
     try {
@@ -563,6 +604,10 @@ export default function Cockpit() {
       else if (workflowHelpVisible) dismissWorkflowHelp();
       else { if (!solo) setMaximized(null); activeElement?.blur(); cockpitRef.current?.focus({ preventScroll: true }); }
       return;
+    }
+    if (commandResult && !resultSolo && !editing && !event.metaKey && !event.ctrlKey && !event.altKey && !detail && !help && !palette) {
+      if (event.key === "z") { event.preventDefault(); setResultMaximized((current) => !current); return; }
+      if (event.key === "Z") { event.preventDefault(); popOutCommandResult(); return; }
     }
     if (modalOpen) return;
     const insideFocusMode = Boolean(activeElement?.closest(".indicator-focus"));
@@ -801,7 +846,24 @@ export default function Cockpit() {
     setConfigurationOpen(kind === "configuration"); setUtilityOpen(kind === "utilities");
     setMenu(false);
   }
-  function closeCommandResult() { if (!commandResult) return; setCommandResult(null); restoreOverlayFocus(); }
+  function closeCommandResult() {
+    if (resultSolo) { window.close(); return; }
+    if (!commandResult) return;
+    setCommandResult(null); setResultMaximized(false); restoreOverlayFocus();
+  }
+  /** Open the shown result in its own window. The result is handed over, not re-run: re-running a command
+   *  such as `report issue … final` would issue the report again. */
+  function popOutCommandResult() {
+    if (!commandResult) return;
+    const id = writeResultHandoff(commandResult);
+    if (!id) { setError("Pop-out needs browser storage, which is blocked here. Maximize the dialog instead."); return; }
+    const url = new URL(window.location.href);
+    url.search = ""; url.hash = "";
+    url.searchParams.set("solo", "result"); url.searchParams.set("handoff", id);
+    const opened = window.open(url.toString(), `pivotglass-result-${id}`, "popup=yes,width=1280,height=960");
+    if (!opened) { discardResultHandoff(id); setError("The browser blocked the pop-out window. Allow pop-ups for Pivotglass, or maximize the dialog instead."); return; }
+    closeCommandResult();
+  }
   function togglePane(id: PaneId) { setCollapsed((current) => { const next = { ...current, [id]: !current[id] }; window.localStorage.setItem("pivotglass.panes", JSON.stringify(next)); return next; }); }
   function toggleMaximize(id: PaneId) {
     if (solo) return;
@@ -1386,7 +1448,7 @@ export default function Cockpit() {
       })()}
     </section></div>}
     {palette && <div className="modal-backdrop" onMouseDown={closeOverlays}><section ref={dialogRef} className="command-palette" onMouseDown={(event) => event.stopPropagation()} role="dialog" aria-modal="true" aria-label="Command palette"><input autoFocus value={paletteQuery} onChange={(event) => setPaletteQuery(event.target.value)} placeholder="Search cockpit commands" aria-label="Search cockpit commands"/>{paletteCommands.map((command) => <button key={command.label} onClick={() => { command.run(); setPalette(false); setPaletteQuery(""); }}>{command.label}</button>)}</section></div>}
-    {commandResult && <div className="modal-backdrop command-result-backdrop" onMouseDown={closeCommandResult}><section ref={dialogRef} className="command-result" onMouseDown={(event) => event.stopPropagation()} role="dialog" aria-modal="true" aria-label={commandResult.title ?? "Command result"}><button className="close" aria-label="Close command result" onClick={closeCommandResult}>×</button><span className="eyebrow">{commandResult.synthesized ? "Model synthesis · verify against evidence" : "Deterministic workspace result"}</span><h2>{commandResult.title ?? "Analyst commands"}</h2>{commandResult.report && <ReportPicker key={commandResult.title} types={state?.analysis?.report_types ?? []} meta={commandResult.report} busy={false} onCommand={(command) => void runQuick(command)}/>}{commandResult.html ? <ReportView html={commandResult.html}/> : commandResult.text && <pre>{commandResult.text}</pre>}{renderCommandData(commandResult)}{commandResult.commands && <div className="command-reference">{commandResult.commands.map((item) => <button key={item.command} onClick={() => { setTarget(item.command.replace(/ <.*$/, " ")); setCommandResult(null); document.querySelector<HTMLInputElement>('[aria-label="Investigation target"]')?.focus(); }}><b>{item.command}</b><span>{item.purpose}</span></button>)}</div>}{commandResult.printable && <div className="report-actions"><button className="print-action" onClick={() => window.print()}>Print / save PDF</button><button className="print-action" disabled={typeof commandResult.text !== "string"} onClick={() => {
+    {commandResult && <div className={`modal-backdrop command-result-backdrop ${resultMaximized ? "result-maximized" : ""}`} onMouseDown={resultSolo ? undefined : closeCommandResult}><section ref={dialogRef} className="command-result" onMouseDown={(event) => event.stopPropagation()} role="dialog" aria-modal="true" aria-label={commandResult.title ?? "Command result"}><span className="drawer-controls result-controls">{!resultSolo && <><button type="button" className="icon-button" aria-pressed={resultMaximized} onClick={() => setResultMaximized((current) => !current)} aria-label={resultMaximized ? "Restore result size" : "Maximize result"} title={`${resultMaximized ? "Restore" : "Maximize"} (z)`}><Icon name={resultMaximized ? "restore" : "maximize"}/></button><button type="button" className="icon-button" onClick={popOutCommandResult} aria-label="Pop out result" title="Open in its own window (Shift+Z)"><Icon name="popout"/></button></>}<button type="button" className="icon-button" onClick={closeCommandResult} aria-label={resultSolo ? "Close window" : "Close command result"} title="Close (Esc)"><Icon name="close"/></button></span><span className="eyebrow">{commandResult.synthesized ? "Model synthesis · verify against evidence" : "Deterministic workspace result"}</span><h2>{commandResult.title ?? "Analyst commands"}</h2>{commandResult.report && <ReportPicker key={commandResult.title} types={state?.analysis?.report_types ?? []} meta={commandResult.report} busy={false} onCommand={(command) => void runQuick(command)}/>}{commandResult.html ? <ReportView html={commandResult.html}/> : commandResult.text && <pre>{commandResult.text}</pre>}{renderCommandData(commandResult)}{commandResult.commands && <div className="command-reference">{commandResult.commands.map((item) => <button key={item.command} onClick={() => { setTarget(item.command.replace(/ <.*$/, " ")); setCommandResult(null); document.querySelector<HTMLInputElement>('[aria-label="Investigation target"]')?.focus(); }}><b>{item.command}</b><span>{item.purpose}</span></button>)}</div>}{commandResult.printable && <div className="report-actions"><button className="print-action" onClick={() => window.print()}>Print / save PDF</button><button className="print-action" disabled={typeof commandResult.text !== "string"} onClick={() => {
       if (typeof commandResult.text !== "string") return;
       saveReportMarkdown(commandResult.text, commandResult.workspace ?? "workspace", commandResult.version ?? "unknown");
     }}>Save markdown</button></div>}</section></div>}

@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Print / save PDF in the report dialog printed the raw Markdown, clipped to the visible page. The dialog now shows the report rendered (headings, tables, figures) and prints it as a normal multi-page document. Raw HTML in section text is escaped on the server and sanitised again in the page.
+- The Report writer and other command results opened in a narrow fixed-width dialog. The dialog now has the same maximize (`z`) and pop-out (`Shift`+`Z`) controls as every pane; a popped-out result is handed to its window as shown, not re-run.
 - The Campaign Timeline section showed source-reported first- and last-seen events with the indicator live (`drop.example.org first seen`); it is now defanged in Markdown like every other indicator.
 - A pivot run no longer spends a request on IP to ASN when the local ASN database is not installed: the module reports that it is not ready, with the install hint, before the budget is charged.
 - A neighbour a source reports (an IP a domain resolves to, a nameserver, the AS announcing an IP, an InternetDB hostname) is now stored as an explicit relationship. Before, the link lived in a one-value field on the neighbour, so an IP shared by two domains, or already in the workspace, lost all but the first link in the graph.
