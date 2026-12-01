@@ -217,3 +217,7 @@ that the music is pleasant; listening remains the authority for that.
 engine via an `OfflineAudioContext`:
 `uv run --with playwright python web/scripts/render_music_review.py`
 writes to `tmp/music-review/`.
+`web/scripts/render_soundtrack.py` uses the same harness to score a film: one
+theme, a duration and a phase per chapter, with each phase change placed on
+the nearest cycle boundary as it would land live. The v1.5.0 video series
+(`docs/media/series-v1.5.0/`) is scored this way.
