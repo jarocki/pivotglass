@@ -248,7 +248,7 @@ def render(video: dict, plan: dict, series: Path, audio_dir: Path, work: Path) -
             clips.append(out)
         manifest_chapters.append({**scene, "start": start, "duration": end - start})
     listing = folder / "concat.txt"
-    listing.write_text("".join(f"file '{p}'\n" for p in clips))
+    listing.write_text("".join(f"file '{p.resolve()}'\n" for p in clips))  # ffmpeg resolves relative entries against concat.txt
     # Speech: tempo, high-pass, -16 LUFS. Bed: -28 LUFS, sidechain-ducked under speech.
     filters = (
         f"[1:a]atempo={pace},highpass=f=80,loudnorm=I=-16:TP=-2:LRA=7,asplit=2[voice][side];"
