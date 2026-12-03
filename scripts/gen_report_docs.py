@@ -7,12 +7,11 @@ Usage:
 
 from __future__ import annotations
 
-import sys
-from pathlib import Path
-
 import re
+import sys
 import tempfile
 from datetime import datetime, timezone
+from pathlib import Path
 
 from pivotglass.reports.docs import GENERATED, reference_docs
 

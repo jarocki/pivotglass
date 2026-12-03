@@ -31,7 +31,7 @@ no external publication was performed.
 
 ![Pivotglass Digital Looking Glass wordmark](https://raw.githubusercontent.com/jarocki/pivotglass/main/docs/brand/pivotglass-looking-glass-v1.png)
 
-[Watch the short Overview](https://github.com/jarocki/pivotglass/blob/main/docs/media/series-v1.0.0/pivotglass-overview-v1.0.0.mp4)
+[Watch the short Overview](https://github.com/jarocki/pivotglass/blob/main/docs/media/series-v1.5.0/pivotglass-overview-v1.5.0.mp4)
 
 ### From a clue to a defensible judgment
 

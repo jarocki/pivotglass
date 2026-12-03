@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.5.0] - 2026-11-26
+## [1.5.0] - 2026-12-02
 
 ### Fixed
 
@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **v1.5.0 video series.** Five narrated films (about ten minutes) from actual captures of synthetic offline cases: Overview, Analyst walkthrough, PIVOT Glass, Visualize/Challenge/Report, and a new Report Writer film. Each has captions, a chaptered transcript, a poster, an edit manifest, and a caption-enabled player, under `docs/media/series-v1.5.0/`. The score comes from the cockpit's own music engine. README, Quick Start, User Guide, and the documentation index now link these films; the v1.0.0 series and tour remain as published history.
 - The cockpit's theme music develops over a session instead of replaying one 15–35 second loop. Each cycle is a section (statement, variation, build, peak, breakdown, bridge, rest, coda, arrival) in roughly four-minute arcs that rotate and move between key areas, prepared by a pivot and approach chord; no exact repeat for 22–30 minutes. The phase is audible in every theme: idle leaves room (half-time, no hats, regular rests), investigating drives forward, caution holds tension without alarm, and a finished investigation resolves on the tonic before settling. Melodies land on chord tones, the pad voice-leads with tied notes, and a counter-line moves against the melody. Hats, note density and high register have per-theme budgets enforced by tests; synthesis has real vibrato, gentler filter sweeps, a lighter compressor that the drums bypass, and a darker reverb. The calm themes now sit about 3 dB under the others rather than 12. `web/scripts/render_music_review.py` renders any theme and phase to WAV through the real engine for listening review.
 - `pivot <indicator> [depth:1-3] [budget:1-200]` runs a bounded multi-hop pivot in the web cockpit, the cyberdeck and the classic REPL through one authority: breadth first over the modules subscribed to each indicator type, every request gated by the pivot policy and counted against the analyst's budget (default depth 1, 20 requests), steerable with `pivot stop|skip|focus|unfocus|add|status`, every skip and rejection recorded with its reason, and evidence stored exactly as for a one-hop enrichment with no autopivot run underneath (#22).
 - Cluster suggestions from shared pivot values: the same TLS certificate or ASN plus JARM (strong), an identical nameserver set (moderate), or the same registrar within a 14-day registration window (weak), read from every source's observations. The analyst accepts (a cluster tag whose note records the shared values) or rejects with a reason (a ledger judgment, so it is not offered again). `cluster suggest|accept|reject` in every interface and under Investigate → Indicators (#30).

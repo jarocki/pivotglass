@@ -1,11 +1,11 @@
 {
   "version": "1.5.0",
-  "status": "pending_narration",
+  "status": "published",
   "synthetic": true,
   "network_enrichment": false,
   "voice": {
     "provider": "Descript",
-    "name": "Jesse",
+    "name": "Cedric",
     "emotion_control": "not exposed by stock-voice synthesis"
   },
   "music_engine": "web/app/flow-music.ts (FlowMusicEngine), rendered offline by web/scripts/render_soundtrack.py",

@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.057 --> 00:00:04.212
+Every view in Visualize starts with the question it answers, states
+its
+
+00:00:04.212 --> 00:00:11.361
+scope, and offers its exact data. In this synthetic report case, the
+graph asks: which stored entities
+
+00:00:11.361 --> 00:00:19.099
+relate, and why is each edge present? Solid edges are stored
+relationships and dotted edges are property pivots.
+
+00:00:19.494 --> 00:00:23.900
+Node size is connection count, so hubs stand out, and labels
+
+00:00:23.900 --> 00:00:30.130
+are placed to avoid one another. Large groups of leaves fold into
+bundles, so the canvas stays readable.
+
+00:00:30.343 --> 00:00:34.796
+The coverage matrix shows which of nine dossier dimensions have
+source-backed
+
+00:00:34.873 --> 00:00:41.201
+evidence for each indicator. An empty circle is a gap to collect
+against, not a clean result.
+
+00:00:41.501 --> 00:00:45.085
+Coverage is not confidence, and it is not a danger score.
+
+00:00:45.316 --> 00:00:49.944
+Attack path lanes lay tagged indicators across the fourteen ATT&CK
+tactics,
+
+00:00:49.972 --> 00:00:55.972
+from reconnaissance to impact. A placement comes from a tactic tag, a
+technique tag, or,
+
+00:00:56.117 --> 00:01:00.358
+marked as inferred, a role tag. Empty lanes stay visible.
+
+00:01:00.473 --> 00:01:05.496
+The competing hypotheses matrix lines up the evidence against three
+explanations:
+
+00:01:05.797 --> 00:01:11.177
+a common operator, unrelated tenants of one reseller, and a staged
+false flag.
+
+00:01:11.524 --> 00:01:16.268
+Look hardest at the evidence that contradicts, not the evidence that
+agrees.
+
+00:01:16.461 --> 00:01:24.374
+Likelihood and confidence stay on separate scales. One judgment here
+is roughly even chance with low confidence, because
+
+00:01:24.374 --> 00:01:31.067
+the evidence comes from one source. Open the exact data and caveats to
+see every value behind the chart.
+
+00:01:31.320 --> 00:01:35.280
+When the picture holds up, a report draws its own figures from the
+same
+
+00:01:35.280 --> 00:01:40.091
+records: here, the kill chain colored by control status, with the
+phases
+
+00:01:40.091 --> 00:01:42.283
+that have nothing recorded left dashed.

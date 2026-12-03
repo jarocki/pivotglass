@@ -12,8 +12,9 @@ report. Every result keeps its source and time, and the analyst owns the
 question, each collection decision, and the judgment.
 
 Current release: **v1.5.0** · [Changelog](CHANGELOG.md) ·
-Watch: [narrated tour](docs/media/pivotglass-guided-demo-v1.0.0.mp4) and the
-[video series](docs/media/series-v1.0.0/README.md) (being remade for v1.5)
+Watch: [Overview, 1:18](docs/media/series-v1.5.0/pivotglass-overview-v1.5.0.mp4) and the
+[v1.5 video series](docs/media/series-v1.5.0/README.md): analyst walkthrough, pivoting,
+visualization, and the report writer
 
 ## Who it is for
 

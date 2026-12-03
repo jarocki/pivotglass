@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.060 --> 00:00:06.533
+A domain on its own is a fragment. Its evidence drawer shows where it
+came from and what it connects to:
+
+00:00:06.838 --> 00:00:11.638
+an address it resolves to, a page it hosts, a file that contacted it.
+
+00:00:11.982 --> 00:00:17.089
+This is a synthetic, offline case, so those relationships are already
+stored.
+
+00:00:17.261 --> 00:00:23.025
+Type pivot, the indicator, a depth of up to three hops, and a request
+budget.
+
+00:00:23.389 --> 00:00:28.211
+Pivotglass works breadth first through the modules that accept each
+indicator type.
+
+00:00:28.484 --> 00:00:32.910
+Every request is checked by the pivot policy and counted against your
+budget.
+
+00:00:33.063 --> 00:00:41.966
+The run reports what it did and what it did not do. Reserved
+documentation domains are refused before any request leaves the
+machine.
+
+00:00:42.462 --> 00:00:52.310
+Services without a key are skipped as not configured. While a run is
+live, you can stop it, skip a branch, focus on one, or add a seed.
+
+00:00:52.563 --> 00:00:57.668
+Results land as evidence with provenance, and the graph draws only
+stored
+
+00:00:57.697 --> 00:01:04.414
+or explicitly labeled connections. Node size is connection count and
+color is indicator type.
+
+00:01:04.829 --> 00:01:08.698
+Where a node sits on the canvas is layout, not a finding.
+
+00:01:08.963 --> 00:01:16.802
+Real pivots pull in crowds. When five or more nodes of one type
+connect only to the same hub, the graph
+
+00:01:16.802 --> 00:01:21.917
+draws them as one bundle: here, twenty eight addresses behind one
+domain.
+
+00:01:22.354 --> 00:01:26.486
+Click to expand it. The counts and the inventory stay exact.
+
+00:01:26.668 --> 00:01:32.726
+A CVE is now an indicator type, with three keyless sources: the CISA
+Known
+
+00:01:32.726 --> 00:01:38.398
+Exploited Vulnerabilities catalog, FIRST EPSS scores, and the NVD
+record.
+
+00:01:38.805 --> 00:01:43.089
+A CVE missing from the catalog is recorded as checked and not
+
+00:01:43.089 --> 00:01:48.741
+listed, never as not exploited. A pivot is useful when it sharpens the
+question.
+
+00:01:49.176 --> 00:01:53.431
+Back in the case, two hypotheses still fit the same topology.
+
+00:01:53.776 --> 00:01:56.997
+The next collection should be the one that can tell them apart.

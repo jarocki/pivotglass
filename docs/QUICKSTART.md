@@ -227,14 +227,12 @@ More: [failure and recovery](FAILURE_RECOVERY.md) and [support](../SUPPORT.md).
 
 ## Watch with captions
 
-The [narrated tour](media/pivotglass-guided-demo-v1.0.0.mp4) has
-[captions](media/pivotglass-guided-demo-v1.0.0.vtt) and a
-[transcript](media/pivotglass-guided-demo-transcript-v1.0.0.md); the
-[video series](media/series-v1.0.0/README.md) has its own. The videos predate
-v1.5 and are being remade; the steps above are current. To use the
-caption-enabled players from a checkout, serve the media folder on loopback and
-open `http://127.0.0.1:8877/series-v1.0.0/index.html` or
-`http://127.0.0.1:8877/pivotglass-guided-demo-v1.0.0.html`:
+Each film in the [v1.5 video series](media/series-v1.5.0/README.md) has
+captions (WebVTT), a chaptered transcript, and a caption-enabled player. Start
+with the [Overview](media/series-v1.5.0/pivotglass-overview-v1.5.0.mp4)
+([transcript](media/series-v1.5.0/pivotglass-overview-v1.5.0-transcript.md)).
+To use the players from a checkout, serve the media folder on loopback and open
+`http://127.0.0.1:8877/series-v1.5.0/index.html`:
 
 ```bash
 uv run python -m http.server 8877 --bind 127.0.0.1 --directory docs/media

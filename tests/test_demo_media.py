@@ -11,18 +11,20 @@ STEM = "pivotglass-guided-demo-v1.0.0"
 
 
 def test_current_public_navigation_links_current_video_and_assets_exist():
-    for relative in ("README.md", "docs/README.md"):
-        assert f"{STEM}.mp4" in (ROOT / relative).read_text()
-    video = MEDIA / f"{STEM}.mp4"
+    current = "pivotglass-overview-v1.5.0"
+    for relative in ("README.md", "docs/README.md", "docs/USER_GUIDE.md", "docs/QUICKSTART.md"):
+        text = (ROOT / relative).read_text()
+        assert f"series-v1.5.0/{current}.mp4" in text, relative
+        assert "series-v1.0.0" not in text and "being remade" not in text, relative
+    video = MEDIA / "series-v1.5.0" / f"{current}.mp4"
     assert video.stat().st_size > 1024
     with video.open("rb") as handle:
         assert b"ftyp" in handle.read(64), "Expected an ISO media container."
-    for suffix in ("vtt", "html"):
-        assert (MEDIA / f"{STEM}.{suffix}").stat().st_size > 0
-    assert (MEDIA / "pivotglass-guided-demo-poster-v1.0.0.png").stat().st_size > 0
+    for suffix in (".vtt", ".html", "-poster.png"):
+        assert (MEDIA / "series-v1.5.0" / f"{current}{suffix}").stat().st_size > 0
 
 
-def test_demo_declares_synthetic_local_case_and_bounded_caption_timeline():
+def test_v1_0_guided_demo_remains_published_history():
     manifest = json.loads((MEDIA / "pivotglass-guided-demo-manifest-v1.0.0.json").read_text())
     assert manifest["version"] == "1.0.0"
     assert manifest["synthetic"] is True
@@ -107,11 +109,12 @@ def test_v1_5_descript_scripts_are_generated_from_the_plan():
 
 
 def test_v1_5_rendered_films_are_consistent_once_present():
-    """Films render only after the owner's Descript narration exists; check each one that has."""
+    """Every film of a published series is present; each present film is internally consistent."""
     plan = json.loads((SERIES_V15 / "production-plan.json").read_text())
     for video in plan["videos"]:
         stem = f"pivotglass-{video['id']}-v1.5.0"
         if not (SERIES_V15 / f"{stem}.mp4").is_file():
+            assert plan["status"] != "published", f"{stem}.mp4 is missing from a published series"
             continue
         manifest = json.loads((SERIES_V15 / f"{stem}.json").read_text())
         assert manifest["version"] == "1.5.0"

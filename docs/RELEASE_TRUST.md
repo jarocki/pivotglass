@@ -83,10 +83,10 @@ metadata in the generated inventory.
 
 ## Verify the current guided media before freezing the candidate
 
-The current demo is an edited narrated sequence of actual local browser states
-from an isolated synthetic workspace. Its caption file, transcript, poster,
-chapter manifest, screenshots, and MP4 are under `docs/media/` with v1.0.0 in
-their filenames. The transcript discloses the method; the video is not a
+The current demos are the five films of the v1.5.0 series: edited narrated
+sequences of actual cockpit captures from isolated synthetic workspaces. Each
+film's MP4, captions, transcript, poster, chapter manifest, and the captures
+it uses are under `docs/media/series-v1.5.0/`. The transcript discloses the method; the video is not a
 continuous screen recording or evidence of a live provider round trip.
 
 Before archiving, check the following against the actual files:
@@ -106,8 +106,10 @@ Before archiving, check the following against the actual files:
 A maintainer can inspect streams and decode the file with local media tools:
 
 ```bash
-ffprobe -v error -show_streams -show_format docs/media/pivotglass-guided-demo-v1.0.0.mp4
-ffmpeg -v error -i docs/media/pivotglass-guided-demo-v1.0.0.mp4 -f null -
+for film in docs/media/series-v1.5.0/pivotglass-*-v1.5.0.mp4; do
+  ffprobe -v error -show_streams -show_format "$film"
+  ffmpeg -v error -i "$film" -f null -
+done
 ```
 
 Media verification is additional to application tests. The signed source

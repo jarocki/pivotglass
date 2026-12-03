@@ -1,0 +1,104 @@
+{
+  "id": "analyst",
+  "title": "Analyst Walkthrough: From Question to Handoff",
+  "version": "1.5.0",
+  "status": "published",
+  "synthetic": true,
+  "network_enrichment": false,
+  "duration": 122.0,
+  "voice": {
+    "provider": "Descript",
+    "name": "Cedric",
+    "emotion_control": "not exposed by stock-voice synthesis",
+    "note": "Paced in the edit without changing pitch; exact per-film tempo was not recorded with the delivered edit."
+  },
+  "music": {
+    "engine": "web/app/flow-music.ts FlowMusicEngine (OfflineAudioContext)",
+    "theme": "default",
+    "speech_ducking": true,
+    "score_record": "Rendered by scripts/render_video_series.py; the per-film score record (seed, engine hash, phase schedule) was not delivered with the edit."
+  },
+  "method": "Edited actual UI captures and branded title art from synthetic offline cases; narration generated in Descript (Cedric). Score rendered offline by the cockpit adaptive music engine and ducked beneath speech. Chapter starts and captions are from the delivered edit; embedded MP4 chapter markers were rewritten to match them.",
+  "chapters": [
+    {
+      "chapter": "Begin with the decision",
+      "captures": [
+        "captures/analyst/01-next-step.png"
+      ],
+      "narration": "An investigation starts with a decision, not a verdict. In this synthetic learning case, the question is whether one operator controls a small cluster of infrastructure, or whether shared hosting explains the overlap. The Next step pane offers one action at a time, and it is labeled as guidance, not evidence.",
+      "music_phase": "idle",
+      "target_seconds": 20.4,
+      "start": 0.0,
+      "duration": 20.781
+    },
+    {
+      "chapter": "State the requirement",
+      "captures": [
+        "captures/analyst/02-pir-panel.png"
+      ],
+      "narration": "Set a Priority Intelligence Requirement: a category and a tier. The category adds the stop conditions that define an answer, and says how well Pivotglass collection can serve it. The verdict is computed from your records. Today it reads: not answered by available collection.",
+      "music_phase": "idle",
+      "target_seconds": 17.6,
+      "start": 20.781,
+      "duration": 18.439
+    },
+    {
+      "chapter": "Read before you admit",
+      "captures": [
+        "captures/analyst/03-focus-mode.png",
+        "captures/analyst/04-focus-new-only.png"
+      ],
+      "narration": "Open a source. Focus mode shows the rendered report beside every indicator it mentions. Move with j and k, filter to the values that are new to this workspace, and tag them by role or tactic from the keyboard. A preview stores nothing. Admitting keeps the source hash and the exact span.",
+      "music_phase": "investigating",
+      "target_seconds": 20.8,
+      "start": 39.22,
+      "duration": 19.754
+    },
+    {
+      "chapter": "Inspect the evidence",
+      "captures": [
+        "captures/analyst/05-evidence-drawer.png"
+      ],
+      "narration": "Open an indicator. The evidence drawer shows its handling marking, the source module, and each typed relationship. A relationship is a record with a source, not proof of ownership.",
+      "music_phase": "investigating",
+      "target_seconds": 11.6,
+      "start": 58.974,
+      "duration": 12.11
+    },
+    {
+      "chapter": "Pivot with a budget",
+      "captures": [
+        "captures/analyst/06-pivot-status.png"
+      ],
+      "narration": "Now pivot two hops with a budget of ten requests. Every module decision is written down. This domain is reserved for documentation, so the policy refused all four keyless lookups before sending anything, and three services were skipped because they have no key.",
+      "music_phase": "caution",
+      "target_seconds": 17.2,
+      "start": 71.084,
+      "duration": 16.752
+    },
+    {
+      "chapter": "Test the explanations",
+      "captures": [
+        "captures/analyst/07-ach-matrix.png",
+        "captures/analyst/08-likelihood-confidence.png"
+      ],
+      "narration": "The competing hypotheses matrix sets the same evidence against both explanations, and neither is contradicted. Likelihood and confidence are recorded separately: roughly even chance, with low confidence, because the sources agree on the topology but not on who controls it.",
+      "music_phase": "caution",
+      "target_seconds": 16.0,
+      "start": 87.836,
+      "duration": 17.234
+    },
+    {
+      "chapter": "A marked handoff",
+      "captures": [
+        "captures/analyst/09-report-pir.png",
+        "captures/analyst/10-issued-draft.png"
+      ],
+      "narration": "The investigation report opens with the requirement and its verdict, then the hypotheses, evidence, gaps and limitations. Issue it as a draft and it gets an ID, a version, a marking and a hash. The next analyst can check the judgment and pick up the work.",
+      "music_phase": "complete",
+      "target_seconds": 18.4,
+      "start": 105.07,
+      "duration": 16.93
+    }
+  ]
+}

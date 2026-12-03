@@ -1,27 +1,24 @@
 # Pivotglass video series — v1.5.0
 
-**Status: pending narration.** The plan, scripts, captures and soundtrack
-renderer are ready. No film is rendered yet: each one needs the owner's
-Descript narration first (see [Owner steps](#owner-steps)). This page is
-updated with links to the films once they exist.
+Five short films, about ten minutes in all, made from actual cockpit captures
+of synthetic offline cases, with Descript narration (stock voice **Cedric**),
+captions, and a score from the cockpit's own adaptive music engine
+(`web/app/flow-music.ts`). Start with the Overview. To play them with captions
+from a checkout, see [Watch with captions](../../QUICKSTART.md#watch-with-captions)
+or open [index.html](index.html) from a loopback server.
 
-Five edits, made the same way as the [v1.0.0 series](../series-v1.0.0/README.md):
-actual cockpit captures from synthetic offline cases, Descript stock-voice
-narration, captions, and original music. What changes is the music source:
-v1.5.0 films are scored by the cockpit's own adaptive engine
-(`web/app/flow-music.ts`), the only music authority since v1.5.0.
+| Film | What it shows | Length | Files |
+|---|---|---:|---|
+| [Through the Digital Looking Glass](pivotglass-overview-v1.5.0.html) | Overview: what v1.5 adds and where the evidence boundaries are | 1:18 | [MP4](pivotglass-overview-v1.5.0.mp4) · [captions](pivotglass-overview-v1.5.0.vtt) · [transcript](pivotglass-overview-v1.5.0-transcript.md) |
+| [Analyst Walkthrough: From Question to Handoff](pivotglass-analyst-v1.5.0.html) | Requirement and verdict, focus-mode intake, evidence, a bounded pivot, competing explanations, an issued handoff | 2:02 | [MP4](pivotglass-analyst-v1.5.0.mp4) · [captions](pivotglass-analyst-v1.5.0.vtt) · [transcript](pivotglass-analyst-v1.5.0-transcript.md) |
+| [PIVOT Glass: One Indicator, New Perspectives](pivotglass-pivot-v1.5.0.html) | Bounded multi-hop pivot, recorded decisions, stored relationships, graph bundling, vulnerability sources | 1:57 | [MP4](pivotglass-pivot-v1.5.0.mp4) · [captions](pivotglass-pivot-v1.5.0.vtt) · [transcript](pivotglass-pivot-v1.5.0-transcript.md) |
+| [Visualize, Challenge, Report](pivotglass-visualization-v1.5.0.html) | Question-first views, coverage, attack path lanes, competing hypotheses, likelihood and confidence | 1:42 | [MP4](pivotglass-visualization-v1.5.0.mp4) · [captions](pivotglass-visualization-v1.5.0.vtt) · [transcript](pivotglass-visualization-v1.5.0-transcript.md) |
+| [The Report Writer](pivotglass-report-v1.5.0.html) | Report types, markings and header, Mermaid figures, maximize, pop-out, print to PDF, issue and history, machine formats | 2:07 | [MP4](pivotglass-report-v1.5.0.mp4) · [captions](pivotglass-report-v1.5.0.vtt) · [transcript](pivotglass-report-v1.5.0-transcript.md) |
 
-| Film | Purpose | Target | Script | Captures | Status |
-|---|---|---:|---|---|---|
-| Through the Digital Looking Glass | Overview: what v1.5 adds and where the evidence boundaries are | 1:18 | [overview](overview-v1.5.0-script.md) | [8](captures/overview) | Pending narration |
-| Analyst Walkthrough: From Question to Handoff | Requirement and verdict, focus-mode intake, evidence, a bounded pivot, competing explanations, an issued handoff | 2:02 | [analyst](analyst-v1.5.0-script.md) | [10](captures/analyst) | Pending narration |
-| PIVOT Glass: One Indicator, New Perspectives | Bounded multi-hop pivot, recorded decisions, stored relationships, graph bundling, vulnerability sources | 1:57 | [pivot](pivot-v1.5.0-script.md) | [8](captures/pivot) | Pending narration |
-| Visualize, Challenge, Report | Question-first views, coverage, attack path lanes, competing hypotheses, likelihood and confidence | 1:42 | [visualization](visualization-v1.5.0-script.md) | [8](captures/visualization) | Pending narration |
-| The Report Writer | Report types, markings and header, Mermaid figures, maximize, pop-out, print to PDF, issue and history, machine formats | 2:07 | [report](report-v1.5.0-script.md) | [16](captures/report) | Pending narration |
-
-Targets are word counts at 150 words per minute. The real length is set by
-Descript's delivery and each film's playback `pace` in the plan (1.2–1.25, as
-in v1.0.0).
+Each film also has a poster (`-poster.png`), an edit manifest (`.json`) with
+chapter starts and the captures each chapter uses, and its Descript script
+(`<film>-v1.5.0-script.md`). These are edited montages of stills, not
+continuous screen recordings.
 
 ## What each film shows
 
@@ -108,56 +105,32 @@ in v1.0.0).
   pace, edit rhythm and music. Captions follow Descript's exported cues, not
   exact word timestamps.
 
-## Owner steps
+## How these films were finished
 
-1. **Voice.** In Descript, use the stock AI voice **Jesse**, as in v1.0.0. One
-   Descript project (or composition) per film.
-2. **Paste.** Paste the whole script file for the film, unchanged. Each
-   paragraph is one chapter; keep the blank lines between paragraphs.
+1. The five scripts were narrated in Descript with the stock voice Cedric
+   (the plan's `voice`), pasted unchanged from the script files.
+2. The edit, soundtrack and mix were made with
+   `scripts/render_video_series.py`, with small timing adjustments to the
+   narration in the final edit. Captions and transcripts are timed to the
+   finished MP4s and match the plan's narration word for word.
+3. On import into the repository the MP4s were remuxed without re-encoding so
+   their embedded chapter markers match the transcript chapter starts (the
+   delivered markers were rounded estimates). The edit manifests were written
+   from the plan and those chapter starts.
+4. Not recorded with the delivered edit: each film's playback tempo and its
+   score record (seed, engine hash, phase schedule). The manifests say so
+   rather than reconstruct them. The raw Descript narration exports are kept
+   outside the repository.
 
-   | Film | Paste this file |
-   |---|---|
-   | Overview | [`overview-v1.5.0-script.md`](overview-v1.5.0-script.md) |
-   | Analyst | [`analyst-v1.5.0-script.md`](analyst-v1.5.0-script.md) |
-   | PIVOT Glass | [`pivot-v1.5.0-script.md`](pivot-v1.5.0-script.md) |
-   | Visualization | [`visualization-v1.5.0-script.md`](visualization-v1.5.0-script.md) |
-   | Report Writer | [`report-v1.5.0-script.md`](report-v1.5.0-script.md) |
+Verified on import: every MP4 decodes completely (H.264/AAC, 1280×816);
+caption words equal the plan narration for all five films; caption cues are
+ordered and end within each film; integrated loudness is −17.0 to −17.6 LUFS;
+the files carry no personal metadata; picture cuts land on the chapter starts.
 
-3. **Listen for these words** and fix pronunciation in Descript if needed
-   (spelling the word differently in the plan changes the captions too):
-   TLP and PAP (letters), STIX ("sticks"), YARA, Sigma, Suricata, EPSS (letters),
-   NVD, CVE, CISA, ATT&CK ("attack"), PIR, Mermaid, "j and k", "Shift Z",
-   "github dot com slash jarocki slash pivotglass".
-4. **Do not speed up** the voice in Descript and do not add music. The renderer
-   applies each film's `pace` and adds the score.
-5. **Export two files per film** into `tmp/descript-exports/` (inside the
-   repository, git-ignored with the rest of `tmp/`, private, never committed):
-   the narration as **M4A** audio, and the transcript as **SRT** subtitles.
-
-   | Film | Audio | Subtitles |
-   |---|---|---|
-   | Overview | `overview.m4a` | `overview.srt` |
-   | Analyst | `analyst.m4a` | `analyst.srt` |
-   | PIVOT Glass | `pivot.m4a` | `pivot.srt` |
-   | Visualization | `visualization.m4a` | `visualization.srt` |
-   | Report Writer | `report.m4a` | `report.srt` |
-
-   The SRT is how the renderer finds where each chapter starts. If the
-   narration is edited in Descript after export, export both files again.
-6. **Render** (requires FFmpeg and Google Chrome):
-
-   ```bash
-   uv run --with playwright python scripts/render_video_series.py render
-   ```
-
-   Add `--only <film>` to render one film. Output lands in this folder:
-   `pivotglass-<film>-v1.5.0.{mp4,vtt,json,html}`, `-transcript.md`,
-   `-poster.png`, `<film>-score.json`, `narration-timing.json` and
-   `index.html`. Intermediate clips go to `tmp/video-render/`.
-7. **Review and publish the table.** Watch each film, then update the table
-   above (film links, real durations, status) and run
-   `uv run pytest -q tests/test_demo_media.py tests/test_documentation.py`.
-   The media test checks every rendered film's manifest, chapters and captions.
+To make a new series, follow the steps the renderer documents: narrate each
+script in Descript, export `<film>.m4a` and `<film>.srt` into
+`tmp/descript-exports/` (git-ignored), then run
+`uv run --with playwright python scripts/render_video_series.py render`.
 
 ## Reproduce
 

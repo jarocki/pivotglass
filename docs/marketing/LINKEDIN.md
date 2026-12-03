@@ -31,7 +31,7 @@ I made a short Overview video showing the interface and the workflow. If this
 sounds useful, try Pivotglass and tell me what works and what needs work!
 
 Project page: https://github.com/jarocki/pivotglass
-Overview video: https://github.com/jarocki/pivotglass/blob/main/docs/media/series-v1.0.0/pivotglass-overview-v1.0.0.mp4
+Overview video: https://github.com/jarocki/pivotglass/blob/main/docs/media/series-v1.5.0/pivotglass-overview-v1.5.0.mp4
 
 <!-- post:end -->
 

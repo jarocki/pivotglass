@@ -1,0 +1,103 @@
+{
+  "id": "visualization",
+  "title": "Visualize, Challenge, Report",
+  "version": "1.5.0",
+  "status": "published",
+  "synthetic": true,
+  "network_enrichment": false,
+  "duration": 102.4,
+  "voice": {
+    "provider": "Descript",
+    "name": "Cedric",
+    "emotion_control": "not exposed by stock-voice synthesis",
+    "note": "Paced in the edit without changing pitch; exact per-film tempo was not recorded with the delivered edit."
+  },
+  "music": {
+    "engine": "web/app/flow-music.ts FlowMusicEngine (OfflineAudioContext)",
+    "theme": "hal9000",
+    "speech_ducking": true,
+    "score_record": "Rendered by scripts/render_video_series.py; the per-film score record (seed, engine hash, phase schedule) was not delivered with the edit."
+  },
+  "method": "Edited actual UI captures and branded title art from synthetic offline cases; narration generated in Descript (Cedric). Score rendered offline by the cockpit adaptive music engine and ducked beneath speech. Chapter starts and captions are from the delivered edit; embedded MP4 chapter markers were rewritten to match them.",
+  "chapters": [
+    {
+      "chapter": "Start from a question",
+      "captures": [
+        "../../brand/pivotglass-looking-glass-v1.png",
+        "captures/visualization/01-relationship-graph.png"
+      ],
+      "narration": "Every view in Visualize starts with the question it answers, states its scope, and offers its exact data. In this synthetic report case, the graph asks: which stored entities relate, and why is each edge present?",
+      "music_phase": "idle",
+      "target_seconds": 14.4,
+      "start": 0.0,
+      "duration": 14.171
+    },
+    {
+      "chapter": "A graph you can read",
+      "captures": [
+        "captures/visualization/02-graph-bundled.png"
+      ],
+      "narration": "Solid edges are stored relationships and dotted edges are property pivots. Node size is connection count, so hubs stand out, and labels are placed to avoid one another. Large groups of leaves fold into bundles, so the canvas stays readable.",
+      "music_phase": "investigating",
+      "target_seconds": 16.0,
+      "start": 14.171,
+      "duration": 16.172
+    },
+    {
+      "chapter": "Coverage is not confidence",
+      "captures": [
+        "captures/visualization/03-coverage.png"
+      ],
+      "narration": "The coverage matrix shows which of nine dossier dimensions have source-backed evidence for each indicator. An empty circle is a gap to collect against, not a clean result. Coverage is not confidence, and it is not a danger score.",
+      "music_phase": "investigating",
+      "target_seconds": 15.6,
+      "start": 30.343,
+      "duration": 14.973
+    },
+    {
+      "chapter": "Along the attack path",
+      "captures": [
+        "captures/visualization/04-attack-path-lanes.png"
+      ],
+      "narration": "Attack path lanes lay tagged indicators across the fourteen ATT&CK tactics, from reconnaissance to impact. A placement comes from a tactic tag, a technique tag, or, marked as inferred, a role tag. Empty lanes stay visible.",
+      "music_phase": "investigating",
+      "target_seconds": 14.4,
+      "start": 45.316,
+      "duration": 15.157
+    },
+    {
+      "chapter": "Challenge the leading idea",
+      "captures": [
+        "captures/visualization/05-ach-matrix.png"
+      ],
+      "narration": "The competing hypotheses matrix lines up the evidence against three explanations: a common operator, unrelated tenants of one reseller, and a staged false flag. Look hardest at the evidence that contradicts, not the evidence that agrees.",
+      "music_phase": "caution",
+      "target_seconds": 14.4,
+      "start": 60.473,
+      "duration": 15.988
+    },
+    {
+      "chapter": "Likelihood and confidence",
+      "captures": [
+        "captures/visualization/06-likelihood-confidence.png",
+        "captures/visualization/07-exact-data.png"
+      ],
+      "narration": "Likelihood and confidence stay on separate scales. One judgment here is roughly even chance with low confidence, because the evidence comes from one source. Open the exact data and caveats to see every value behind the chart.",
+      "music_phase": "caution",
+      "target_seconds": 14.8,
+      "start": 76.461,
+      "duration": 14.859
+    },
+    {
+      "chapter": "From view to report",
+      "captures": [
+        "captures/visualization/08-report-kill-chain.png"
+      ],
+      "narration": "When the picture holds up, a report draws its own figures from the same records: here, the kill chain colored by control status, with the phases that have nothing recorded left dashed.",
+      "music_phase": "complete",
+      "target_seconds": 12.8,
+      "start": 91.32,
+      "duration": 11.08
+    }
+  ]
+}

@@ -6,10 +6,9 @@ browser interface is the default; the terminal interface and direct
 module-control console share the same underlying workspaces and evidence.
 
 Start with the [Quick Start](QUICKSTART.md) if this is your first session.
-Watch: [narrated tour](media/pivotglass-guided-demo-v1.0.0.mp4) and
-[video series](media/series-v1.0.0/README.md), with
-[captions and players](QUICKSTART.md#watch-with-captions). The videos predate
-v1.5; this guide is current.
+Watch: [Overview](media/series-v1.5.0/pivotglass-overview-v1.5.0.mp4) and the
+[v1.5 video series](media/series-v1.5.0/README.md), with
+[captions and players](QUICKSTART.md#watch-with-captions).
 
 ## How to use this guide
 

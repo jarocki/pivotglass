@@ -4,10 +4,9 @@ These guides describe the v1.5.0 source tree. Published release status comes
 from [GitHub Releases](https://github.com/jarocki/pivotglass/releases); a
 version string or plan is not publication evidence.
 
-Watch: [narrated tour](media/pivotglass-guided-demo-v1.0.0.mp4) and
-[video series](media/series-v1.0.0/README.md), with
-[captions and players](QUICKSTART.md#watch-with-captions). The videos predate
-v1.5 and are being remade; the written guides are current.
+Watch: [Overview](media/series-v1.5.0/pivotglass-overview-v1.5.0.mp4) and the
+[v1.5 video series](media/series-v1.5.0/README.md) (five films, about ten
+minutes), with [captions and players](QUICKSTART.md#watch-with-captions).
 
 ## I want to try it
 

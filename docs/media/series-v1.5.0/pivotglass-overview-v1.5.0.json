@@ -1,0 +1,94 @@
+{
+  "id": "overview",
+  "title": "Through the Digital Looking Glass",
+  "version": "1.5.0",
+  "status": "published",
+  "synthetic": true,
+  "network_enrichment": false,
+  "duration": 77.6,
+  "voice": {
+    "provider": "Descript",
+    "name": "Cedric",
+    "emotion_control": "not exposed by stock-voice synthesis",
+    "note": "Paced in the edit without changing pitch; exact per-film tempo was not recorded with the delivered edit."
+  },
+  "music": {
+    "engine": "web/app/flow-music.ts FlowMusicEngine (OfflineAudioContext)",
+    "theme": "neuromancer",
+    "speech_ducking": true,
+    "score_record": "Rendered by scripts/render_video_series.py; the per-film score record (seed, engine hash, phase schedule) was not delivered with the edit."
+  },
+  "method": "Edited actual UI captures and branded title art from synthetic offline cases; narration generated in Descript (Cedric). Score rendered offline by the cockpit adaptive music engine and ducked beneath speech. Chapter starts and captions are from the delivered edit; embedded MP4 chapter markers were rewritten to match them.",
+  "chapters": [
+    {
+      "chapter": "An invitation",
+      "captures": [
+        "../../brand/pivotglass-looking-glass-v1.png",
+        "captures/overview/01-cockpit.png"
+      ],
+      "narration": "One indicator can open a whole investigation. Pivotglass is a local workspace for following that thread with care: admit sources with provenance, pivot within limits, test competing explanations, and issue a marked report. Everything you see here is a synthetic, offline case.",
+      "music_phase": "idle",
+      "target_seconds": 16.8,
+      "start": 0.0,
+      "duration": 18.574
+    },
+    {
+      "chapter": "Read the source",
+      "captures": [
+        "captures/overview/02-focus-mode.png"
+      ],
+      "narration": "Open a report and it fills the screen, rendered safely beside every indicator it mentions. Known values are marked, reserved values are labeled, and you choose what to admit.",
+      "music_phase": "investigating",
+      "target_seconds": 11.6,
+      "start": 18.574,
+      "duration": 10.938
+    },
+    {
+      "chapter": "Pivot within limits",
+      "captures": [
+        "captures/overview/03-pivot-status.png"
+      ],
+      "narration": "The pivot command runs several hops inside a depth and a request budget you set, and records every refusal with its reason. Here every value is reserved, so nothing was requested, and the run says why.",
+      "music_phase": "investigating",
+      "target_seconds": 14.4,
+      "start": 29.512,
+      "duration": 13.055
+    },
+    {
+      "chapter": "See the case",
+      "captures": [
+        "captures/overview/04-graph-bundled.png",
+        "captures/overview/05-attack-path-lanes.png"
+      ],
+      "narration": "The graph draws only stored or explicitly labeled connections, and folds crowds of look-alike leaves into one bundle. Attack path lanes place tagged indicators along the ATT&CK tactics.",
+      "music_phase": "investigating",
+      "target_seconds": 11.2,
+      "start": 42.567,
+      "duration": 11.94
+    },
+    {
+      "chapter": "From requirement to report",
+      "captures": [
+        "captures/overview/06-pir-verdict.png",
+        "captures/overview/07-report-attack-graph.png"
+      ],
+      "narration": "State the requirement first, and Pivotglass computes a verdict from your records: here, not answered by available collection. Then choose one of nineteen report types, each with its markings and its own figures.",
+      "music_phase": "caution",
+      "target_seconds": 13.2,
+      "start": 54.507,
+      "duration": 12.774
+    },
+    {
+      "chapter": "Make it yours",
+      "captures": [
+        "captures/overview/08-menu-theme-music.png",
+        "../../brand/pivotglass-looking-glass-v1.png"
+      ],
+      "narration": "Pick a character and theme music that follows the work. Start with the offline learning case. Pivotglass is at github dot com slash jarocki slash pivotglass.",
+      "music_phase": "complete",
+      "target_seconds": 10.4,
+      "start": 67.281,
+      "duration": 10.319
+    }
+  ]
+}
