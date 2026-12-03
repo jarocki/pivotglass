@@ -1,9 +1,8 @@
 # Pivotglass v1.5.0 release qualification
 
-Date: 2026-12-02. Candidate branch `feature/v1.5.0`, pull request #61. This
-record covers the candidate tree. It does not claim a public tag or GitHub
-Release; those are recorded under [Publication](#publication) once they exist
-and have been read back.
+Date: 2026-12-02. Candidate branch `feature/v1.5.0`, pull request #61, merged
+to `main` as `247334dec4da01fc5963195ea2eadb1b9f8800fb`. Published and read
+back on 2026-12-03 UTC; see [Publication](#publication).
 
 ## What v1.5.0 adds
 
@@ -73,20 +72,42 @@ analytical boundaries.
 These were found during qualification and are not release blockers:
 
 - A FINAL report can be issued while the report states it is Incomplete; the
-  header says so plainly, but issuing does not require completeness.
-- The active workspace returns to `default` after a restart.
-- Day mode leaves the page body dark.
-- In printed PDFs, narrow table columns can break words mid-word.
-- `pivotglass basic` prints raw `<sub>` provenance tags in report Markdown.
-- The PCA view's legend colours are hard to tell apart.
+  header says so plainly, but issuing does not require completeness (#62).
+- The active workspace returns to `default` after a restart (#63).
+- Day mode leaves the page body dark (#64).
+- In printed PDFs, narrow table columns can break words mid-word (#65).
+- `pivotglass basic` prints raw `<sub>` provenance tags in report Markdown (#66).
+- The PCA view's legend colours are hard to tell apart (#67).
 - The films' music phase changes land on 25–36 s cycle boundaries, so a short
   chapter can share its neighbour's phase.
 
 ## Publication
 
-Not yet published. Required, in order: merge #61 into `main`; build the wheel
-and source archive from a clean checkout of the merge commit; generate the
-SBOM, license inventory and checksums; owner signs `SHA256SUMS` with
-`4CB08BD1D0B3281613DD15DB1DCCDF47FEEDEEEF`; tag `v1.5.0` at the merge commit;
-publish the GitHub Release with all six files; download and verify the public
-assets.
+Published 2026-12-03 05:11 UTC and read back from the public objects:
+
+| Authority | Verified value |
+| --- | --- |
+| Public `main` | `247334dec4da01fc5963195ea2eadb1b9f8800fb` (merge of #61; tree identical to the qualified head `c550ca3`) |
+| Tag `v1.5.0` | Annotated tag object `125a234a5cfaac76451b651cdf821b63eb95a622`, target `247334d`; pushed through the pre-push release guard ("release contract satisfied for v1.5.0") |
+| [GitHub Release](https://github.com/jarocki/pivotglass/releases/tag/v1.5.0) | Published, latest, not draft or pre-release; six assets |
+| Downloaded package metadata | Wheel and source archive `Version: 1.5.0`; `__version__ = "1.5.0"` |
+
+The archives were built from a fresh clone of `247334d`, after the full gate
+passed again there (4,709 Python tests passed, 2 skipped; 92 web tests; ruff,
+lint, build, `npm audit` with 0 vulnerabilities). The committed `web/out` was
+restored after the verification build, so the archives carry the committed
+interface. The wheel installed alone reports `pivotglass 1.5.0`.
+
+| Asset | SHA-256 |
+| --- | --- |
+| `pivotglass-1.5.0-py3-none-any.whl` | `c5136b8127ba1b474c70c549b06676581a263e743f35f6376813fe960cddf383` |
+| `pivotglass-1.5.0.tar.gz` | `d9ced6b47e24ed70d068e587d330a4d4e82389f3eae5c33dbf0067dfac258a4f` |
+| `pivotglass.cdx.json` | `55caff668b797d79619dbd973bd621df25ee9d21fed32aa74eb078575da7ab74` |
+| `THIRD_PARTY_LICENSES.csv` | `87ef49cfd8ca4e59f16c59b2043d566311c705c95234eb592222a81fcca6d24b` |
+
+The owner signed `SHA256SUMS` with
+`4CB08BD1D0B3281613DD15DB1DCCDF47FEEDEEEF`. From a fresh download of all six
+assets, `gpg --verify` with a keyring containing only
+[the repository's public key](../RELEASE_SIGNING_KEY.asc) reported a good
+signature from that key, and `shasum -a 256 -c SHA256SUMS` reported all four
+files OK.
