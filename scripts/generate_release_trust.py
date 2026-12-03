@@ -50,6 +50,16 @@ CONDITIONAL_PYTHON_LICENSES: dict[tuple[str, str], tuple[str, str]] = {
     ),
 }
 
+# npm packages whose package.json omits the "license" field, so the lockfile
+# carries none. Each entry is an exact version whose published tarball (same
+# integrity as the lock) ships a license file stating the license named here.
+CURATED_NPM_LICENSES: dict[tuple[str, str], tuple[str, str]] = {
+    ("khroma", "2.1.0"): (
+        "MIT",
+        "curated-tarball-license-file:https://registry.npmjs.org/khroma/-/khroma-2.1.0.tgz#license",
+    ),
+}
+
 CLASSIFIER_LICENSES = {
     "Apache Software License": "Apache-2.0",
     "BSD License": "BSD",
@@ -311,6 +321,9 @@ def node_inventory(
         name = _npm_name(path)
         version = str(package["version"])
         license_name = str(package.get("license", "")).strip()
+        license_evidence = "package-lock.json:license"
+        if not license_name and (name, version) in CURATED_NPM_LICENSES:
+            license_name, license_evidence = CURATED_NPM_LICENSES[(name, version)]
         if not license_name:
             raise RuntimeError(f"locked npm package {name}@{version} has no license declaration")
         algorithm, digest = _npm_hash(str(package.get("integrity", "")))
@@ -334,7 +347,7 @@ def node_inventory(
                 version=version,
                 scope=scope,
                 license=license_name,
-                license_evidence="package-lock.json:license",
+                license_evidence=license_evidence,
                 source=str(package.get("resolved", "")),
                 bom_ref=bom_ref,
                 digest_algorithm=algorithm,

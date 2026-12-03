@@ -38,4 +38,4 @@ These drafts remain unpublished until the signed public release is verified.
 
 ## Visual introduction
 
-Use the [Overview](../media/series-v1.0.0/pivotglass-overview-v1.0.0.mp4) for a brief invitation. The [four-film guide](../media/series-v1.0.0/README.md) gives follow-on paths for workflow, pivoting and visualization/reporting. [Looking Glass brand candidates](../brand/README.md) are available for presentation; review the final media and public release links before posting.
+Use the [Overview](../media/series-v1.5.0/pivotglass-overview-v1.5.0.mp4) for a brief invitation. The [five-film guide](../media/series-v1.5.0/README.md) gives follow-on paths for workflow, pivoting, visualization and report writing. [Looking Glass brand candidates](../brand/README.md) are available for presentation; review the final media and public release links before posting.

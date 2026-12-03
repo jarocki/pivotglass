@@ -1,0 +1,104 @@
+{
+  "id": "pivot",
+  "title": "PIVOT Glass: One Indicator, New Perspectives",
+  "version": "1.5.0",
+  "status": "published",
+  "synthetic": true,
+  "network_enrichment": false,
+  "duration": 117.2,
+  "voice": {
+    "provider": "Descript",
+    "name": "Cedric",
+    "emotion_control": "not exposed by stock-voice synthesis",
+    "note": "Paced in the edit without changing pitch; exact per-film tempo was not recorded with the delivered edit."
+  },
+  "music": {
+    "engine": "web/app/flow-music.ts FlowMusicEngine (OfflineAudioContext)",
+    "theme": "the_matrix",
+    "speech_ducking": true,
+    "score_record": "Rendered by scripts/render_video_series.py; the per-film score record (seed, engine hash, phase schedule) was not delivered with the edit."
+  },
+  "method": "Edited actual UI captures and branded title art from synthetic offline cases; narration generated in Descript (Cedric). Score rendered offline by the cockpit adaptive music engine and ducked beneath speech. Chapter starts and captions are from the delivered edit; embedded MP4 chapter markers were rewritten to match them.",
+  "chapters": [
+    {
+      "chapter": "One thread",
+      "captures": [
+        "../../brand/pivotglass-looking-glass-v1.png",
+        "captures/pivot/01-one-indicator.png"
+      ],
+      "narration": "A domain on its own is a fragment. Its evidence drawer shows where it came from and what it connects to: an address it resolves to, a page it hosts, a file that contacted it. This is a synthetic, offline case, so those relationships are already stored.",
+      "music_phase": "idle",
+      "target_seconds": 18.8,
+      "start": 0.0,
+      "duration": 17.261
+    },
+    {
+      "chapter": "Name the depth and the budget",
+      "captures": [
+        "captures/pivot/02-pivot-command.png"
+      ],
+      "narration": "Type pivot, the indicator, a depth of up to three hops, and a request budget. Pivotglass works breadth first through the modules that accept each indicator type. Every request is checked by the pivot policy and counted against your budget.",
+      "music_phase": "investigating",
+      "target_seconds": 16.0,
+      "start": 17.261,
+      "duration": 15.802
+    },
+    {
+      "chapter": "Every decision has a reason",
+      "captures": [
+        "captures/pivot/03-pivot-decisions.png"
+      ],
+      "narration": "The run reports what it did and what it did not do. Reserved documentation domains are refused before any request leaves the machine. Services without a key are skipped as not configured. While a run is live, you can stop it, skip a branch, focus on one, or add a seed.",
+      "music_phase": "caution",
+      "target_seconds": 20.4,
+      "start": 33.063,
+      "duration": 19.5
+    },
+    {
+      "chapter": "Relationships, not guesses",
+      "captures": [
+        "captures/pivot/04-graph-learning-case.png"
+      ],
+      "narration": "Results land as evidence with provenance, and the graph draws only stored or explicitly labeled connections. Node size is connection count and color is indicator type. Where a node sits on the canvas is layout, not a finding.",
+      "music_phase": "investigating",
+      "target_seconds": 15.2,
+      "start": 52.563,
+      "duration": 16.4
+    },
+    {
+      "chapter": "Big neighborhoods, bundled",
+      "captures": [
+        "captures/pivot/05-graph-bundled.png",
+        "captures/pivot/06-graph-bundle-expanded.png"
+      ],
+      "narration": "Real pivots pull in crowds. When five or more nodes of one type connect only to the same hub, the graph draws them as one bundle: here, twenty eight addresses behind one domain. Click to expand it. The counts and the inventory stay exact.",
+      "music_phase": "investigating",
+      "target_seconds": 17.6,
+      "start": 68.963,
+      "duration": 17.705
+    },
+    {
+      "chapter": "Vulnerabilities pivot too",
+      "captures": [
+        "captures/pivot/07-vulnerability-sources.png"
+      ],
+      "narration": "A CVE is now an indicator type, with three keyless sources: the CISA Known Exploited Vulnerabilities catalog, FIRST EPSS scores, and the NVD record. A CVE missing from the catalog is recorded as checked and not listed, never as not exploited.",
+      "music_phase": "investigating",
+      "target_seconds": 16.4,
+      "start": 86.668,
+      "duration": 19.217
+    },
+    {
+      "chapter": "Turn a pivot into a test",
+      "captures": [
+        "captures/pivot/08-ach-line.png",
+        "../../brand/pivotglass-looking-glass-v1.png"
+      ],
+      "narration": "A pivot is useful when it sharpens the question. Back in the case, two hypotheses still fit the same topology. The next collection should be the one that can tell them apart.",
+      "music_phase": "complete",
+      "target_seconds": 12.8,
+      "start": 105.885,
+      "duration": 11.315
+    }
+  ]
+}

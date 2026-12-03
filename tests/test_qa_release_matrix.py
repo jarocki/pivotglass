@@ -75,7 +75,8 @@ def test_web_music_acknowledges_only_new_authoritative_milestones():
     assert 'audioRef.current?.accent("dossier")' in page
     assert 'if(this.stopped||!this.timer||this.context.state!=="running")return' in engine
     assert "now-this.lastAccentAt<1.4" in engine
-    assert "planMusicalAccent(this.id,kind)" in engine
+    # Accents are transposed into the key area currently sounding.
+    assert "planMusicalAccent(this.id,kind,this.plan?.accentShift??0)" in engine
 
 
 def test_analyst_advisor_waits_for_extended_inactivity_and_resets_on_work():

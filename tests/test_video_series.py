@@ -1,4 +1,11 @@
-"""Publication contracts for the four-video series and caption transformation."""
+"""Publication contracts for the four-video v1.0.0 series and caption transformation.
+
+The v1.0.0 scores were made with the Python planner (pivotglass.core.music);
+the renderer now scores only with the web engine, so the published v1.0.0
+score files and manifests are checked here as history, not regenerated. The
+v1.5.0 series and the web soundtrack scheduling are covered in
+tests/test_demo_media.py.
+"""
 
 from __future__ import annotations
 
@@ -21,14 +28,6 @@ def test_captions_preserve_actual_words_and_adjust_timing():
     assert " ".join(c[2] for c in cues) == "What if a connection opened a question?"
     assert cues[0][0] == 0
     assert cues[-1][1] == 3.2
-
-
-def test_score_is_deterministic_bounded_and_uses_existing_theme():
-    first = renderer.soundtrack_events("default", 12, [0, 4, 8])
-    assert first == renderer.soundtrack_events("default", 12, [0, 4, 8])
-    assert first
-    assert all(0 <= e.start < 12 and 0 < e.duration <= 12 - e.start for e in first)
-    assert first != renderer.soundtrack_events("the_matrix", 12, [0, 4, 8])
 
 
 def test_all_four_published_edits_have_complete_word_coverage_and_sources():

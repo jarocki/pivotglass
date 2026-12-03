@@ -14,7 +14,7 @@ downloaded bytes match the owner's release decision.
 The SBOM describes the exact Python and npm lockfiles used to qualify the source
 release and build the packaged browser. Python wheel metadata intentionally
 uses compatible version ranges, so an unconstrained wheel installer can resolve
-newer dependencies. The supported reproducible v1.4.1 install is the tagged source checkout
+newer dependencies. The supported reproducible v1.5.0 install is the tagged source checkout
 with `uv sync --frozen`; a standalone wheel install is a package-compatibility
 check, not a reproduction of the locked environment.
 
@@ -51,7 +51,7 @@ must contain only the final candidate output; do not reuse a historical
 `dist/` directory.
 
 ```bash
-PIVOTGLASS_VERSION=1.4.1
+PIVOTGLASS_VERSION=1.5.0
 PIVOTGLASS_BUNDLE="$(mktemp -d)"
 
 uv lock --check
@@ -83,10 +83,10 @@ metadata in the generated inventory.
 
 ## Verify the current guided media before freezing the candidate
 
-The current demo is an edited narrated sequence of actual local browser states
-from an isolated synthetic workspace. Its caption file, transcript, poster,
-chapter manifest, screenshots, and MP4 are under `docs/media/` with v1.0.0 in
-their filenames. The transcript discloses the method; the video is not a
+The current demos are the five films of the v1.5.0 series: edited narrated
+sequences of actual cockpit captures from isolated synthetic workspaces. Each
+film's MP4, captions, transcript, poster, chapter manifest, and the captures
+it uses are under `docs/media/series-v1.5.0/`. The transcript discloses the method; the video is not a
 continuous screen recording or evidence of a live provider round trip.
 
 Before archiving, check the following against the actual files:
@@ -106,8 +106,10 @@ Before archiving, check the following against the actual files:
 A maintainer can inspect streams and decode the file with local media tools:
 
 ```bash
-ffprobe -v error -show_streams -show_format docs/media/pivotglass-guided-demo-v1.0.0.mp4
-ffmpeg -v error -i docs/media/pivotglass-guided-demo-v1.0.0.mp4 -f null -
+for film in docs/media/series-v1.5.0/pivotglass-*-v1.5.0.mp4; do
+  ffprobe -v error -show_streams -show_format "$film"
+  ffmpeg -v error -i "$film" -f null -
+done
 ```
 
 Media verification is additional to application tests. The signed source
@@ -174,7 +176,7 @@ is not a completed release.
 
 ## Current boundary
 
-The v1.4.1 candidate source tree contains the generator, deterministic tests,
+The v1.5.0 candidate source tree contains the generator, deterministic tests,
 support guidance, and this manual ceremony because release workflows are
 intentionally kept out of the public repository. The final signature and
 public readback remain publication gates until the immutable candidate has

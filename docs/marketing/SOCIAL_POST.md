@@ -21,7 +21,7 @@ You can try the synthetic case locally without API keys. Take a look and tell
 me what helps, or what gets in your way.
 
 Explore: https://github.com/jarocki/pivotglass
-Watch: https://github.com/jarocki/pivotglass/blob/main/docs/media/series-v1.0.0/pivotglass-overview-v1.0.0.mp4
+Watch: https://github.com/jarocki/pivotglass/blob/main/docs/media/series-v1.5.0/pivotglass-overview-v1.5.0.mp4
 <!-- post:end -->
 
 **Image alt text**

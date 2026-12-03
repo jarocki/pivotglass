@@ -18,7 +18,7 @@ available publisher provenance:
 
 Indicator focus mode adds `pdfjs-dist` 6.4.299 (released 2026-10-03) to draw
 PDF pages in the browser. Its worker is copied from the pinned package into the
-static export by `web/scripts/copy-pdf-worker.mjs` and served same-origin.
+static export by `web/scripts/copy-vendor.mjs` and served same-origin.
 pdf.js 6 contains no `eval` or `new Function` path, and Pivotglass never loads
 its document-scripting sandbox.
 
@@ -137,3 +137,24 @@ The absence of a publisher attestation is visible rather than silently equated
 with provenance. Chart.js remains independently integrity-locked. A future
 release gate may replace it with a renderer providing signed provenance if that
 becomes a strict requirement.
+
+## v1.5.0 dependency update
+
+Report figures add `mermaid` 12.3.0 (released 2026-11-03) and `dompurify`
+3.4.18 (released 2026-11-14), both exact pins. Mermaid's standalone bundle
+(`dist/mermaid.min.js`, about 5.5 MB) is copied into the static export by
+`web/scripts/copy-vendor.mjs` and loaded same-origin only when a report with
+figures is opened. It runs in a hidden same-origin frame with its own document,
+at security level `strict`; it contains no `eval` or `new Function` path, so the
+cockpit's `script-src 'self'` policy is unchanged. DOMPurify sanitises the
+server-rendered report HTML before it reaches the page (the server already
+escapes raw HTML).
+
+Mermaid's dependency tree adds 121 npm lock entries. Five transitive packages
+were newer than the two-week rule allows when installed and are held back by
+`overrides` to the newest release that satisfies Mermaid's ranges and is at
+least two weeks old: `dompurify` 3.4.18, `elkjs` 0.12.1,
+`package-manager-detector` 1.9.0, `tinyexec` 1.3.1 and `@types/d3-selection`
+3.0.12. The newest locked package is `dompurify` 3.4.18. `khroma` 2.1.0 omits a
+`license` field from its `package.json`; its tarball ships an MIT license file,
+recorded as a curated, exact-version entry in the release trust inventory.
