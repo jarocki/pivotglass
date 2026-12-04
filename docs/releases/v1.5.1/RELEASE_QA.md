@@ -84,4 +84,5 @@ Tagged, not published. `v1.5.1` was pushed on 2026-12-03 at merge commit
 verified from a clean clone of the tag. Before the checksums were signed, the
 owner chose to fix the DOMPurify advisory instead of deferring it. No GitHub
 Release or downloads exist for v1.5.1; the tag stays so that published commit
-remains addressable. [v1.5.2](../v1.5.2/RELEASE_QA.md) is the published release.
+remains addressable. Its changes are published as part of
+[v2.0.0](../v2.0.0/RELEASE_QA.md).

@@ -14,7 +14,7 @@ available publisher provenance:
    It loads no CDN scripts, fonts, telemetry, or remote UI code.
 7. The Python lockfile retains hashes for the analysis engine dependencies.
 
-## v1.5.2 dependency update
+## v2.0.0 dependency update
 
 On 2026-12-03 `npm audit` reported a high advisory in DOMPurify before 3.5.0
 (GHSA-hrxw-jjj6-2g2j), affecting `dompurify` and Mermaid through it. The
@@ -37,6 +37,15 @@ the figure enters the page (`web/app/figure-sanitize.json`).
 `scripts/check_report_figures.py` proves in a browser that all 17 example
 figures pass through unchanged and that hostile SVG is stripped. `npm audit`
 reports 0 vulnerabilities.
+
+The same release takes every compatible upgrade published on or before
+2026-11-20, within each package's major version: Next.js 16.4.6, React and
+React DOM 19.3.1, pdf.js 6.5.438, Chart.js 4.6.1, and the overrides nanoid
+3.3.20, PostCSS 8.5.33 and source-map-js 1.2.4. Every changed lockfile entry
+was checked against that date. flint-chart 0.5 is a breaking 0.x release and
+stays at 0.4.0. `npm audit signatures` verifies 155 registry signatures and 71
+attestations. The Python lock moved the same way, with `[tool.uv]
+exclude-newer` advanced to 2026-11-20.
 
 ## v1.3.0 dependency update
 

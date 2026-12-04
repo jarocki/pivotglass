@@ -28,8 +28,8 @@ def _artifact(path: Path, content: bytes) -> Path:
 
 
 def test_release_trust_bundle_covers_both_exact_lockfiles(tmp_path: Path) -> None:
-    wheel = _artifact(tmp_path / "pivotglass-1.5.2-py3-none-any.whl", b"wheel")
-    source = _artifact(tmp_path / "pivotglass-1.5.2.tar.gz", b"source")
+    wheel = _artifact(tmp_path / "pivotglass-2.0.0-py3-none-any.whl", b"wheel")
+    source = _artifact(tmp_path / "pivotglass-2.0.0.tar.gz", b"source")
     output = tmp_path / "trust"
 
     receipt = generate(
@@ -39,7 +39,7 @@ def test_release_trust_bundle_covers_both_exact_lockfiles(tmp_path: Path) -> Non
         timestamp=TIMESTAMP,
     )
 
-    assert receipt["version"] == "1.5.2"
+    assert receipt["version"] == "2.0.0"
     assert receipt["python_components"] == 85  # 2.0.0: greenlet, typer, shellingham, annotated-doc left the lock
     assert receipt["node_components"] == 197  # +mermaid 12.3.0 tree (report figures), dompurify
     assert receipt["total_components"] == 282
@@ -60,7 +60,7 @@ def test_release_trust_bundle_covers_both_exact_lockfiles(tmp_path: Path) -> Non
     assert sbom["bomFormat"] == "CycloneDX"
     assert sbom["specVersion"] == "1.5"
     assert sbom["metadata"]["timestamp"] == TIMESTAMP
-    assert sbom["metadata"]["component"]["version"] == "1.5.2"
+    assert sbom["metadata"]["component"]["version"] == "2.0.0"
     assert len(sbom["components"]) == 282
     properties = {item["name"]: item["value"] for item in sbom["metadata"]["properties"]}
     assert "wheel metadata uses compatible version ranges" in properties[

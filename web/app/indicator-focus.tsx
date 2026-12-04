@@ -576,7 +576,7 @@ function HtmlSource({ html, text, candidates, focus, onHover, onPick, onLocated 
   return <iframe ref={frame} className="focus-frame" title="Rendered source" sandbox="allow-same-origin" srcDoc={srcDoc} onLoad={onLoad} />;
 }
 
-// Text-layer geometry copied from pdfjs-dist 6.4.299 web/pdf_viewer.css so the
+// Text-layer geometry copied from pdfjs-dist 6.4.299 web/pdf_viewer.css (unchanged in 6.5.438) so the
 // invisible text spans line up with canvas glyphs; marks then land on the
 // right characters. Update together with the pdfjs-dist pin.
 const PDF_CSS = `.pdf-page{position:relative;margin:0 auto 14px;box-shadow:0 4px 18px #0006}.pdf-page canvas{display:block}
