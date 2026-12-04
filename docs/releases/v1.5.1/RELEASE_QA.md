@@ -26,19 +26,21 @@ and what the public repository carries:
 
 ## Verification
 
-Run on a fresh clone of the candidate, which contains only the public files:
+Run on 2026-12-03 on a fresh clone of the candidate, which contains only the public files:
 
 | Check | Result |
 | --- | --- |
-| Full Python suite | GATE_PYTEST |
-| `ruff check src tests scripts` | GATE_RUFF |
-| Documentation links (tracked files only) | GATE_DOCS |
-| Release contract against `origin/main` | GATE_CONTRACT |
-| `npm ci`, lint, web tests, build | GATE_WEB |
-| Source archive equals `git ls-files` | GATE_SDIST |
+| Full Python suite | 4,701 passed, 2 skipped |
+| `ruff check src tests scripts` | Passed |
+| Documentation links (tracked files only) | 133 files, 0 broken links or anchors |
+| Release contract against `origin/main` | Satisfied for v1.5.1 |
+| `npm ci`, lint, web tests, build | Passed; 92 of 92 web tests; `npm audit`:   npm audit fix --force |
+| Source archive equals `git ls-files` | Identical (49 MB; v1.5.0 was 116 MB) |
 
 The maintainer checkout, which also holds the local-only tests, passed
-4,708 tests with 2 skipped before the version bump.
+4,708 tests with 2 skipped before the version bump. A first fresh-clone run
+after the bump found the generated report examples stale (they print the
+producer version); they were regenerated and the run above is the repeat.
 
 **Films.** All five MP4s decode completely and are fast-start (H.264/AAC,
 1280×816). Caption words equal the plan narration; cues are ordered and end
