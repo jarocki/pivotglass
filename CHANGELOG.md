@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.2] - 2026-12-04
+
+Everything in 1.5.1, with the DOMPurify advisory fixed rather than deferred. 1.5.1 was tagged but not published as a GitHub Release; 1.5.2 is the published release.
+
+### Security
+
+- DOMPurify is upgraded to 3.5.0, fixing GHSA-hrxw-jjj6-2g2j (#69). The advisory needs `SAFE_FOR_TEMPLATES`, which Pivotglass never enabled, so it was not reachable. `npm audit` reports 0 vulnerabilities. The release is 12 days old, two short of the two-week dependency rule; the owner chose to ship the fix now, after its registry signature, lockfile integrity, and source diff were checked ([web supply chain](docs/WEB_SUPPLY_CHAIN.md#v152-dependency-update)).
+- Report figures are sanitized a second time, with the cockpit's own pinned DOMPurify, before they enter the page. Mermaid's bundle carries its own DOMPurify (3.4.17), which a dependency pin cannot upgrade. The new `scripts/check_report_figures.py` proves in a browser that every example figure passes through unchanged and that scripts, event handlers, `javascript:` links, and form controls are stripped.
+
 ## [1.5.1] - 2026-12-03
 
 A clearer first impression: a new-user README with screenshots, re-narrated films, and a public repository that holds only the current product.

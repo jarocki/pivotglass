@@ -1,0 +1,7 @@
+{
+  "USE_PROFILES": { "svg": true, "svgFilters": true, "html": true },
+  "ADD_TAGS": ["foreignObject"],
+  "ADD_ATTR": ["role"],
+  "HTML_INTEGRATION_POINTS": { "foreignobject": true },
+  "FORBID_TAGS": ["form", "input", "button", "select", "textarea", "option", "label"]
+}

@@ -79,9 +79,9 @@ Unchanged from v1.5.0 and tracked as #62–#67.
 
 ## Publication
 
-Not yet published. Required, in order: merge into `main`; tag `v1.5.1` at the
-merge commit; build the wheel and source archive from a clean clone of that
-commit and confirm the archive equals `git ls-files`; generate the SBOM,
-license inventory and checksums; owner signs `SHA256SUMS` with
-`4CB08BD1D0B3281613DD15DB1DCCDF47FEEDEEEF`; publish the GitHub Release with
-all six files; download and verify the public assets.
+Tagged, not published. `v1.5.1` was pushed on 2026-12-03 at merge commit
+`5f402e9ff8f597df2db6421518d38e27c0949284`, and its packages were built and
+verified from a clean clone of the tag. Before the checksums were signed, the
+owner chose to fix the DOMPurify advisory instead of deferring it. No GitHub
+Release or downloads exist for v1.5.1; the tag stays so that published commit
+remains addressable. [v1.5.2](../v1.5.2/RELEASE_QA.md) is the published release.

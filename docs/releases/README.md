@@ -6,10 +6,15 @@ checkpoint; it is not current qualification evidence. Use the
 [current Quick Start](../QUICKSTART.md) for executable installation commands and
 [GitHub Releases](https://github.com/jarocki/pivotglass/releases) for public status.
 
-## v1.5.1 — new-user README, re-narrated films, current-product repository
+## v1.5.2 — DOMPurify fix and figure sanitization
+
+- [Qualification receipt](v1.5.2/RELEASE_QA.md): dependency fix, figure
+  sanitizer proof, full regression gate, and publication steps.
+
+## v1.5.1 — new-user README, re-narrated films, current-product repository (tagged, not released)
 
 - [Qualification receipt](v1.5.1/RELEASE_QA.md): fresh-clone gate, film and
-  README checks, and publication steps.
+  README checks; superseded by v1.5.2 before publication.
 
 ## v1.5.0 — requirements, reports, and pivot runs
 

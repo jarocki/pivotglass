@@ -14,6 +14,30 @@ available publisher provenance:
    It loads no CDN scripts, fonts, telemetry, or remote UI code.
 7. The Python lockfile retains hashes for the analysis engine dependencies.
 
+## v1.5.2 dependency update
+
+On 2026-12-03 `npm audit` reported a high advisory in DOMPurify before 3.5.0
+(GHSA-hrxw-jjj6-2g2j), affecting `dompurify` and Mermaid through it. The
+bypass needs `SAFE_FOR_TEMPLATES`, which neither the cockpit nor Mermaid
+enables, so it was not reachable. The release still pins DOMPurify 3.5.0
+(2026-11-22). That is 12 days old on 2026-12-04, two days short of the
+two-week rule: the owner chose to ship the fix with the announced release
+rather than wait. To offset the younger package:
+
+- `npm audit signatures` verifies its registry signature, and the lockfile's
+  SHA-512 integrity matches the registry.
+- The 3.4.18 → 3.5.0 diff was read. It changes the sanitizer and a build
+  devDependency only; it adds no install scripts, network calls, or dynamic
+  code evaluation.
+
+Mermaid's distribution compiles in its own DOMPurify (3.4.17 in both 12.3.0
+and the newest 12.4.1), which the pinned dependency cannot reach. The cockpit
+therefore sanitizes Mermaid's SVG again with its own pinned DOMPurify before
+the figure enters the page (`web/app/figure-sanitize.json`).
+`scripts/check_report_figures.py` proves in a browser that all 17 example
+figures pass through unchanged and that hostile SVG is stripped. `npm audit`
+reports 0 vulnerabilities.
+
 ## v1.3.0 dependency update
 
 Indicator focus mode adds `pdfjs-dist` 6.4.299 (released 2026-10-03) to draw
