@@ -20,6 +20,10 @@ A clearer first impression: a new-user README with screenshots, re-narrated film
 - The release procedure checks that the source archive holds exactly the tracked files.
 - The documentation link check reads only tracked files and reports a link to an untracked file, which would be broken once published.
 
+### Security
+
+- `npm audit` reports a high-severity DOMPurify advisory (GHSA-hrxw-jjj6-2g2j) that applies only to its `SAFE_FOR_TEMPLATES` mode. Pivotglass and Mermaid never enable that mode, so the issue is not reachable here; the dependency is upgraded once the fixed release meets the two-week rule (#69).
+
 ## [1.5.0] - 2026-12-02
 
 ### Fixed
