@@ -79,13 +79,12 @@ uv run python scripts/generate_release_trust.py \
 ```
 
 Review the generated component counts, every non-standard license declaration,
-and any platform-conditional package before signing. The generator's three
-curated declarations are exact-version records for Colorama 0.4.6, greenlet
-3.5.0, and pyreadline3 3.5.4; changing one of those lockfile versions without a
-new reviewed declaration fails closed. The declaration evidence links directly
-to the exact [Colorama](https://pypi.org/project/colorama/0.4.6/),
-[greenlet](https://pypi.org/project/greenlet/3.5.0/), and
-[pyreadline3](https://pypi.org/project/pyreadline3/3.5.4/) upstream package
+and any platform-conditional package before signing. The generator's two
+curated declarations are exact-version records for Colorama 0.4.6 and
+pyreadline3 3.5.6; changing one of those lockfile versions without a new
+reviewed declaration fails closed. The declaration evidence links directly to
+the exact [Colorama](https://pypi.org/project/colorama/0.4.6/) and
+[pyreadline3](https://pypi.org/project/pyreadline3/3.5.6/) upstream package
 metadata in the generated inventory.
 
 ## Verify the current guided media before freezing the candidate

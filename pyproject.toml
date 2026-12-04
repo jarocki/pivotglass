@@ -85,6 +85,7 @@ packages = ["src/pivotglass"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 
 [dependency-groups]
 dev = [
@@ -109,4 +110,4 @@ ignore = ["E501"]
 # Supply-chain policy: resolve only package versions published at least two weeks
 # before the last deliberate dependency review. Move this date forward on purpose
 # when reviewing upgrades (see docs/WEB_SUPPLY_CHAIN.md for the npm equivalent).
-exclude-newer = "2026-11-07T00:00:00Z"
+exclude-newer = "2026-11-20T00:00:00Z"
