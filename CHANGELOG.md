@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The documentation link check reads only tracked files and reports a link to an untracked file, which would be broken once published.
+
 ## [1.5.0] - 2026-12-02
 
 ### Fixed

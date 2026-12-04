@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -15,9 +16,36 @@ LINK = re.compile(r"\]\(([^\s)]+)\)")
 FENCE = re.compile(r"^(`{3,}|~{3,}).*?^\1\s*$", re.MULTILINE | re.DOTALL)
 
 
+def tracked_files(root: Path) -> set[Path] | None:
+    """Files Git tracks (or has staged) under root; None outside a Git work tree.
+
+    Only tracked files are published. A link to a file that exists locally but is
+    ignored or untracked (private notes, local tooling) would be broken on GitHub,
+    so with Git available the checker treats untracked targets as missing.
+    """
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(root), "ls-files", "-z", "--full-name"],
+            check=True, capture_output=True,
+        ).stdout
+        top = subprocess.run(
+            ["git", "-C", str(root), "rev-parse", "--show-toplevel"],
+            check=True, capture_output=True, text=True,
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    if Path(top).resolve() != root.resolve():
+        return None
+    return {(root / name).resolve() for name in out.decode().split("\0") if name}
+
+
 def markdown_files(root: Path) -> list[Path]:
-    """Inventory public Markdown, excluding private/independent project material."""
-    return sorted([*root.glob("*.md"), *root.joinpath("docs").rglob("*.md")])
+    """Inventory public Markdown: root and docs/, tracked files only when Git is available."""
+    found = [*root.glob("*.md"), *root.joinpath("docs").rglob("*.md")]
+    tracked = tracked_files(root)
+    if tracked is not None:
+        found = [path for path in found if path.resolve() in tracked]
+    return sorted(found)
 
 
 def anchors(text: str) -> set[str]:
@@ -34,6 +62,7 @@ def anchors(text: str) -> set[str]:
 
 def check_links(root: Path) -> list[str]:
     failures: list[str] = []
+    tracked = tracked_files(root)
     for path in markdown_files(root):
         for target in LINK.findall(FENCE.sub("", path.read_text(encoding="utf-8"))):
             parsed = urlsplit(target)
@@ -43,6 +72,8 @@ def check_links(root: Path) -> list[str]:
             label = str(path.relative_to(root))
             if not destination.exists():
                 failures.append(f"{label}: missing local target {target}")
+            elif tracked is not None and destination.is_file() and destination not in tracked:
+                failures.append(f"{label}: target is not tracked (would be broken when published) {target}")
             elif parsed.fragment and destination.suffix == ".md":
                 if unquote(parsed.fragment) not in anchors(destination.read_text(encoding="utf-8")):
                     failures.append(f"{label}: missing heading anchor {target}")
