@@ -6,6 +6,9 @@
   "voice": {
     "provider": "Descript",
     "name": "Cedric",
+    "variant": "Narrator \u00b7 Soothing \u00b7 Adult \u00b7 Masculine",
+    "library_id": "fAlqvM1Ha8zyrp8kSYlA",
+    "internal_voice_id": "da68c256-b075-4ebf-87e9-5b70d9d19f9a",
     "emotion_control": "not exposed by stock-voice synthesis"
   },
   "music_engine": "web/app/flow-music.ts (FlowMusicEngine), rendered offline by web/scripts/render_soundtrack.py",
@@ -16,7 +19,7 @@
       "title": "Through the Digital Looking Glass",
       "purpose": "Overview: a brisk invitation that names what v1.5 adds and where the evidence boundaries are.",
       "theme": "neuromancer",
-      "pace": 1.25,
+      "pace": 1.001289,
       "tone": "Curious and inviting; crisp discovery, not hype.",
       "target_seconds": 77.6,
       "scenes": [
@@ -85,7 +88,7 @@
       "title": "Analyst Walkthrough: From Question to Handoff",
       "purpose": "Analyst: requirement, focus-mode intake, evidence, a bounded pivot, competing explanations and a marked, issued handoff.",
       "theme": "default",
-      "pace": 1.2,
+      "pace": 0.963115,
       "tone": "Warm, curious teaching voice with steady momentum.",
       "target_seconds": 122.0,
       "scenes": [
@@ -162,7 +165,7 @@
       "title": "PIVOT Glass: One Indicator, New Perspectives",
       "purpose": "Pivot: bounded multi-hop pivot runs, recorded decisions, stored relationships, graph bundling and the new vulnerability sources.",
       "theme": "the_matrix",
-      "pace": 1.2,
+      "pace": 0.895904,
       "tone": "Energized curiosity with a little suspense; delighted clarity, no ominous certainty.",
       "target_seconds": 117.2,
       "scenes": [
@@ -239,7 +242,7 @@
       "title": "Visualize, Challenge, Report",
       "purpose": "Visualization: question-first views, the readable graph and bundling, coverage, attack path lanes, competing hypotheses and separate likelihood and confidence, leading into report figures.",
       "theme": "hal9000",
-      "pace": 1.2,
+      "pace": 0.96875,
       "tone": "Calm, exact and exploratory; wonder at changing perspective, delivered plainly.",
       "target_seconds": 102.4,
       "scenes": [
@@ -315,7 +318,7 @@
       "title": "The Report Writer",
       "purpose": "Report Writer: report types, markings and the header contract, Mermaid figures, maximize, pop-out, print to PDF, issuing drafts and finals with history, and machine formats.",
       "theme": "sherlock_holmes",
-      "pace": 1.2,
+      "pace": 0.972397,
       "tone": "Deductive and precise; quiet satisfaction when the pieces fit.",
       "target_seconds": 126.8,
       "scenes": [

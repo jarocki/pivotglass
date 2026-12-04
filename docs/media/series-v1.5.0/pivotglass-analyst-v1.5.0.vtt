@@ -1,82 +1,80 @@
 WEBVTT
 
-00:00:00.089 --> 00:00:04.167
-An investigation starts with a decision, not a verdict.
+00:00:00.000 --> 00:00:06.822
+An investigation starts with a decision, not a verdict. In this
+synthetic learning case, the question is whether one
 
-00:00:04.573 --> 00:00:11.625
-In this synthetic learning case, the question is whether one operator
-controls a small cluster of infrastructure, or whether
+00:00:06.822 --> 00:00:12.531
+operator controls a small cluster of infrastructure, or whether shared
+hosting explains the overlap.
 
-00:00:11.625 --> 00:00:17.699
-shared hosting explains the overlap. The Next step pane offers one
-action at a time, and it is
+00:00:13.809 --> 00:00:19.478
+The Next step pane offers one action at a time, and it is labeled as
+guidance, not evidence.
 
-00:00:17.699 --> 00:00:25.295
-labeled as guidance, not evidence. Set a Priority Intelligence
-Requirement: a category and a tier.
+00:00:20.285 --> 00:00:24.428
+Set a Priority Intelligence Requirement: a category and a tier.
 
-00:00:25.709 --> 00:00:30.074
+00:00:25.217 --> 00:00:29.443
 The category adds the stop conditions that define an answer, and says
 how
 
-00:00:30.074 --> 00:00:35.260
+00:00:29.443 --> 00:00:34.219
 well Pivotglass collection can serve it. The verdict is computed from
 your records.
 
-00:00:35.567 --> 00:00:40.228
+00:00:34.936 --> 00:00:39.480
 Today it reads: not answered by available collection. Open a source.
 
-00:00:40.564 --> 00:00:45.039
+00:00:39.917 --> 00:00:43.790
 Focus mode shows the rendered report beside every indicator it
 mentions.
 
-00:00:45.266 --> 00:00:50.786
+00:00:44.443 --> 00:00:49.168
 Move with j and k, filter to the values that are new to this
 workspace, and tag
 
-00:00:50.786 --> 00:00:55.122
+00:00:49.168 --> 00:00:53.321
 them by role or tactic from the keyboard. A preview stores nothing.
 
-00:00:55.478 --> 00:01:00.269
+00:00:54.142 --> 00:00:58.697
 Admitting keeps the source hash and the exact span. Open an indicator.
 
-00:01:00.722 --> 00:01:06.342
+00:00:59.133 --> 00:01:04.719
 The evidence drawer shows its handling marking, the source module, and
 each typed relationship.
 
-00:01:06.678 --> 00:01:10.897
-A relationship is a record with a source, not proof of ownership.
+00:01:05.456 --> 00:01:12.551
+A relationship is a record with a source, not proof of ownership. Now
+pivot two hops with a budget of ten requests.
 
-00:01:11.084 --> 00:01:16.823
-Now pivot two hops with a budget of ten requests. Every module
-decision is written down.
+00:01:13.339 --> 00:01:19.860
+Every module decision is written down. This domain is reserved for
+documentation, so the policy refused
 
-00:01:17.356 --> 00:01:21.376
-This domain is reserved for documentation, so the policy refused
-
-00:01:21.523 --> 00:01:25.879
+00:01:19.891 --> 00:01:24.044
 all four keyless lookups before sending anything, and three services
 were
 
-00:01:25.879 --> 00:01:31.925
+00:01:24.044 --> 00:01:30.433
 skipped because they have no key. The competing hypotheses matrix sets
 the same evidence against both
 
-00:01:31.953 --> 00:01:39.984
+00:01:30.433 --> 00:01:39.050
 explanations, and neither is contradicted. Likelihood and confidence
 are recorded separately: roughly even chance, with low
 
-00:01:39.984 --> 00:01:44.844
+00:01:39.050 --> 00:01:43.951
 confidence, because the sources agree on the topology but not on who
 controls it.
 
-00:01:45.070 --> 00:01:53.012
+00:01:45.024 --> 00:01:51.773
 The investigation report opens with the requirement and its verdict,
 then the hypotheses, evidence, gaps and limitations.
 
-00:01:53.427 --> 00:01:58.493
+00:01:52.499 --> 00:01:57.212
 Issue it as a draft and it gets an ID, a version, a marking and a
 hash.
 
-00:01:58.868 --> 00:02:01.880
+00:01:58.013 --> 00:02:01.221
 The next analyst can check the judgment and pick up the work.

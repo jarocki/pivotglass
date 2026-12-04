@@ -1,7 +1,7 @@
 # Pivotglass video series — v1.5.0
 
 Five short films, about ten minutes in all, made from actual cockpit captures
-of synthetic offline cases, with Descript narration (stock voice **Cedric**),
+of synthetic offline cases, with Descript narration (stock voice **Cedric — Narrator, soothing, adult, masculine**),
 captions, and a score from the cockpit's own adaptive music engine
 (`web/app/flow-music.ts`). Start with the Overview. To play them with captions
 from a checkout, see [Watch with captions](../../QUICKSTART.md#watch-with-captions)
@@ -107,24 +107,24 @@ continuous screen recordings.
 
 ## How these films were finished
 
-1. The five scripts were narrated in Descript with the stock voice Cedric
-   (the plan's `voice`), pasted unchanged from the script files.
+1. The five scripts were narrated in Descript with the original stock Cedric
+   Narrator voice (library ID `fAlqvM1Ha8zyrp8kSYlA`), pasted unchanged from
+   the script files. An earlier export used the other voice named Cedric; the
+   current MP4s contain freshly generated narration from this stock voice.
 2. The edit, soundtrack and mix were made with
    `scripts/render_video_series.py`, with small timing adjustments to the
    narration in the final edit. Captions and transcripts are timed to the
    finished MP4s and match the plan's narration word for word.
-3. On import into the repository the MP4s were remuxed without re-encoding so
-   their embedded chapter markers match the transcript chapter starts (the
-   delivered markers were rounded estimates). The edit manifests were written
-   from the plan and those chapter starts.
-4. Not recorded with the delivered edit: each film's playback tempo and its
-   score record (seed, engine hash, phase schedule). The manifests say so
-   rather than reconstruct them. The raw Descript narration exports are kept
-   outside the repository.
+3. The renderer's MP4s were remuxed without re-encoding to embed chapter
+   markers at the starts recorded in the edit manifests. Those starts come
+   from the Descript subtitle timing aligned to the plan's paragraphs.
+4. The manifests record each film's pitch-preserving playback tempo and its
+   score record (seed, engine hash, phase schedule). The raw Descript narration
+   exports are kept outside the repository.
 
 Verified on import: every MP4 decodes completely (H.264/AAC, 1280×816);
 caption words equal the plan narration for all five films; caption cues are
-ordered and end within each film; integrated loudness is −17.0 to −17.6 LUFS;
+ordered and end within each film; integrated loudness is −17.6 to −18.0 LUFS;
 the files carry no personal metadata; picture cuts land on the chapter starts.
 
 To make a new series, follow the steps the renderer documents: narrate each
