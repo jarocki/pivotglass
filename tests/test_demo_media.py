@@ -1,4 +1,8 @@
-"""Portable publication gates for the current synthetic guided demonstration."""
+"""Publication gates for the current video series (docs/media/series-v1.5.0).
+
+Earlier media was removed from the tree after v1.5.0; it remains in the tagged
+releases (for example v1.5.0) as published history.
+"""
 from __future__ import annotations
 
 import json
@@ -7,7 +11,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MEDIA = ROOT / "docs" / "media"
-STEM = "pivotglass-guided-demo-v1.0.0"
 
 
 def test_current_public_navigation_links_current_video_and_assets_exist():
@@ -24,33 +27,8 @@ def test_current_public_navigation_links_current_video_and_assets_exist():
         assert (MEDIA / "series-v1.5.0" / f"{current}{suffix}").stat().st_size > 0
 
 
-def test_v1_0_guided_demo_remains_published_history():
-    manifest = json.loads((MEDIA / "pivotglass-guided-demo-manifest-v1.0.0.json").read_text())
-    assert manifest["version"] == "1.0.0"
-    assert manifest["synthetic"] is True
-    assert manifest["network_enrichment"] is False
-    duration = manifest["duration"]
-    assert duration > 0
-    assert manifest["chapters"]
-    previous_end = 0.0
-    for chapter in manifest["chapters"]:
-        assert chapter["chapter"] and chapter["capture"] and chapter["narration"]
-        assert chapter["duration"] > 0
-        assert abs(chapter["start"] - previous_end) < 0.005
-        previous_end = chapter["start"] + chapter["duration"]
-    assert abs(previous_end - duration) < 0.005
-    captions = (MEDIA / f"{STEM}.vtt").read_text()
-    assert captions.startswith("WEBVTT")
-    stamps = re.findall(r"(\d\d):(\d\d):(\d\d)\.(\d\d\d)", captions)
-    assert len(stamps) >= 2
-    seconds = [int(h) * 3600 + int(m) * 60 + int(s) + int(ms) / 1000 for h, m, s, ms in stamps]
-    assert seconds == sorted(seconds)
-    assert max(seconds) <= duration + 0.005
-
-
 # --------------------------------------------------------------- video series
 
-SERIES_V1 = MEDIA / "series-v1.0.0"
 SERIES_V15 = MEDIA / "series-v1.5.0"
 PHASES = {"idle", "investigating", "caution", "complete"}
 
@@ -60,19 +38,6 @@ def _engine_themes() -> set[str]:
     source = (ROOT / "web" / "app" / "flow-music.ts").read_text()
     block = source.split("export const SCORE_BIBLES", 1)[1]
     return set(re.findall(r"^  (\w+):\{identity:", block, re.MULTILINE))
-
-
-def test_v1_0_series_remains_published_history():
-    plan = json.loads((SERIES_V1 / "production-plan.json").read_text())
-    assert plan["version"] == "1.0.0"
-    for video in plan["videos"]:
-        stem = f"pivotglass-{video['id']}-v1.0.0"
-        for suffix in (".mp4", ".vtt", "-transcript.md", ".json", "-poster.png", ".html"):
-            assert (SERIES_V1 / f"{stem}{suffix}").stat().st_size > 0, f"{stem}{suffix}"
-        assert json.loads((SERIES_V1 / f"{stem}.json").read_text())["version"] == "1.0.0"
-        for scene in video["scenes"]:
-            for capture in scene["captures"]:
-                assert (SERIES_V1 / capture).is_file(), capture
 
 
 def test_v1_5_plan_names_five_films_with_real_captures_and_engine_music():
@@ -168,3 +133,16 @@ def test_soundtrack_phase_changes_land_on_the_nearest_cycle_boundary():
     assert [(s["cycle"], s["phase"], s["effective_at"]) for s in schedule] == [
         (0, "idle", 0.12), (1, "investigating", 30.12), (2, "caution", 60.12)
     ]
+
+
+def test_captions_preserve_actual_words_and_adjust_timing():
+    from scripts.render_video_series import caption_cues
+
+    srt = (
+        "1\n00:00:00,000 --> 00:00:01,000\nWhat if\n\n2\n00:00:01,000 --> 00:00:02,000\na connection\n\n"
+        "3\n00:00:02,000 --> 00:00:04,000\nopened a question?\n"
+    )
+    cues = caption_cues(srt, 1.25)
+    assert " ".join(c[2] for c in cues) == "What if a connection opened a question?"
+    assert cues[0][0] == 0
+    assert cues[-1][1] == 3.2  # noqa: PLR2004

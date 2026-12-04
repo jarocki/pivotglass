@@ -263,8 +263,6 @@ Q&A remains available in the full workbench at every level. Resetting the
 walkthrough resets interface guidance; local Q&A drafts have a separate clear
 control.
 
-![v0.9.9 coaching asks what sources are available; the response is reported context until source checks](media/pivotglass-question-coach-v1.0.0.png)
-
 ## Walkthrough: from reported context to a question
 
 This exercise uses invented context, not a claim about a real incident. Create
@@ -336,7 +334,7 @@ tips. Those labels describe interface assistance, not certified competence.
 See [learning through practice](analysis/LEARNING.md) for a repeatable review
 routine and observable skills to discuss with a mentor.
 
-![v0.9.9 scientific workbench preserves competing explanations and an unresolved contradiction](media/pivotglass-analysis-v1.0.0.png)
+![Competing hypotheses matrix: two synthetic evidence rows against two hypotheses, with supports and not-assessed cells](media/series-v1.5.0/captures/analyst/07-ach-matrix.png)
 
 ## Workspaces
 
@@ -540,7 +538,7 @@ supports them. Analyst notes are labeled as analyst-authored context. Inference
 details identify their supporting evidence. Missing provenance remains visibly
 unavailable rather than being reconstructed by a model.
 
-![Synthetic domain detail shows the source module, full indicator, discovery breadcrumbs, and stored relationships](media/pivotglass-provenance-v1.0.0.png)
+![Evidence drawer for a synthetic domain: handling marking, reserved-value label, source module, discovery breadcrumbs, and stored relationships](media/series-v1.5.0/captures/analyst/05-evidence-drawer.png)
 
 ## The Dossier
 
@@ -640,8 +638,6 @@ details to inspect the underlying records. Escape dismisses a hover explainer.
 
 The overall mapped value is navigation help, not confidence or a verdict.
 
-![v0.9.9 Constellation shows separate evidence dimensions for four synthetic indicators](media/pivotglass-constellation-v1.0.0.png)
-
 ## Visual Analysis
 
 Visual Analysis starts with the analyst question rather than a preferred chart
@@ -708,7 +704,7 @@ plain-text email shown as parsed text. The focused indicator is outlined
 and scrolled into view; every other occurrence of a known indicator is lightly
 marked.
 
-![v1.3.0 focus mode on a synthetic HTML report: indicator list, rendered source, focused C2 address, and the details-on-demand card](media/pivotglass-focus-hover-v1.3.0.png)
+![Focus mode on a synthetic HTML report: the indicator list with known and reserved labels, the rendered source, and the keyboard hints](media/series-v1.5.0/captures/analyst/03-focus-mode.png)
 
 Hover any indicator, in the list or in the source, for **details on demand**.
 The translucent card separates what is known by its basis:
@@ -795,8 +791,6 @@ is not installed, is listed as not placed. An empty lane means nothing is
 tagged there, not that the stage did not happen. Click a chip to open its
 evidence.
 
-![v1.3.0 indicators grouped by ATT&CK tactic in attack-path order, with role and cluster tags](media/pivotglass-focus-grouped-v1.3.0.png)
-
 Tags belong to the indicator, not the document. A tag applied while reviewing
 one report appears wherever that indicator is mentioned and remains after
 admission. Every change is an append-only record of who tagged what and when.
@@ -820,8 +814,6 @@ or repaired. PDF text is extracted page by page with `[page N]` markers;
 pages without a text layer (scans) are named, not OCRed. An unreadable PDF can
 still be stored as source evidence. Extraction is bounded at 2,000 candidates.
 
-![v1.3.0 PDF pages drawn in focus mode with the focused indicator highlighted on the page](media/pivotglass-focus-pdf-v1.3.0.png)
-
 Rendered sources are hostile content and are shown under these rules:
 
 - HTML and Markdown are rebuilt from an allowlist on the server. Scripts,
@@ -841,10 +833,9 @@ Rendered sources are hostile content and are shown under these rules:
 Parsed text proves only what the source contained. It does not prove the
 source's claims.
 
-![v0.9.9 provenance history records document admission, a joint promotion group, and two candidate branches with the complete URL](media/pivotglass-history-v1.0.0.png)
-
-Read this path as the analyst's workflow: the document was admitted, two
-candidates were selected together, and those selected strings became entities.
+Read a provenance path as the analyst's workflow: for example, a document was
+admitted, two candidates were selected together, and those selected strings
+became entities.
 The group preserves the selection decision. It does not prove the source's
 claims, common control, or an adversary relationship.
 
@@ -916,8 +907,6 @@ every plausible hypothesis against the relevant evidence; a record can be
 compatible with more than one explanation. The synthetic example deliberately
 includes topology that supports both common control and shared infrastructure.
 
-![v0.9.9 analyst-authored evidence-link receipt records the existing IDs, stance, and rationale](media/pivotglass-evidence-link-v1.0.0.png)
-
 ## Relationship graph
 
 The relationship graph fills the window and fits itself to view; it refits as
@@ -978,10 +967,8 @@ connections. Use `Command/Control+Z` and `Shift+Command/Control+Z` when focus is
 in the graph rather than a text field. Analytic evidence, relations, assertions,
 and correction history are intentionally outside this undo boundary.
 
-![v0.9.9 graph shows six synthetic entities plus one promotion group, with three stored relationship edges and two dotted analyst-group edges](media/pivotglass-group-graph-v1.0.0.png)
-
-In this example, the newly admitted domain and long URL share an analyst
-promotion group. The dotted edges state that they were promoted together;
+For example, when a newly admitted domain and long URL share an analyst
+promotion group, dotted edges state that they were promoted together;
 they do not assert that the domain hosts the URL or that one actor controls
 both. Read the edge label and provenance before using any connection in a
 hypothesis.
@@ -1149,7 +1136,7 @@ analyst-safe spellings such as `1[.]1[.]1[.]1` and `hxxp[:]//host[.]test`.
 Only typed indicator values are changed; evidence, provenance, and raw source
 text are not rewritten. Defanged downloads include `-defanged` in the filename.
 
-![v0.9.9 Dossier report dialog presents the synthetic workspace question and scientific investigation records before printing](media/pivotglass-report-v1.0.0.png)
+![Report dialog previewing an Investigation Report: report, format, TLP and PAP pickers, issue buttons, and the rendered header](media/series-v1.5.0/captures/report/01-report-dialog.png)
 
 ## Review, correct, and hand off a case
 
@@ -1374,7 +1361,7 @@ for an IP become pivots to them. The workspace keeps one vulnerability object pe
 each source's own answer as a separate evidence observation. A CVE does not fill a dossier
 slot by itself: CVEs on a scanned host describe its exposure, not an actor's tradecraft.
 
-![v0.9.9 Configuration distinguishes model settings from missing intelligence-service credentials; checks are explicit](media/pivotglass-configuration-v1.0.0.png)
+![Configuration cards for the keyless CISA KEV, FIRST EPSS, and NVD CVE sources, each with its base URL, Test, and API docs](media/series-v1.5.0/captures/pivot/07-vulnerability-sources.png)
 
 ### Model commands
 
@@ -1717,7 +1704,7 @@ PIVOTGLASS_TUI_COLOR_SCHEME=light pivotglass tui
 PIVOTGLASS_TUI_HIGH_CONTRAST=1 pivotglass tui
 ```
 
-![v0.9.9 Code Rain presentation changes the palette while keeping the synthetic case question and uncertainty visible](media/pivotglass-themes-v1.0.0.png)
+![Menu with theme music controls and the character list: Default, Ironclad, Deep Orbit, Rascal, Sleuth, Nightgrid, Code Rain](media/series-v1.5.0/captures/overview/08-menu-theme-music.png)
 
 ## View, reading, and attention
 
@@ -1730,9 +1717,7 @@ The choices persist in this browser and apply to every Pivotglass window.
 | Text | **Compact**, **Standard**, **Large**, **Extra large**. Every label and value scales, including the rendered source in focus mode. Standard renders nothing smaller than 12 px | `+` / `−` |
 | Density | **Comfortable** or **Compact** spacing | |
 
-![v1.3.0 wide view: Sources and Next step beside Activity; a source without a configured key is skipped, not failed](media/pivotglass-cockpit-wide-v1.3.0.png)
-
-![v1.3.0 Menu with View, Tools, and Appearance](media/pivotglass-view-menu-v1.3.0.png)
+![Cockpit on the offline learning case: command field, Sources, Next step with the strongest contradiction, and the indicator table](media/series-v1.5.0/captures/overview/01-cockpit.png)
 
 Every pane (Sources, Next step, Activity, Evidence, Visualize) has the same
 icon controls at the right of its title: maximize (outward corners, `z`), pop

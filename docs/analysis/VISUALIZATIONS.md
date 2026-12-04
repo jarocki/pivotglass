@@ -10,14 +10,13 @@ before making a judgment.
 
 ## Relationship graph: follow an actual connection
 
-![Pivotglass v0.9.9 relationship graph with six synthetic entities and one analyst admission group](../media/pivotglass-group-graph-v1.0.0.png)
+![Relationship graph of a synthetic report case: ten indicators, two dashed property-pivot edges, and a legend by indicator type](../media/series-v1.5.0/captures/visualization/01-relationship-graph.png)
 
-This current screenshot uses synthetic training data: six entities plus one
-recorded analyst admission group, with three stored relationships and two
-manual group edges. The diagram below shows the original offline fixture
-subset of four entities and three stored relationship types. It is conceptual,
-not a reproduction of the complete seven-node screenshot or a claim about real
-infrastructure.
+The screenshot uses a synthetic report case: ten indicators and two dashed
+property-pivot edges, which mark values that share a property, not a stored
+relationship. The diagram below shows the offline learning fixture: four
+entities and three stored relationship types. It is conceptual, not a claim
+about real infrastructure.
 
 ```mermaid
 flowchart LR
@@ -72,8 +71,6 @@ Grouping answers “why did these enter this case together?” It does not answe
 alternatives, and an explicit analytic assessment.
 
 ## Provenance history: reconstruct how the case grew
-
-![Pivotglass v0.9.9 recorded synthetic admission and provenance branches](../media/pivotglass-history-v1.0.0.png)
 
 **Question:** How did this source or indicator enter the workspace, and what
 recorded pivot led here?

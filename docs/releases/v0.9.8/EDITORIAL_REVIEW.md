@@ -43,5 +43,5 @@ See [qualification](QA.md), [release plan](../../plans/V0.9.8_RELEASE_PLAN.md),
 [repository map](../../development/REPOSITORY_MAP.md), and
 [future release gates](../../plans/V0.9.8_TO_1.0_ROADMAP.md).
 
-The [expert-role review receipt](../../reviews/V0.9.8_EXPERT_EDITORIAL_REVIEW.md)
+The expert-role review receipt
 records the analysis-specific sources, corrections, and review limits.

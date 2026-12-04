@@ -65,6 +65,12 @@ npm --prefix web run build
 npm --prefix web audit --audit-level=moderate
 uv build --out-dir "$PIVOTGLASS_BUNDLE"
 
+# The source archive must hold exactly the tracked files (plus PKG-INFO), so
+# nothing kept only on the maintainer's workstation can ship.
+diff <(git ls-files | sort) \
+  <(tar tzf "$PIVOTGLASS_BUNDLE/pivotglass-${PIVOTGLASS_VERSION}.tar.gz" \
+    | sed "s|^pivotglass-${PIVOTGLASS_VERSION}/||" | grep -v '/$' | grep -vx PKG-INFO | sort)
+
 uv run python scripts/generate_release_trust.py \
   --output-dir "$PIVOTGLASS_BUNDLE" \
   --artifact "$PIVOTGLASS_BUNDLE/pivotglass-${PIVOTGLASS_VERSION}-py3-none-any.whl" \

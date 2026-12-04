@@ -3,7 +3,7 @@
 Date: 2026-09-29. The repository owner approved the bounded local,
 single-analyst v1.0.0 scope described in the
 [final assurance review](../v0.9.9/FINAL_ASSURANCE_REVIEW.md) and directed public
-GitHub publication after the [launch checklist](../../marketing/LAUNCH_CHECKLIST.md).
+GitHub publication after the launch checklist.
 This receipt qualifies the source candidate; the public release, signature,
 tag, and downloadable readback require a separate publication receipt.
 

@@ -73,4 +73,4 @@ The rebuilt export was exercised through the same local server used by `legacy-c
 
 The arcade review used five synthetic gamer perspectives, not claimed human
 participants. Findings and remaining real-world test needs are recorded in
-[`reviews/V0.6_ARCADE_SYNTHETIC_PLAYTEST.md`](../../reviews/V0.6_ARCADE_SYNTHETIC_PLAYTEST.md).
+`reviews/V0.6_ARCADE_SYNTHETIC_PLAYTEST.md`.

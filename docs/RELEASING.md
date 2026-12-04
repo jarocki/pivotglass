@@ -56,15 +56,11 @@ version. It also verifies synchronized manifests, operator documentation, and
 changelog state. For a release tag it additionally requires the tag and
 declared version to match exactly.
 
-The tracked `.githooks/pre-push` guard runs the contract before a direct push to
-`main` and before a release tag is published. Enable it once in each clone:
-
-```bash
-git config core.hooksPath .githooks
-```
-
-The repository intentionally does not publish its locally retained workflow
-files. Therefore pull-request review must record a successful explicit check:
+The maintainer's local pre-push guard runs the contract before a direct push to
+`main` and before a release tag is published, and refuses a release tag that is
+not the checked-out commit. The guard, like the workflow files, is kept on the
+maintainer's workstation and is not published. Therefore pull-request review
+must record a successful explicit check:
 
 ```bash
 python scripts/check_release_contract.py --base origin/main

@@ -62,10 +62,9 @@ graph layers
 In the browser, open Evidence relationships. Follow the file's
 `communicates-with` link to the domain, then the domain's `resolves-to` link to
 the address and `hosts` link to the URL. The [visual analysis guide](VISUALIZATIONS.md)
-shows the actual v0.9.9 synthetic graph screenshot and its reading limits.
-That release capture extends the four-entity learning fixture with two explicitly
-admitted candidates and their analyst group; its seven displayed nodes do not
-change the original fixture counts in this exercise.
+shows a current synthetic graph screenshot and its reading limits. That
+capture is a different synthetic case; it does not change the fixture counts in
+this exercise.
 
 Ask: “Which part of this supports common control?” The topology is consistent
 with that hypothesis, but shared infrastructure can produce the same shape.
