@@ -5,20 +5,50 @@
   "status": "published",
   "synthetic": true,
   "network_enrichment": false,
-  "duration": 122.0,
+  "duration": 121.99996885107177,
   "voice": {
     "provider": "Descript",
     "name": "Cedric",
+    "variant": "Narrator \u00b7 Soothing \u00b7 Adult \u00b7 Masculine",
+    "library_id": "fAlqvM1Ha8zyrp8kSYlA",
+    "internal_voice_id": "da68c256-b075-4ebf-87e9-5b70d9d19f9a",
     "emotion_control": "not exposed by stock-voice synthesis",
-    "note": "Paced in the edit without changing pitch; exact per-film tempo was not recorded with the delivered edit."
+    "tempo_multiplier": 0.963115
   },
   "music": {
     "engine": "web/app/flow-music.ts FlowMusicEngine (OfflineAudioContext)",
+    "engine_sha256": "f82abe203cf5a7eaa39928d687a02fe05ab1a3b5fba9c2763832fe6f591bbcf5",
     "theme": "default",
-    "speech_ducking": true,
-    "score_record": "Rendered by scripts/render_video_series.py; the per-film score record (seed, engine hash, phase schedule) was not delivered with the edit."
+    "seed": 1371602926,
+    "schedule": [
+      {
+        "cycle": 0,
+        "phase": "idle",
+        "requested_at": 0.0,
+        "effective_at": 0.12
+      },
+      {
+        "cycle": 1,
+        "phase": "investigating",
+        "requested_at": 38.577,
+        "effective_at": 35.676
+      },
+      {
+        "cycle": 2,
+        "phase": "caution",
+        "requested_at": 86.944,
+        "effective_at": 71.231
+      },
+      {
+        "cycle": 3,
+        "phase": "complete",
+        "requested_at": 105.024,
+        "effective_at": 106.787
+      }
+    ],
+    "speech_ducking": true
   },
-  "method": "Edited actual UI captures and branded title art from synthetic offline cases; narration generated in Descript (Cedric). Score rendered offline by the cockpit adaptive music engine and ducked beneath speech. Chapter starts and captions are from the delivered edit; embedded MP4 chapter markers were rewritten to match them.",
+  "method": "Edited actual UI captures and branded title art from synthetic offline cases; narration generated in Descript with original stock Cedric Narrator voice. Score rendered offline by the cockpit adaptive music engine and ducked beneath speech. Chapter starts, captions, and embedded MP4 chapter markers match the delivered edit.",
   "chapters": [
     {
       "chapter": "Begin with the decision",
@@ -29,7 +59,7 @@
       "music_phase": "idle",
       "target_seconds": 20.4,
       "start": 0.0,
-      "duration": 20.781
+      "duration": 20.285220352709693
     },
     {
       "chapter": "State the requirement",
@@ -39,8 +69,8 @@
       "narration": "Set a Priority Intelligence Requirement: a category and a tier. The category adds the stop conditions that define an answer, and says how well Pivotglass collection can serve it. The verdict is computed from your records. Today it reads: not answered by available collection.",
       "music_phase": "idle",
       "target_seconds": 17.6,
-      "start": 20.781,
-      "duration": 18.439
+      "start": 20.285220352709693,
+      "duration": 18.29168894680283
     },
     {
       "chapter": "Read before you admit",
@@ -51,8 +81,8 @@
       "narration": "Open a source. Focus mode shows the rendered report beside every indicator it mentions. Move with j and k, filter to the values that are new to this workspace, and tag them by role or tactic from the keyboard. A preview stores nothing. Admitting keeps the source hash and the exact span.",
       "music_phase": "investigating",
       "target_seconds": 20.8,
-      "start": 39.22,
-      "duration": 19.754
+      "start": 38.57690929951252,
+      "duration": 19.092216401987294
     },
     {
       "chapter": "Inspect the evidence",
@@ -62,8 +92,8 @@
       "narration": "Open an indicator. The evidence drawer shows its handling marking, the source module, and each typed relationship. A relationship is a record with a source, not proof of ownership.",
       "music_phase": "investigating",
       "target_seconds": 11.6,
-      "start": 58.974,
-      "duration": 12.11
+      "start": 57.669125701499816,
+      "duration": 12.026601184697576
     },
     {
       "chapter": "Pivot with a budget",
@@ -73,8 +103,8 @@
       "narration": "Now pivot two hops with a budget of ten requests. Every module decision is written down. This domain is reserved for documentation, so the policy refused all four keyless lookups before sending anything, and three services were skipped because they have no key.",
       "music_phase": "caution",
       "target_seconds": 17.2,
-      "start": 71.084,
-      "duration": 16.752
+      "start": 69.69572688619739,
+      "duration": 17.248199851523438
     },
     {
       "chapter": "Test the explanations",
@@ -85,8 +115,8 @@
       "narration": "The competing hypotheses matrix sets the same evidence against both explanations, and neither is contradicted. Likelihood and confidence are recorded separately: roughly even chance, with low confidence, because the sources agree on the topology but not on who controls it.",
       "music_phase": "caution",
       "target_seconds": 16.0,
-      "start": 87.836,
-      "duration": 17.234
+      "start": 86.94392673772083,
+      "duration": 18.079876234925223
     },
     {
       "chapter": "A marked handoff",
@@ -97,8 +127,8 @@
       "narration": "The investigation report opens with the requirement and its verdict, then the hypotheses, evidence, gaps and limitations. Issue it as a draft and it gets an ID, a version, a marking and a hash. The next analyst can check the judgment and pick up the work.",
       "music_phase": "complete",
       "target_seconds": 18.4,
-      "start": 105.07,
-      "duration": 16.93
+      "start": 105.02380297264605,
+      "duration": 16.976165878425718
     }
   ]
 }

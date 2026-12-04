@@ -77,7 +77,6 @@ as a target architecture is not a completed production cutover.
 - [Development history](plans/MASTER_PLAN.md), the
   [v0.9.9 completion plan](plans/V0.9.9_COMPLETION_PLAN.md) and
   [completion matrix](releases/v0.9.9/COMPLETION_MATRIX.md).
-- [Marketing materials](marketing/README.md): one-pager and pitches.
 
 Historical screenshots, walkthroughs, quality counts, and plans describe their
 dated checkpoints, not the current interface or evidence that a later release

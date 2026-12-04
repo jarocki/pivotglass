@@ -9,16 +9,46 @@
   "voice": {
     "provider": "Descript",
     "name": "Cedric",
+    "variant": "Narrator \u00b7 Soothing \u00b7 Adult \u00b7 Masculine",
+    "library_id": "fAlqvM1Ha8zyrp8kSYlA",
+    "internal_voice_id": "da68c256-b075-4ebf-87e9-5b70d9d19f9a",
     "emotion_control": "not exposed by stock-voice synthesis",
-    "note": "Paced in the edit without changing pitch; exact per-film tempo was not recorded with the delivered edit."
+    "tempo_multiplier": 0.96875
   },
   "music": {
     "engine": "web/app/flow-music.ts FlowMusicEngine (OfflineAudioContext)",
+    "engine_sha256": "f82abe203cf5a7eaa39928d687a02fe05ab1a3b5fba9c2763832fe6f591bbcf5",
     "theme": "hal9000",
-    "speech_ducking": true,
-    "score_record": "Rendered by scripts/render_video_series.py; the per-film score record (seed, engine hash, phase schedule) was not delivered with the edit."
+    "seed": 1371602926,
+    "schedule": [
+      {
+        "cycle": 0,
+        "phase": "idle",
+        "requested_at": 0.0,
+        "effective_at": 0.12
+      },
+      {
+        "cycle": 1,
+        "phase": "investigating",
+        "requested_at": 29.626,
+        "effective_at": 24.735
+      },
+      {
+        "cycle": 2,
+        "phase": "caution",
+        "requested_at": 59.445,
+        "effective_at": 49.351
+      },
+      {
+        "cycle": 4,
+        "phase": "complete",
+        "requested_at": 90.025,
+        "effective_at": 98.582
+      }
+    ],
+    "speech_ducking": true
   },
-  "method": "Edited actual UI captures and branded title art from synthetic offline cases; narration generated in Descript (Cedric). Score rendered offline by the cockpit adaptive music engine and ducked beneath speech. Chapter starts and captions are from the delivered edit; embedded MP4 chapter markers were rewritten to match them.",
+  "method": "Edited actual UI captures and branded title art from synthetic offline cases; narration generated in Descript with original stock Cedric Narrator voice. Score rendered offline by the cockpit adaptive music engine and ducked beneath speech. Chapter starts, captions, and embedded MP4 chapter markers match the delivered edit.",
   "chapters": [
     {
       "chapter": "Start from a question",
@@ -30,7 +60,7 @@
       "music_phase": "idle",
       "target_seconds": 14.4,
       "start": 0.0,
-      "duration": 14.171
+      "duration": 13.707354838709678
     },
     {
       "chapter": "A graph you can read",
@@ -40,8 +70,8 @@
       "narration": "Solid edges are stored relationships and dotted edges are property pivots. Node size is connection count, so hubs stand out, and labels are placed to avoid one another. Large groups of leaves fold into bundles, so the canvas stays readable.",
       "music_phase": "investigating",
       "target_seconds": 16.0,
-      "start": 14.171,
-      "duration": 16.172
+      "start": 13.707354838709678,
+      "duration": 15.918451612903224
     },
     {
       "chapter": "Coverage is not confidence",
@@ -51,8 +81,8 @@
       "narration": "The coverage matrix shows which of nine dossier dimensions have source-backed evidence for each indicator. An empty circle is a gap to collect against, not a clean result. Coverage is not confidence, and it is not a danger score.",
       "music_phase": "investigating",
       "target_seconds": 15.6,
-      "start": 30.343,
-      "duration": 14.973
+      "start": 29.625806451612902,
+      "duration": 15.238193548387102
     },
     {
       "chapter": "Along the attack path",
@@ -62,8 +92,8 @@
       "narration": "Attack path lanes lay tagged indicators across the fourteen ATT&CK tactics, from reconnaissance to impact. A placement comes from a tactic tag, a technique tag, or, marked as inferred, a role tag. Empty lanes stay visible.",
       "music_phase": "investigating",
       "target_seconds": 14.4,
-      "start": 45.316,
-      "duration": 15.157
+      "start": 44.864000000000004,
+      "duration": 14.58064516129032
     },
     {
       "chapter": "Challenge the leading idea",
@@ -73,8 +103,8 @@
       "narration": "The competing hypotheses matrix lines up the evidence against three explanations: a common operator, unrelated tenants of one reseller, and a staged false flag. Look hardest at the evidence that contradicts, not the evidence that agrees.",
       "music_phase": "caution",
       "target_seconds": 14.4,
-      "start": 60.473,
-      "duration": 15.988
+      "start": 59.444645161290325,
+      "duration": 15.759483870967742
     },
     {
       "chapter": "Likelihood and confidence",
@@ -85,8 +115,8 @@
       "narration": "Likelihood and confidence stay on separate scales. One judgment here is roughly even chance with low confidence, because the evidence comes from one source. Open the exact data and caveats to see every value behind the chart.",
       "music_phase": "caution",
       "target_seconds": 14.8,
-      "start": 76.461,
-      "duration": 14.859
+      "start": 75.20412903225807,
+      "duration": 14.821161290322578
     },
     {
       "chapter": "From view to report",
@@ -96,8 +126,8 @@
       "narration": "When the picture holds up, a report draws its own figures from the same records: here, the kill chain colored by control status, with the phases that have nothing recorded left dashed.",
       "music_phase": "complete",
       "target_seconds": 12.8,
-      "start": 91.32,
-      "duration": 11.08
+      "start": 90.02529032258064,
+      "duration": 12.37470967741936
     }
   ]
 }

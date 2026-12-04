@@ -6,6 +6,11 @@ checkpoint; it is not current qualification evidence. Use the
 [current Quick Start](../QUICKSTART.md) for executable installation commands and
 [GitHub Releases](https://github.com/jarocki/pivotglass/releases) for public status.
 
+## v1.5.1 — new-user README, re-narrated films, current-product repository
+
+- [Qualification receipt](v1.5.1/RELEASE_QA.md): fresh-clone gate, film and
+  README checks, and publication steps.
+
 ## v1.5.0 — requirements, reports, and pivot runs
 
 - [Qualification receipt](v1.5.0/RELEASE_QA.md): full gate results, media
@@ -39,7 +44,7 @@ checkpoint; it is not current qualification evidence. Use the
 - [Completion plan](../plans/V0.9.9_COMPLETION_PLAN.md): owner correction, ordered
   acceptance gates, and the difference between repository copy and external publication.
 - [Current documentation paths](../README.md): user, analysis, marketing, and operations guides.
-- [Current demo transcript](../media/pivotglass-guided-demo-transcript-v1.0.0.md):
+- [Current demo transcript](https://github.com/jarocki/pivotglass/blob/v1.5.0/docs/media/pivotglass-guided-demo-transcript-v1.0.0.md):
   actual synthetic workflow, narration, chapter times, and recording-method disclosure.
 - [Release trust](../RELEASE_TRUST.md): immutable build, media checks, owner signature,
   public download, and version/commit reconciliation.

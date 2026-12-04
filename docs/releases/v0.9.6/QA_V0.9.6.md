@@ -42,7 +42,7 @@ interface:
 
 Responsive replay passed at 320, 1024, and 1440 CSS pixels without horizontal
 document overflow. The machine-readable receipt is
-[`media/pivotglass-web-qa-v0.9.6.json`](../../media/pivotglass-web-qa-v0.9.6.json).
+[`media/pivotglass-web-qa-v0.9.6.json`](https://github.com/jarocki/pivotglass/blob/v1.5.0/docs/media/pivotglass-web-qa-v0.9.6.json).
 
 ## Truth and safety boundaries
 

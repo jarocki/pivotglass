@@ -5,20 +5,50 @@
   "status": "published",
   "synthetic": true,
   "network_enrichment": false,
-  "duration": 117.2,
+  "duration": 117.20005714898025,
   "voice": {
     "provider": "Descript",
     "name": "Cedric",
+    "variant": "Narrator \u00b7 Soothing \u00b7 Adult \u00b7 Masculine",
+    "library_id": "fAlqvM1Ha8zyrp8kSYlA",
+    "internal_voice_id": "da68c256-b075-4ebf-87e9-5b70d9d19f9a",
     "emotion_control": "not exposed by stock-voice synthesis",
-    "note": "Paced in the edit without changing pitch; exact per-film tempo was not recorded with the delivered edit."
+    "tempo_multiplier": 0.895904
   },
   "music": {
     "engine": "web/app/flow-music.ts FlowMusicEngine (OfflineAudioContext)",
+    "engine_sha256": "f82abe203cf5a7eaa39928d687a02fe05ab1a3b5fba9c2763832fe6f591bbcf5",
     "theme": "the_matrix",
-    "speech_ducking": true,
-    "score_record": "Rendered by scripts/render_video_series.py; the per-film score record (seed, engine hash, phase schedule) was not delivered with the edit."
+    "seed": 1371602926,
+    "schedule": [
+      {
+        "cycle": 0,
+        "phase": "idle",
+        "requested_at": 0.0,
+        "effective_at": 0.12
+      },
+      {
+        "cycle": 1,
+        "phase": "caution",
+        "requested_at": 34.993,
+        "effective_at": 28.777
+      },
+      {
+        "cycle": 2,
+        "phase": "investigating",
+        "requested_at": 70.125,
+        "effective_at": 57.433
+      },
+      {
+        "cycle": 4,
+        "phase": "complete",
+        "requested_at": 104.475,
+        "effective_at": 114.747
+      }
+    ],
+    "speech_ducking": true
   },
-  "method": "Edited actual UI captures and branded title art from synthetic offline cases; narration generated in Descript (Cedric). Score rendered offline by the cockpit adaptive music engine and ducked beneath speech. Chapter starts and captions are from the delivered edit; embedded MP4 chapter markers were rewritten to match them.",
+  "method": "Edited actual UI captures and branded title art from synthetic offline cases; narration generated in Descript with original stock Cedric Narrator voice. Score rendered offline by the cockpit adaptive music engine and ducked beneath speech. Chapter starts, captions, and embedded MP4 chapter markers match the delivered edit.",
   "chapters": [
     {
       "chapter": "One thread",
@@ -30,7 +60,7 @@
       "music_phase": "idle",
       "target_seconds": 18.8,
       "start": 0.0,
-      "duration": 17.261
+      "duration": 17.844545844197594
     },
     {
       "chapter": "Name the depth and the budget",
@@ -40,8 +70,8 @@
       "narration": "Type pivot, the indicator, a depth of up to three hops, and a request budget. Pivotglass works breadth first through the modules that accept each indicator type. Every request is checked by the pivot policy and counted against your budget.",
       "music_phase": "investigating",
       "target_seconds": 16.0,
-      "start": 17.261,
-      "duration": 15.802
+      "start": 17.844545844197594,
+      "duration": 17.14804264742651
     },
     {
       "chapter": "Every decision has a reason",
@@ -51,8 +81,8 @@
       "narration": "The run reports what it did and what it did not do. Reserved documentation domains are refused before any request leaves the machine. Services without a key are skipped as not configured. While a run is live, you can stop it, skip a branch, focus on one, or add a seed.",
       "music_phase": "caution",
       "target_seconds": 20.4,
-      "start": 33.063,
-      "duration": 19.5
+      "start": 34.992588491624105,
+      "duration": 18.89153302139514
     },
     {
       "chapter": "Relationships, not guesses",
@@ -62,8 +92,8 @@
       "narration": "Results land as evidence with provenance, and the graph draws only stored or explicitly labeled connections. Node size is connection count and color is indicator type. Where a node sits on the canvas is layout, not a finding.",
       "music_phase": "investigating",
       "target_seconds": 15.2,
-      "start": 52.563,
-      "duration": 16.4
+      "start": 53.884121513019245,
+      "duration": 16.240579347787268
     },
     {
       "chapter": "Big neighborhoods, bundled",
@@ -74,8 +104,8 @@
       "narration": "Real pivots pull in crowds. When five or more nodes of one type connect only to the same hub, the graph draws them as one bundle: here, twenty eight addresses behind one domain. Click to expand it. The counts and the inventory stay exact.",
       "music_phase": "investigating",
       "target_seconds": 17.6,
-      "start": 68.963,
-      "duration": 17.705
+      "start": 70.12470086080651,
+      "duration": 17.049817837625454
     },
     {
       "chapter": "Vulnerabilities pivot too",
@@ -85,8 +115,8 @@
       "narration": "A CVE is now an indicator type, with three keyless sources: the CISA Known Exploited Vulnerabilities catalog, FIRST EPSS scores, and the NVD record. A CVE missing from the catalog is recorded as checked and not listed, never as not exploited.",
       "music_phase": "investigating",
       "target_seconds": 16.4,
-      "start": 86.668,
-      "duration": 19.217
+      "start": 87.17451869843197,
+      "duration": 17.30096081723042
     },
     {
       "chapter": "Turn a pivot into a test",
@@ -97,8 +127,8 @@
       "narration": "A pivot is useful when it sharpens the question. Back in the case, two hypotheses still fit the same topology. The next collection should be the one that can tell them apart.",
       "music_phase": "complete",
       "target_seconds": 12.8,
-      "start": 105.885,
-      "duration": 11.315
+      "start": 104.47547951566239,
+      "duration": 12.724577633317864
     }
   ]
 }

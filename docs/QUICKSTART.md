@@ -13,7 +13,7 @@ into the Pivotglass command field at the top of the cockpit.
 You need Python 3.12 or newer, Git, and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone --branch v1.5.0 --depth 1 https://github.com/jarocki/pivotglass.git
+git clone --branch v1.5.1 --depth 1 https://github.com/jarocki/pivotglass.git
 cd pivotglass
 uv sync --extra agent --frozen
 uv run pivotglass --version
@@ -22,7 +22,7 @@ uv run pivotglass --version
 You should see:
 
 ```text
-pivotglass 1.5.0
+pivotglass 1.5.1
 ```
 
 The tagged source with its committed lockfile is the supported, reproducible
@@ -181,7 +181,7 @@ From a clean checkout:
 
 ```bash
 git fetch --tags origin
-git checkout v1.5.0
+git checkout v1.5.1
 uv sync --extra agent --frozen
 uv run pivotglass --version
 ```
