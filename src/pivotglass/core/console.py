@@ -1567,6 +1567,7 @@ class PivotglassConsole(cmd2.Cmd):
         command (reports/commands.py), identical in the web cockpit and chat.
         """
         from pivotglass.reports.commands import execute_report_command
+        from pivotglass.reports.render import markdown_for_terminal
 
         tokens = args.strip().split()
         sub = tokens[0].lower() if tokens else "generate"
@@ -1574,7 +1575,7 @@ class PivotglassConsole(cmd2.Cmd):
             if sub in {"generate", "show"}:
                 result = execute_report_command(" ".join(tokens[1:]), self.workspace_mgr)
                 if sub == "show":
-                    self.poutput(result["text"])
+                    self.poutput(markdown_for_terminal(result["text"]))
                 else:
                     self._report_save(result, tokens[1] if len(tokens) > 1 else None)
                 return
@@ -1583,7 +1584,8 @@ class PivotglassConsole(cmd2.Cmd):
             self.poutput(str(exc))
             return
         if "text" in result:
-            self.poutput(result["text"])
+            text = result["text"]
+            self.poutput(markdown_for_terminal(text) if result.get("format") == "markdown" else text)
         else:
             self.poutput(result["title"])
             self.poutput(json.dumps(result["data"], indent=2, default=str))

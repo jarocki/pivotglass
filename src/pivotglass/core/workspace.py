@@ -400,6 +400,7 @@ class WorkspaceManager:
             self._engine.dispose()
         self._engine = candidate_engine
         self._active = name
+        self._remember_last_used(name)
         # Start session timer on first switch (DEC-WORKSPACE-PIVOTS-001)
         if self._session_started_at == 0.0:
             self._session_started_at = time.time()
@@ -1651,14 +1652,56 @@ class WorkspaceManager:
             for name, model in _WORKSPACE_DATA_MODELS
         }
 
-    def _ensure_active(self) -> None:
-        """Auto-create and switch to 'default' if no active workspace."""
-        if self._active is None:
-            default_path = self._db_path("default")
+    # @decision DEC-WORKSPACE-LAST-USED-001
+    # @title The last switched-to workspace is reopened on the next start (#63)
+    # @status accepted
+    # @rationale Restarting Pivotglass silently dropped analysts back into
+    #            'default'. switch() is the one place a workspace becomes active,
+    #            so it records the name in <workspace_dir>/.last-workspace, and
+    #            open_last_used() (cockpit start, and _ensure_active for every
+    #            other front end) reopens it. A missing or unopenable workspace
+    #            falls back to 'default' and returns a notice instead of failing.
+    _LAST_USED_FILE = ".last-workspace"
+
+    def _remember_last_used(self, name: str) -> None:
+        marker = self._workspace_dir / self._LAST_USED_FILE
+        try:
             self._workspace_dir.mkdir(parents=True, exist_ok=True)
-            if not default_path.exists():
-                self.create("default")
-            self.switch("default")
+            temporary = marker.with_suffix(".tmp")
+            temporary.write_text(name + "\n", encoding="utf-8")
+            temporary.replace(marker)  # atomic: a concurrent reader never sees a partial name
+        except OSError:
+            pass  # remembering is a convenience; never block the switch itself
+
+    def open_last_used(self) -> str | None:
+        """Switch to the workspace used last, or to 'default'.
+
+        Returns a notice when the remembered workspace could not be reopened,
+        otherwise None.
+        """
+        marker = self._workspace_dir / self._LAST_USED_FILE
+        try:
+            remembered = marker.read_text(encoding="utf-8").strip()
+        except OSError:
+            remembered = ""
+        notice = None
+        if remembered and remembered != "default":
+            try:
+                self.switch(remembered)
+                return None
+            except Exception as exc:  # noqa: BLE001 - any failure falls back to default
+                reason = "it no longer exists" if str(exc).endswith("does not exist") else str(exc)
+                notice = f"Last workspace '{remembered}' could not be reopened ({reason}); opened 'default'."
+        self._workspace_dir.mkdir(parents=True, exist_ok=True)
+        if not self._db_path("default").exists():
+            self.create("default")
+        self.switch("default")
+        return notice
+
+    def _ensure_active(self) -> None:
+        """Reopen the last-used workspace (or 'default') if none is active."""
+        if self._active is None:
+            self.open_last_used()
 
     def _store_sco(self, session: Session, obj, provenance: dict | None = None) -> None:
         """Insert a STIX SCO into stix_objects, ignoring duplicate IDs.

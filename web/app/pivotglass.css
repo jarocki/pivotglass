@@ -1,4 +1,4 @@
-:root{color-scheme:dark;background:#020508;font-family:var(--font-ui)}
+:root{color-scheme:dark;--page-bg:#020508;background:var(--page-bg);font-family:var(--font-ui)}
 /* Type scale (#27, DEC-VIEW-PREFERENCES-001). Every interface size is a rem
    token, so the analyst's text-size choice (html[data-text]) scales the whole
    cockpit. At the standard step the smallest token renders at 12px. */
@@ -7,10 +7,11 @@ html{font-size:87.5%}
 html[data-text="compact"]{font-size:81.25%}
 html[data-text="large"]{font-size:100%}
 html[data-text="xlarge"]{font-size:112.5%}
-:root[data-display="day"]{color-scheme:light;background:#e9f0f2}
+:root[data-display="day"]{color-scheme:light;--page-bg:#e9f0f2}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;background:#020508}
+/* One page background for html and body, so the gaps between panes follow the appearance (#64). */
+body{margin:0;min-height:100vh;background:var(--page-bg)}
 button,input,textarea,select{font:inherit}
 :where(button,input,textarea,select,a,[tabindex]):focus-visible{outline:3px solid var(--focus-ring,#ffd166);outline-offset:3px}
 button{transition:border-color .12s,background .12s,color .12s,transform .12s}
@@ -1443,7 +1444,8 @@ main.display-day .masthead .pane-switcher button[aria-current="page"]{border-bot
 .relationship-nodes .node-label{fill:var(--ink);font-size:var(--fs-xs);font-weight:600;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
 .relationship-nodes>g.hovered .node-label,.relationship-nodes>g.selected .node-label{fill:var(--heading);font-weight:750}
 /* Indicator-type hues: the one authority for the graph, swatches, and charts (#37). */
-:root{--type-ipv4-addr:#4f9fd9;--type-ipv6-addr:#4f9fd9;--type-domain-name:#3fbf9f;--type-url:#9a86e0;--type-email-addr:#d68ab8;--type-file:#d9a24f;--type-vulnerability:#d9654f}
+/* Each type has its own hue (#67: IPv4 and IPv6 shared one); charts also give each series its own marker shape. */
+:root{--type-ipv4-addr:#4f9fd9;--type-ipv6-addr:#7fb24a;--type-domain-name:#3fbf9f;--type-url:#9a86e0;--type-email-addr:#d68ab8;--type-file:#d9a24f;--type-vulnerability:#d9654f;--type-hostname:#2f8f7a;--type-autonomous-system:#b5a33a;--type-x509-certificate:#a9795a}
 .type-ipv4-addr circle,.swatch.type-ipv4-addr{fill:var(--type-ipv4-addr);background:var(--type-ipv4-addr)}
 .type-ipv6-addr circle,.swatch.type-ipv6-addr{fill:var(--type-ipv6-addr);background:var(--type-ipv6-addr)}
 .type-domain-name circle,.swatch.type-domain-name{fill:var(--type-domain-name);background:var(--type-domain-name)}
@@ -1451,6 +1453,9 @@ main.display-day .masthead .pane-switcher button[aria-current="page"]{border-bot
 .type-email-addr circle,.swatch.type-email-addr{fill:var(--type-email-addr);background:var(--type-email-addr)}
 .type-file circle,.swatch.type-file{fill:var(--type-file);background:var(--type-file)}
 .type-vulnerability circle,.swatch.type-vulnerability{fill:var(--type-vulnerability);background:var(--type-vulnerability)}
+.type-hostname circle,.swatch.type-hostname{fill:var(--type-hostname);background:var(--type-hostname)}
+.type-autonomous-system circle,.swatch.type-autonomous-system{fill:var(--type-autonomous-system);background:var(--type-autonomous-system)}
+.type-x509-certificate circle,.swatch.type-x509-certificate{fill:var(--type-x509-certificate);background:var(--type-x509-certificate)}
 .type-analyst-group circle,.swatch.type-analyst-group{fill:color-mix(in srgb,var(--dim) 30%,var(--surface));background:color-mix(in srgb,var(--dim) 30%,var(--surface))}
 .type-analyst-group circle{stroke-dasharray:3 3;stroke:var(--dim)}
 .relationship-nodes>g.neighbor circle{stroke:var(--heading);stroke-width:1.6}
@@ -1666,7 +1671,9 @@ article.model-proposal>span{color:var(--inference, var(--accent))}
 .report-rendered p,.report-rendered ul,.report-rendered ol{margin:.35em 0}
 .report-rendered ul,.report-rendered ol{padding-left:1.4em}
 .report-rendered table{border-collapse:collapse;width:100%;margin:.5em 0;font-size:.92em;display:block;overflow-x:auto}
-.report-rendered th,.report-rendered td{border:1px solid color-mix(in srgb,var(--line) 35%,transparent);padding:4px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+/* Cells wrap at spaces and break a word only when it cannot fit (#65); `anywhere` let table layout
+   shrink columns to one character and split ordinary words. Code (hashes, defanged URLs) may break anywhere. */
+.report-rendered th,.report-rendered td{border:1px solid color-mix(in srgb,var(--line) 35%,transparent);padding:4px 7px;text-align:left;vertical-align:top;overflow-wrap:break-word}
 .report-rendered th{background:var(--control)}
 .report-rendered code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;overflow-wrap:anywhere}
 .report-rendered pre{white-space:pre-wrap;padding:8px;border-radius:6px;background:var(--control)}
@@ -1690,3 +1697,4 @@ article.model-proposal>span{color:var(--inference, var(--accent))}
 /* A report command that fails while the dialog is open (e.g. a format with nothing to export) says so here, not behind the dialog. */
 .report-error{margin:8px 0;padding:8px 12px;border:1px solid var(--warn,#d9a441);border-radius:6px;color:var(--ink);background:color-mix(in srgb,var(--warn,#d9a441) 14%,transparent)}
 @media print{.report-error{display:none}}
+.report-acknowledge{display:flex;gap:6px;align-items:center;font-size:var(--fs-xs);color:var(--dim)}

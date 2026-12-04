@@ -37,7 +37,8 @@ uv run pivotglass
 ```
 
 The cockpit opens in your browser. If it does not, visit
-`http://127.0.0.1:8765`. It listens only on this computer.
+`http://127.0.0.1:8765`. It listens only on this computer. The terminal also
+names the open workspace: the one you used last, or `default` the first time.
 
 You should see the command field across the top, **Investigate**,
 **Evidence**, and **Visualize** beside it, and the **Sources**, **Next step**,

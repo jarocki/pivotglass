@@ -449,13 +449,15 @@ def dispatch_repl_verb(
         if _workspace_mgr is None:
             return "Workspace unavailable."
         from pivotglass.reports.commands import execute_report_command
+        from pivotglass.reports.render import markdown_for_terminal
 
         try:
             result = execute_report_command(verb.args, _workspace_mgr)
         except ValueError as exc:
             return str(exc)
         if "text" in result:
-            return str(result["text"])
+            text = str(result["text"])
+            return markdown_for_terminal(text) if result.get("format") == "markdown" else text
         return f"{result['title']}\n" + json.dumps(result["data"], indent=2, default=str)
 
     if name in {"search", "graph", "dossier", "gaps", "hint", "challenges"}:

@@ -32,11 +32,14 @@ export function ReportPicker({ types, meta, busy, onCommand }: {
   const [tlp, setTlp] = useState(shown.tlp && TLP.includes(shown.tlp) ? shown.tlp : chosen?.default_marking.tlp ?? "AMBER");
   const [pap, setPap] = useState(shown.pap && PAP.includes(shown.pap) ? shown.pap : chosen?.default_marking.pap ?? "AMBER");
   const [summary, setSummary] = useState("");
+  // FINAL of an Incomplete report needs an explicit acknowledgement, recorded in the revision (#62).
+  const [acknowledged, setAcknowledged] = useState(false);
   const [actor, setActor] = useState(meta.subject?.replace(/^actor:/, "") ?? "");
   if (!chosen) return null;
   const subject = chosen.actor_scoped && actor.trim() ? ` actor:${actor.trim().replace(/^actor:/, "").replace(/\s+/g, "-")}` : "";
   const marking = `tlp:${tlp} pap:${pap}${subject}`;
   const formats = chosen.formats.includes(format) ? format : "markdown";
+  const shownIncomplete = !meta.complete && meta.type_id === chosen.id;
 
   function pick(id: string) {
     const next = types.find((item) => item.id === id);
@@ -46,8 +49,10 @@ export function ReportPicker({ types, meta, busy, onCommand }: {
 
   function issue(status: "draft" | "final") {
     const note = summary.trim().replaceAll("|", "/");
-    onCommand(`report issue ${chosen.id} ${status} ${marking}${note ? ` | ${note}` : ""}`);
+    const acknowledgement = status === "final" && shownIncomplete && acknowledged ? " incomplete-ok" : "";
+    onCommand(`report issue ${chosen.id} ${status}${acknowledgement} ${marking}${note ? ` | ${note}` : ""}`);
     setSummary("");
+    setAcknowledged(false);
   }
 
   return (
@@ -83,9 +88,13 @@ export function ReportPicker({ types, meta, busy, onCommand }: {
         <button type="button" disabled={busy} onClick={() => onCommand(`report ${chosen.id} ${formats} ${marking}`)}>Preview</button>
         <input value={summary} disabled={busy} maxLength={200} onChange={(event) => setSummary(event.target.value)} placeholder="What changed (for the revision history)" aria-label="Change summary"/>
         <button type="button" disabled={busy} onClick={() => issue("draft")}>Issue draft</button>
-        <button type="button" disabled={busy} onClick={() => issue("final")}>Issue final</button>
+        <button type="button" disabled={busy || (shownIncomplete && !acknowledged)} title={shownIncomplete && !acknowledged ? "This report is Incomplete; tick the acknowledgement to issue it as final" : undefined} onClick={() => issue("final")}>Issue final</button>
         <button type="button" disabled={busy} onClick={() => onCommand("report history")}>Issued reports</button>
       </div>
+      {shownIncomplete && <label className="report-acknowledge">
+        <input type="checkbox" checked={acknowledged} disabled={busy} onChange={(event) => setAcknowledged(event.target.checked)}/>
+        Issue final although incomplete; the missing sections are recorded in the revision history
+      </label>}
     </section>
   );
 }

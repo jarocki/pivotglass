@@ -323,10 +323,8 @@ class WebCockpitService:
         # Investigation feed id -> the pivot run streaming into it (cancel = pivot stop).
         self._pivot_feeds: dict[str, PivotRun] = {}
         self._runner: Any | None = None
-        workspaces = self.ctx.workspace_mgr.list_workspaces()
-        if "default" not in workspaces:
-            self.ctx.workspace_mgr.create("default")
-        self.ctx.workspace_mgr.switch("default")
+        # Reopen the workspace used last (#63); a notice says when that fell back to default.
+        self.startup_notice = self.ctx.workspace_mgr.open_last_used()
         self._tool_schemas = {
             item["function"]["name"]: item["function"] for item in create_tools(self.ctx)
         }
@@ -2771,6 +2769,9 @@ def run_web(*, host: str = "127.0.0.1", port: int = 8765, open_browser: bool = T
     )
     url = f"http://{host}:{server.server_port}"
     print(f"Pivotglass cockpit: {url}")
+    print(f"Workspace: {service.ctx.workspace_mgr.active}")
+    if service.startup_notice:
+        print(service.startup_notice)
     if open_browser:
         threading.Timer(0.35, lambda: webbrowser.open(url)).start()
     try:
