@@ -92,7 +92,20 @@ with a notice), and #66 (console and REPL; Markdown file and JSON unchanged).
 
 Run on 2026-12-04 on a fresh clone of the candidate:
 
-PENDING_GATE_TABLE
+| Check | Result |
+| --- | --- |
+| Full Python suite | 4,717 passed, 2 skipped |
+| `ruff check src tests scripts` | Passed |
+| Documentation links (tracked files only) | 134 files, 0 broken links or anchors |
+| Release contract against `origin/main` | Satisfied for v2.0.0 |
+| `uv lock --check` | Passed (`exclude-newer` 2026-11-20) |
+| `npm ci`, lint, web tests, build | Passed; 92 of 92 web tests |
+| `npm audit --audit-level=moderate` | 0 vulnerabilities |
+| `npm audit signatures` | 155 verified registry signatures; 71 verified attestations |
+| `scripts/check_report_figures.py` | 17 figures unchanged; 6 hostile inputs stripped |
+| Rebuilt `web/out` against the committed one | 28 of 28 files identical apart from Next.js's random build ID |
+| Source archive equals `git ls-files` | Identical (48 MB) |
+| Wheel | `pivotglass 2.0.0`; carries DOMPurify 3.5.0 and the figure config |
 
 ## Known limitations
 
