@@ -113,9 +113,22 @@ None carried from v1.5.0: #62–#67 are fixed in this release.
 
 ## Publication
 
-Not yet published. Required, in order: merge into `main`; tag `v2.0.0` at the
-merge commit; build the wheel and source archive from a clean clone of that
-commit and confirm the archive equals `git ls-files`; generate the SBOM,
-license inventory and checksums; owner signs `SHA256SUMS` with
-`4CB08BD1D0B3281613DD15DB1DCCDF47FEEDEEEF`; publish the GitHub Release with
-all six files; download and verify the public assets.
+Published 2026-12-04 and read back:
+
+| Check | Result |
+| --- | --- |
+| Public `main` | `f9d3a2be2b5f18d98cee3ef34cb70bd63b976d5a` (merge of #71) |
+| Tag `v2.0.0` | Annotated, points to the same commit; pushed through the pre-push guard ("release contract satisfied for v2.0.0") |
+| Release build | Fresh clone of the public tag: 4,717 passed, 2 skipped; ruff clean; web 92 of 92; `npm audit` 0; figure check passed; source archive equals `git ls-files` |
+| [GitHub Release](https://github.com/jarocki/pivotglass/releases/tag/v2.0.0) | Published (not draft or prerelease), marked latest, 6 assets: wheel, source archive, SBOM, license inventory, `SHA256SUMS`, `SHA256SUMS.asc` |
+| Signature | Owner signed `SHA256SUMS` with `4CB08BD1D0B3281613DD15DB1DCCDF47FEEDEEEF`; good signature from the downloaded assets in a keyring holding only `docs/releases/RELEASE_SIGNING_KEY.asc` |
+| Downloaded assets | All 4 checksums OK; all 6 files byte-identical to the signed bundle; the downloaded wheel reports `pivotglass 2.0.0` |
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `pivotglass-2.0.0-py3-none-any.whl` | `366abec9a7f6baaf4e545580de47ec745b4a70ff06318471fc77f9bb49d6b1df` |
+| `pivotglass-2.0.0.tar.gz` | `ab8b1b543f81d5b233bcc59bec9be6eeff2861e71259c5936675646a57020bfe` |
+| `pivotglass.cdx.json` | `c4e2fecef4a5d54ea8183a81d8ae25384314d845e63b7e877585a766cdb688d9` |
+| `THIRD_PARTY_LICENSES.csv` | `9b5817e5a5290be82e10ba2373490a2096187bb59a4ef15d8fd3114f84566505` |
+
+Public `main`, the tag, the release, and the downloaded artifacts agree.
