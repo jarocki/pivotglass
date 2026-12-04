@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-04
+
+Pivotglass 2.0 brings together everything since 1.5.0: a new-user README with screenshots, re-narrated films, a public repository that holds only the current product, a security fix with a second line of defence for report figures, fixes for every known issue carried from 1.5.0 (#62–#67), and current dependencies. 1.5.1 was tagged but never published as a GitHub Release; its changes, listed under 1.5.1 below, are part of 2.0.0.
+
+### Changed (breaking)
+
+- Issuing an Incomplete report as FINAL is refused unless the analyst confirms it: add `incomplete-ok` (`report issue <type> final incomplete-ok | <reason>`), or tick the acknowledgement in the cockpit's report dialog. The revision history records which sections had no content and that the analyst acknowledged it. Scripts that issued FINAL regardless must add the word (#62).
+
+### Fixed
+
+- Pivotglass reopens the workspace you used last when it starts again. If that workspace was deleted, it opens `default` and says so in the terminal (#63).
+- Day mode lightens the whole page, including the gaps between panes (#64).
+- Printed report tables wrap ordinary words at spaces instead of splitting them; hashes and other code may still break anywhere (#65).
+- The classic console and REPL show report citations and provenance as plain text instead of raw `<sub>` tags; the Markdown file is unchanged (#66).
+- PCA view series are told apart by marker shape as well as hue; IPv6 has its own colour (it shared IPv4's), and hostnames, autonomous systems and X.509 certificates have colours of their own (#67).
+
+### Security
+
+- DOMPurify is upgraded to 3.5.0, fixing GHSA-hrxw-jjj6-2g2j (#69). The advisory needs `SAFE_FOR_TEMPLATES`, which Pivotglass never enabled, so it was not reachable. The release was 12 days old, two short of the two-week dependency rule; the owner chose to ship the fix now, after its registry signature, lockfile integrity, and source diff were checked ([web supply chain](docs/WEB_SUPPLY_CHAIN.md#v200-dependency-update)).
+- Report figures are sanitized a second time, with the cockpit's own pinned DOMPurify, before they enter the page. Mermaid's bundle carries its own DOMPurify (3.4.17), which a dependency pin cannot upgrade. The new `scripts/check_report_figures.py` proves in a browser that every example figure passes through unchanged and that scripts, event handlers, `javascript:` links, and form controls are stripped.
+
+### Dependencies
+
+- Compatible upgrades published at least two weeks earlier (on or before 2026-11-20): Next.js 16.4.6, React 19.3.1, pdf.js 6.5.438, Chart.js 4.6.1, and the Python lock within each package's major version (SQLAlchemy 2.1, pydantic 2.14, openai 2.54, litellm 1.108/1.110, among others). No major version changes; flint-chart stays at 0.4.0 because 0.5 is a breaking 0.x release.
+
 ## [1.5.1] - 2026-12-03
 
 A clearer first impression: a new-user README with screenshots, re-narrated films, and a public repository that holds only the current product.

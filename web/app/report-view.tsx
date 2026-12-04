@@ -17,10 +17,21 @@
  * annotates with circular fiber references in this app; in the cockpit's
  * document every heatmap failed with "Converting circular structure to JSON".
  * The frame also keeps Mermaid's global state and stylesheet out of the page.
+ *
+ * Mermaid's SVG is sanitised a second time with the cockpit's own DOMPurify
+ * (`figure-sanitize.json`) before it enters this document. Mermaid's
+ * distribution bundles its own DOMPurify, which the pinned `dompurify`
+ * dependency cannot upgrade; the cockpit's pinned copy is the last check
+ * (GHSA-hrxw-jjj6-2g2j). The config admits exactly what
+ * Mermaid's figures need -- SVG, HTML labels in foreignObject, and `role` --
+ * and `scripts/check_report_figures.py` proves every example figure passes
+ * through unchanged while scripts and handlers are removed.
  */
 
 import DOMPurify from "dompurify";
 import { useEffect, useId, useMemo, useRef } from "react";
+
+import FIGURE_SANITIZE from "./figure-sanitize.json";
 
 type MermaidApi = {
   initialize: (config: Record<string, unknown>) => void;
@@ -102,7 +113,8 @@ export function ReportView({ html }: { html: string }) {
           if (cancelled) return;
           const figure = document.createElement("figure");
           figure.className = "report-figure";
-          figure.innerHTML = svg; // produced by Mermaid at securityLevel "strict" (DOMPurify-sanitised SVG)
+          // Mermaid sanitises at securityLevel "strict"; the cockpit's pinned DOMPurify checks again.
+          figure.innerHTML = DOMPurify.sanitize(svg, FIGURE_SANITIZE);
           pre.replaceWith(figure);
         } catch (reason) {
           if (!cancelled) fail(pre, reason);

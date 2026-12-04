@@ -14,6 +14,39 @@ available publisher provenance:
    It loads no CDN scripts, fonts, telemetry, or remote UI code.
 7. The Python lockfile retains hashes for the analysis engine dependencies.
 
+## v2.0.0 dependency update
+
+On 2026-12-03 `npm audit` reported a high advisory in DOMPurify before 3.5.0
+(GHSA-hrxw-jjj6-2g2j), affecting `dompurify` and Mermaid through it. The
+bypass needs `SAFE_FOR_TEMPLATES`, which neither the cockpit nor Mermaid
+enables, so it was not reachable. The release still pins DOMPurify 3.5.0
+(2026-11-22). That is 12 days old on 2026-12-04, two days short of the
+two-week rule: the owner chose to ship the fix with the announced release
+rather than wait. To offset the younger package:
+
+- `npm audit signatures` verifies its registry signature, and the lockfile's
+  SHA-512 integrity matches the registry.
+- The 3.4.18 → 3.5.0 diff was read. It changes the sanitizer and a build
+  devDependency only; it adds no install scripts, network calls, or dynamic
+  code evaluation.
+
+Mermaid's distribution compiles in its own DOMPurify (3.4.17 in both 12.3.0
+and the newest 12.4.1), which the pinned dependency cannot reach. The cockpit
+therefore sanitizes Mermaid's SVG again with its own pinned DOMPurify before
+the figure enters the page (`web/app/figure-sanitize.json`).
+`scripts/check_report_figures.py` proves in a browser that all 17 example
+figures pass through unchanged and that hostile SVG is stripped. `npm audit`
+reports 0 vulnerabilities.
+
+The same release takes every compatible upgrade published on or before
+2026-11-20, within each package's major version: Next.js 16.4.6, React and
+React DOM 19.3.1, pdf.js 6.5.438, Chart.js 4.6.1, and the overrides nanoid
+3.3.20, PostCSS 8.5.33 and source-map-js 1.2.4. Every changed lockfile entry
+was checked against that date. flint-chart 0.5 is a breaking 0.x release and
+stays at 0.4.0. `npm audit signatures` verifies 155 registry signatures and 71
+attestations. The Python lock moved the same way, with `[tool.uv]
+exclude-newer` advanced to 2026-11-20.
+
 ## v1.3.0 dependency update
 
 Indicator focus mode adds `pdfjs-dist` 6.4.299 (released 2026-10-03) to draw

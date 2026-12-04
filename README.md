@@ -17,7 +17,7 @@ anyone can check your work.
 or the full [v1.5 video series](docs/media/series-v1.5.0/README.md): five short
 films, about ten minutes in all.
 
-Current release: **v1.5.1** · [What's new](CHANGELOG.md)
+Current release: **v2.0.0** · [What's new](CHANGELOG.md)
 
 ## See what it does
 
@@ -89,10 +89,10 @@ verdict. You make the calls. Pivotglass keeps the evidence straight.
 You need Python 3.12 or newer, Git, and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone --branch v1.5.1 --depth 1 https://github.com/jarocki/pivotglass.git
+git clone --branch v2.0.0 --depth 1 https://github.com/jarocki/pivotglass.git
 cd pivotglass
 uv sync --extra agent --frozen
-uv run pivotglass --version   # pivotglass 1.5.1
+uv run pivotglass --version   # pivotglass 2.0.0
 ```
 
 Your data lives in `~/.pivotglass/`. The [Quick Start](docs/QUICKSTART.md)

@@ -6,8 +6,9 @@ Grammar::
     report types                             list report types
     report <type> [actor:<name>] [markdown|json|stix] [tlp:<x>] [pap:<x>]
                                              preview one type in one format
-    report issue <type> [draft|final] [tlp:<x>] [pap:<x>] [| <change summary>]
-                                             issue the next version and record it
+    report issue <type> [draft|final [incomplete-ok]] [tlp:<x>] [pap:<x>] [| <change summary>]
+                                             issue the next version and record it; FINAL of an
+                                             Incomplete report needs incomplete-ok (#62)
     report history [<type>]                  list issued versions, newest first
     report open <report-id> [<version>] [markdown|json|stix]
                                              read an issued report back as issued
@@ -28,7 +29,7 @@ from pivotglass.reports.render import render
 _FORMAT_WORDS = "|".join(item.value for item in OutputFormat)  # one source: the formats render() accepts
 REPORT_USAGE = (
     f"Usage: report [types | <type> [actor:<name>] [{_FORMAT_WORDS}] [tlp:<marking>] [pap:<marking>] | "
-    "issue <type> [actor:<name>] [draft|final] [tlp:<marking>] [pap:<marking>] [| <change summary>] | "
+    "issue <type> [actor:<name>] [draft|final [incomplete-ok]] [tlp:<marking>] [pap:<marking>] [| <change summary>] | "
     f"history [<type>] | open <report-id> [<version>] [{_FORMAT_WORDS}] | "
     "write <section> | <text> | severity <level> | <reason> | "
     "recommend <1-9> | <action> | <owner> | <due> | <outcome> | outcome <result> | <findings> | "
@@ -68,6 +69,8 @@ def _options(words: list[str]) -> tuple[list[str], dict[str, Any]]:
             found["format"] = OutputFormat(lower)
         elif lower in {"draft", "final"}:
             found["status"] = ReportStatus(lower.upper())
+        elif lower == "incomplete-ok":
+            found["acknowledge_incomplete"] = True
         elif lower.startswith("actor:"):
             found["subject"] = word
         else:
@@ -132,6 +135,8 @@ def execute_report_command(text: str | tuple[str, ...], workspace_mgr: Any) -> d
         rest, opts = _options(words[1:])
         if len(rest) > 1 or "format" in opts:
             raise ValueError(REPORT_USAGE)
+        if opts.get("acknowledge_incomplete") and opts.get("status") is not ReportStatus.FINAL:
+            raise ValueError("`incomplete-ok` confirms a FINAL issue; a DRAFT may always be Incomplete.")
         report = issue_report(
             workspace_mgr,
             rest[0] if rest else DEFAULT_TYPE,
@@ -140,6 +145,7 @@ def execute_report_command(text: str | tuple[str, ...], workspace_mgr: Any) -> d
             tlp=opts.get("tlp"),
             pap=opts.get("pap"),
             subject=opts.get("subject"),
+            acknowledge_incomplete=opts.get("acknowledge_incomplete", False),
         )
         result = _rendered(report, OutputFormat.MARKDOWN, workspace)
         result["title"] = f"Issued {report.header.report_id} v{report.header.version} ({report.header.status.value})"

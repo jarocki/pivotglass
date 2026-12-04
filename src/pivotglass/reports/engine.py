@@ -188,8 +188,14 @@ def issue_report(
     subject: str | None = None,
     issued_by: str = "human",
     now: datetime | None = None,
+    acknowledge_incomplete: bool = False,
 ) -> Report:
-    """Issue the next version of this type's report for the active investigation, or its first version."""
+    """Issue the next version of this type's report for the active investigation, or its first version.
+
+    FINAL is refused while the report is Incomplete unless the analyst acknowledges
+    it; the acknowledgement and the sections without content are then recorded in
+    the revision summary, so the judgment stays visible in the history (#62).
+    """
 
     from pivotglass.models.database import ReportIssue
 
@@ -200,6 +206,18 @@ def issue_report(
         raise ValueError(
             f"{preview.pending_model_drafts} model draft(s) are pending analyst review; issue as DRAFT or review them first"
         )
+    incomplete_note = ""
+    if status is ReportStatus.FINAL and not preview.complete:
+        titles = ", ".join(
+            next(e.title for e in preview.elements if e.element_id == missing) for missing in preview.missing_required
+        )
+        if not acknowledge_incomplete:
+            raise ValueError(
+                f"This report is Incomplete (no content for {titles}). Issue it as DRAFT, add the missing "
+                "content, or confirm FINAL anyway with `incomplete-ok` (for example "
+                f"`report issue {report_type.id} final incomplete-ok | <reason>`); the gap is recorded in the revision."
+            )
+        incomplete_note = f"Issued FINAL while Incomplete (no content for {titles}); acknowledged by the analyst."
     investigation_id = _investigation_id(workspace_mgr)
     with _session(workspace_mgr) as session:
         latest = next(
@@ -229,7 +247,14 @@ def issue_report(
             version=version,
             issued_at=now,
             status=status,
-            summary=(summary or "").strip() or ("First issue" if version == 1 else "Reissued with current evidence"),
+            summary=" ".join(
+                part
+                for part in (
+                    (summary or "").strip() or ("First issue" if version == 1 else "Reissued with current evidence"),
+                    incomplete_note,
+                )
+                if part
+            ),
         )
         issue = _Issue(
             report_id=report_id,

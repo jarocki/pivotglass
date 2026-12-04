@@ -40,13 +40,9 @@ CONDITIONAL_PYTHON_LICENSES: dict[tuple[str, str], tuple[str, str]] = {
         "BSD-3-Clause",
         "curated-upstream-metadata:https://pypi.org/project/colorama/0.4.6/",
     ),
-    ("greenlet", "3.5.0"): (
-        "MIT AND PSF-2.0",
-        "curated-upstream-metadata:https://pypi.org/project/greenlet/3.5.0/",
-    ),
-    ("pyreadline3", "3.5.4"): (
+    ("pyreadline3", "3.5.6"): (
         "BSD",
-        "curated-upstream-metadata:https://pypi.org/project/pyreadline3/3.5.4/",
+        "curated-upstream-metadata:https://pypi.org/project/pyreadline3/3.5.6/",
     ),
 }
 

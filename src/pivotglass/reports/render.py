@@ -205,6 +205,19 @@ def _sco(row: dict[str, Any]) -> dict[str, Any] | None:
     return sco
 
 
+_SUB_TAG = re.compile(r"</?sub>")
+
+
+def markdown_for_terminal(text: str) -> str:
+    """Report Markdown as a terminal shows it: the renderers' ``<sub>`` markers as plain text (#66).
+
+    Citations and provenance stay (``[obs:1]``, ``Provenance: Evidence``); only
+    the tags go. The Markdown file and every other format keep the tags.
+    """
+
+    return _SUB_TAG.sub("", text)
+
+
 _SUB_ESCAPED = re.compile(r"&lt;(/?)sub&gt;")
 _PROVENANCE_LINE = re.compile(r"<p><sub>(Provenance: [^<]*)</sub></p>")
 

@@ -357,7 +357,8 @@ workspace delete <name> --confirm <name>
 no account, key, model, or network request. It exercises the real provenance,
 graph, analytic-ledger, report, export, restart, and recovery paths; see the
 [offline learning investigation](LEARNING_WORKSPACE.md). Creating a workspace
-also switches to it. A merge adds evidence to the
+also switches to it. Pivotglass reopens the workspace you used last when it starts again; if that
+workspace was deleted, it opens `default` and says so in the terminal. A merge adds evidence to the
 destination without deleting either source. Deletion requires the exact
 workspace name and cannot remove the active workspace; switch first.
 
@@ -1005,6 +1006,11 @@ next version under the same ID and keeps the marking unless you change it.
 issued, and refuses if the stored content no longer matches its hash. Issued
 reports are kept when the workspace is cleared, like other publication records.
 A report with model drafts still awaiting review can only be issued as DRAFT.
+An Incomplete report (a required section has no content) is refused as FINAL
+unless you confirm it with `incomplete-ok`, for example
+`report issue investigation-report final incomplete-ok | Needed for the 09:00 brief`.
+The revision history then records which sections were missing and that you
+acknowledged it. In the cockpit, tick the acknowledgement under the buttons.
 
 **Report header and marking.** Every report opens with its ID and status, the
 TLP 2.0 and PAP markings with their meaning, the audience, the requirement it

@@ -14,7 +14,7 @@ downloaded bytes match the owner's release decision.
 The SBOM describes the exact Python and npm lockfiles used to qualify the source
 release and build the packaged browser. Python wheel metadata intentionally
 uses compatible version ranges, so an unconstrained wheel installer can resolve
-newer dependencies. The supported reproducible v1.5.1 install is the tagged source checkout
+newer dependencies. The supported reproducible v2.0.0 install is the tagged source checkout
 with `uv sync --frozen`; a standalone wheel install is a package-compatibility
 check, not a reproduction of the locked environment.
 
@@ -51,7 +51,7 @@ must contain only the final candidate output; do not reuse a historical
 `dist/` directory.
 
 ```bash
-PIVOTGLASS_VERSION=1.5.1
+PIVOTGLASS_VERSION=2.0.0
 PIVOTGLASS_BUNDLE="$(mktemp -d)"
 
 uv lock --check
@@ -63,6 +63,7 @@ npm --prefix web run lint
 npm --prefix web test
 npm --prefix web run build
 npm --prefix web audit --audit-level=moderate
+uv run --with playwright python scripts/check_report_figures.py
 uv build --out-dir "$PIVOTGLASS_BUNDLE"
 
 # The source archive must hold exactly the tracked files (plus PKG-INFO), so
@@ -78,13 +79,12 @@ uv run python scripts/generate_release_trust.py \
 ```
 
 Review the generated component counts, every non-standard license declaration,
-and any platform-conditional package before signing. The generator's three
-curated declarations are exact-version records for Colorama 0.4.6, greenlet
-3.5.0, and pyreadline3 3.5.4; changing one of those lockfile versions without a
-new reviewed declaration fails closed. The declaration evidence links directly
-to the exact [Colorama](https://pypi.org/project/colorama/0.4.6/),
-[greenlet](https://pypi.org/project/greenlet/3.5.0/), and
-[pyreadline3](https://pypi.org/project/pyreadline3/3.5.4/) upstream package
+and any platform-conditional package before signing. The generator's two
+curated declarations are exact-version records for Colorama 0.4.6 and
+pyreadline3 3.5.6; changing one of those lockfile versions without a new
+reviewed declaration fails closed. The declaration evidence links directly to
+the exact [Colorama](https://pypi.org/project/colorama/0.4.6/) and
+[pyreadline3](https://pypi.org/project/pyreadline3/3.5.6/) upstream package
 metadata in the generated inventory.
 
 ## Verify the current guided media before freezing the candidate
@@ -182,7 +182,7 @@ is not a completed release.
 
 ## Current boundary
 
-The v1.5.1 candidate source tree contains the generator, deterministic tests,
+The v2.0.0 candidate source tree contains the generator, deterministic tests,
 support guidance, and this manual ceremony because release workflows are
 intentionally kept out of the public repository. The final signature and
 public readback remain publication gates until the immutable candidate has

@@ -28,8 +28,8 @@ def _artifact(path: Path, content: bytes) -> Path:
 
 
 def test_release_trust_bundle_covers_both_exact_lockfiles(tmp_path: Path) -> None:
-    wheel = _artifact(tmp_path / "pivotglass-1.5.1-py3-none-any.whl", b"wheel")
-    source = _artifact(tmp_path / "pivotglass-1.5.1.tar.gz", b"source")
+    wheel = _artifact(tmp_path / "pivotglass-2.0.0-py3-none-any.whl", b"wheel")
+    source = _artifact(tmp_path / "pivotglass-2.0.0.tar.gz", b"source")
     output = tmp_path / "trust"
 
     receipt = generate(
@@ -39,19 +39,20 @@ def test_release_trust_bundle_covers_both_exact_lockfiles(tmp_path: Path) -> Non
         timestamp=TIMESTAMP,
     )
 
-    assert receipt["version"] == "1.5.1"
-    assert receipt["python_components"] == 89  # +boto3 stack (litellm), maxminddb
+    assert receipt["version"] == "2.0.0"
+    assert receipt["python_components"] == 85  # 2.0.0: greenlet, typer, shellingham, annotated-doc left the lock
     assert receipt["node_components"] == 197  # +mermaid 12.3.0 tree (report figures), dompurify
-    assert receipt["total_components"] == 286
+    assert receipt["total_components"] == 282
 
     with (output / LICENSE_FILENAME).open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
-    assert len(rows) == 286
+    assert len(rows) == 282
     assert {row["ecosystem"] for row in rows} == {"PyPI", "npm"}
     assert all(row["name"] and row["version"] and row["license"] for row in rows)
     assert not any(row["license"].lower() in {"unknown", "noassertion"} for row in rows)
     assert any(row["name"] == "flint-chart" and row["version"] == "0.4.0" for row in rows)
-    assert any(row["name"] == "greenlet" and row["version"] == "3.5.0" for row in rows)
+    readline = next(row for row in rows if row["name"] == "pyreadline3")  # Windows-only: curated record
+    assert readline["version"] == "3.5.6" and readline["license_evidence"].startswith("curated-upstream-metadata:")
     khroma = next(row for row in rows if row["name"] == "khroma")
     assert khroma["license"] == "MIT" and khroma["license_evidence"].startswith("curated-tarball-license-file:")
 
@@ -59,14 +60,14 @@ def test_release_trust_bundle_covers_both_exact_lockfiles(tmp_path: Path) -> Non
     assert sbom["bomFormat"] == "CycloneDX"
     assert sbom["specVersion"] == "1.5"
     assert sbom["metadata"]["timestamp"] == TIMESTAMP
-    assert sbom["metadata"]["component"]["version"] == "1.5.1"
-    assert len(sbom["components"]) == 286
+    assert sbom["metadata"]["component"]["version"] == "2.0.0"
+    assert len(sbom["components"]) == 282
     properties = {item["name"]: item["value"] for item in sbom["metadata"]["properties"]}
     assert "wheel metadata uses compatible version ranges" in properties[
         "pivotglass:python-install-boundary"
     ]
     refs = {component["bom-ref"] for component in sbom["components"]}
-    assert len(refs) == 286
+    assert len(refs) == 282
     assert all(dependency["ref"] not in refs or set(dependency["dependsOn"]) <= refs for dependency in sbom["dependencies"])
     assert 1 < len(sbom["dependencies"][0]["dependsOn"]) < 140
 

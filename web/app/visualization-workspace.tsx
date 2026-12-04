@@ -28,6 +28,9 @@ import { COVERAGE_LABELS, indicatorTypeLabel, reportedCountry, tooltipPosition }
 
 Chart.register(...registerables);
 
+/** Marker shapes cycled across chart series, paired with the type hues (#67). */
+const SERIES_POINT_STYLES = ["circle", "triangle", "rect", "rectRot", "star", "crossRot", "rectRounded", "cross"] as const;
+
 const CONSTELLATION_COLUMN_LABELS: Readonly<Record<string, string>> = {
   identity: "Identity",
   ttps: "Techniques",
@@ -147,7 +150,7 @@ function FlintCanvas({
       // same type hues as the relationship graph (#37); a single series uses the accent.
       const bySeries = Boolean(intent.fields.series) && datasets.length > 1;
       const rootStyle = getComputedStyle(document.documentElement);
-      for (const dataset of datasets) {
+      for (const [index, dataset] of datasets.entries()) {
         const hue = bySeries
           ? rootStyle.getPropertyValue(`--type-${String(dataset.label ?? "")}`).trim() || theme.dim_color
           : theme.accent_color;
@@ -155,10 +158,13 @@ function FlintCanvas({
         dataset.backgroundColor = bySeries ? hue : `${hue}42`;
         dataset.pointBackgroundColor = bySeries ? hue : theme.heading_color;
         dataset.borderWidth = bySeries ? 1 : 2;
+        // A marker shape per series as well as a hue, so series stay apart for colour-blind
+        // readers and when a type has no hue of its own (#67).
+        if (bySeries) Object.assign(dataset, { pointStyle: SERIES_POINT_STYLES[index % SERIES_POINT_STYLES.length], pointRadius: 5 });
       }
       if (bySeries) {
         const legend = (plugins.legend ?? {}) as Record<string, unknown>;
-        plugins.legend = { ...legend, display: true, labels: { ...((legend.labels ?? {}) as object), color: theme.text_color } };
+        plugins.legend = { ...legend, display: true, labels: { ...((legend.labels ?? {}) as object), color: theme.text_color, usePointStyle: true } };
       }
       chart = new Chart(canvas.current, themed as never);
     } catch (reason) {
