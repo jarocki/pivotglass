@@ -7,13 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-03
+
+A clearer first impression: a new-user README with screenshots, re-narrated films, and a public repository that holds only the current product.
+
 ### Changed
 
+- The README is rewritten for new users in plain language, with focused screenshots of focus mode, a requirement verdict, the bundled graph, report figures, and the character menu.
+- The v1.5.0 films are re-narrated with Descript's stock Cedric Narrator voice. Their manifests now record each film's playback tempo and score (seed, engine hash, phase schedule).
 - The repository publishes only the current product and its documentation. Media from before v1.5.0 (the v1.0.0 tour and series, the v0.9 demo sources, and version-stamped screenshots) is removed from the tree; it remains in the tagged releases. The User Guide and analysis guides use v1.5 captures, or drop a screenshot where no current one exists. Historical release records link earlier media at the `v1.5.0` tag.
 - Marketing drafts, review notes, the release pre-push guard, and the secret scanner are maintainer-local and no longer published on `main`; they remain in the history and the tagged releases. `.gitignore` keeps only generic rules (environments, `.env`, caches, build output); maintainer-only paths are ignored through the local `.git/info/exclude`.
-- The README is rewritten for new users in plain language, with focused screenshots of focus mode, a requirement verdict, the bundled graph, report figures, and the character menu.
 - The release procedure checks that the source archive holds exactly the tracked files.
-- The v1.5.0 films are re-narrated with Descript's stock Cedric Narrator voice. Their manifests now record each film's playback tempo and score (seed, engine hash, phase schedule).
+- The documentation link check reads only tracked files and reports a link to an untracked file, which would be broken once published.
 
 ## [1.5.0] - 2026-12-02
 
